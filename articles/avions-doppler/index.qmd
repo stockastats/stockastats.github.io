@@ -1,0 +1,208 @@
+---
+title: "Avion Doppler : estimer la vitesse depuis un enregistrement"
+date: "2026-12-01"
+description: "Une experience interactive pour mesurer une trace Doppler dans un fichier audio et ajuster un modele simplifie de survol."
+categories: [acoustique, avions, Doppler, signal, experience]
+---
+
+Un avion qui passe au-dessus de nous laisse une signature particuliere : le son monte en frequence pendant l'approche, puis descend apres le passage. Cette variation est l'effet Doppler.
+
+Cette page permet de tester l'idee directement dans le navigateur. Le fichier audio reste local : il est decode par le navigateur, transforme en spectrogramme, puis les calculs sont faits dans la page.
+
+```{=html}
+<div class="doppler-app">
+<div class="doppler-head">
+  <div>
+    <p class="doppler-kicker">Laboratoire audio · V1</p>
+    <h2>Mesurer un survol</h2>
+    <p>Charge un WAV ou un MP3, repere une trace sonore et clique plusieurs fois dessus. L'ajustement suppose un avion en ligne droite, a vitesse constante, passant a altitude constante.</p>
+  </div>
+  <label class="upload-button">Importer un audio
+    <input id="doppler-file" type="file" accept="audio/wav,audio/x-wav,audio/mpeg,audio/mp3">
+  </label>
+  <a href="exemple-avion-doppler.mp3" download>Telecharger un exemple synthetique</a>
+</div>
+
+<div class="doppler-controls">
+  <label>Frequence emise estimee (Hz)
+    <input id="doppler-f0" type="number" value="800" min="50" max="10000" step="10">
+  </label>
+  <label>Vitesse du son (m/s)
+    <input id="doppler-c" type="number" value="343" min="300" max="370" step="1">
+  </label>
+  <label>Frequence maximale affichee (Hz)
+    <input id="doppler-fmax" type="number" value="8000" min="500" max="24000" step="100">
+  </label>
+  <button id="doppler-clear" type="button">Effacer les points</button>
+</div>
+
+<div class="doppler-status" id="doppler-status">Aucun fichier charge.</div>
+<canvas id="doppler-canvas" width="1200" height="560" aria-label="Spectrogramme audio interactif"></canvas>
+<div class="doppler-axis"><span id="doppler-time-left">0 s</span><span id="doppler-time-right">0 s</span></div>
+<p class="doppler-help">Clique sur une trace harmonique nette, avec au moins trois points repartis avant et apres le passage. Les points sont numerotes dans l'ordre des clics.</p>
+
+<div class="doppler-results" id="doppler-results">
+  <div><span>Points selectionnes</span><strong id="doppler-point-count">0</strong></div>
+  <div><span>Vitesse horizontale</span><strong id="doppler-speed">--</strong></div>
+  <div><span>Altitude estimee</span><strong id="doppler-altitude">--</strong></div>
+  <div><span>Instant du passage</span><strong id="doppler-t0">--</strong></div>
+</div>
+
+<audio id="doppler-player" controls></audio>
+<p class="doppler-note" id="doppler-fit-note">L'ajustement apparaitra apres trois points. Une frequence de reference approximative est necessaire : celle d'un moteur ou d'une harmonique stable.</p>
+</div>
+```
+
+## Ce que calcule l'experience
+
+Pour une source sonore de frequence $f_0$, la frequence observee est approximee par :
+
+$$f(t) = f_0 \frac{c}{c-v_r(t)}$$
+
+ou $c$ est la vitesse du son et $v_r(t)$ la composante de la vitesse de l'avion dirigee vers le microphone. Le modele geometrique utilise ici est :
+
+$$v_r(t) = \frac{-v^2(t-t_0)}{\sqrt{h^2+v^2(t-t_0)^2}}$$
+
+avec $v$ la vitesse horizontale, $h$ l'altitude et $t_0$ l'instant du passage au plus pres. L'appli cherche les valeurs de $v$, $h$ et $t_0$ qui expliquent au mieux les points cliques.
+
+## Ce que le resultat ne dit pas
+
+Cette V1 est un instrument d'exploration, pas un radar acoustique. La frequence $f_0$ doit etre connue ou estimee, et un avion reel peut accelerer, tourner, produire plusieurs harmoniques et etre masque par le vent ou le bruit ambiant. Sans heure, position, trajectoire ADS-B ou seconde source de mesure, vitesse et altitude ne sont pas identifiables de maniere unique.
+
+Le resultat est donc une **approximation conditionnelle au modele**. La suite logique serait de detecter automatiquement les traces, de regrouper les harmoniques, puis de comparer la courbe a des trajectoires ADS-B historiques, dans l'esprit de [DOPPLERGEIST](https://github.com/1337isnot1337/DOPPLERGEIST).
+
+<style>
+.doppler-app { --doppler-ink: #17212b; --doppler-paper: #f4f0e7; --doppler-accent: #d65a3a; --doppler-blue: #1c6e8c; background: var(--doppler-paper); color: var(--doppler-ink); padding: 1.4rem; border: 1px solid #d9d0c0; border-radius: 8px; margin: 1.5rem 0 2rem; }
+.doppler-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; border-bottom: 1px solid #d9d0c0; padding-bottom: 1rem; }
+.doppler-head h2 { margin: 0.1rem 0 0.5rem; color: var(--doppler-ink); font-family: Georgia, serif; }
+.doppler-head p { max-width: 700px; margin: 0; }
+.doppler-kicker { color: var(--doppler-accent); font: 700 0.72rem/1.2 system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.upload-button, .doppler-controls button { background: var(--doppler-accent); color: white; border: 0; padding: 0.75rem 1rem; font-weight: 700; cursor: pointer; border-radius: 4px; white-space: nowrap; }
+.upload-button input { display: none; }
+.doppler-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; padding: 1rem 0; }
+.doppler-controls label { display: grid; gap: 0.28rem; font-size: 0.78rem; font-weight: 700; }
+.doppler-controls input { width: 7rem; border: 1px solid #bdb4a5; background: white; padding: 0.55rem; border-radius: 3px; }
+.doppler-controls button { background: var(--doppler-blue); }
+.doppler-status { font: 700 0.82rem system-ui, sans-serif; padding: 0.55rem 0; color: var(--doppler-blue); }
+#doppler-canvas { display: block; width: 100%; height: auto; min-height: 280px; background: #101923; cursor: crosshair; border: 1px solid #293744; }
+.doppler-axis { display: flex; justify-content: space-between; font: 0.72rem system-ui, sans-serif; }
+.doppler-help, .doppler-note { font-size: 0.86rem; }
+.doppler-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 1rem 0; }
+.doppler-results div { background: white; border-top: 3px solid var(--doppler-blue); padding: 0.7rem; }
+.doppler-results span { display: block; font-size: 0.72rem; color: #56616b; }
+.doppler-results strong { display: block; font: 700 1.15rem Georgia, serif; margin-top: 0.2rem; }
+#doppler-player { width: 100%; margin-top: 0.3rem; }
+@media (max-width: 700px) { .doppler-head { display: block; } .upload-button { display: inline-block; margin-top: 1rem; } .doppler-results { grid-template-columns: repeat(2, 1fr); } .doppler-app { padding: 1rem; } }
+</style>
+
+<script>
+(() => {
+  const fileInput = document.getElementById('doppler-file');
+  const canvas = document.getElementById('doppler-canvas');
+  const ctx = canvas.getContext('2d');
+  const status = document.getElementById('doppler-status');
+  const points = [];
+  let duration = 0;
+  let sampleRate = 0;
+  let maxFrequency = 8000;
+  let audioUrl = null;
+
+  const value = id => Number(document.getElementById(id).value);
+  const format = (n, digits = 0) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: digits }).format(n);
+
+  function drawEmpty(message = 'Charge un fichier audio pour commencer') {
+    ctx.fillStyle = '#101923'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#aebbc4'; ctx.font = '20px system-ui'; ctx.fillText(message, 35, 55);
+  }
+  drawEmpty();
+
+  fileInput.addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    status.textContent = 'Decodage et calcul du spectrogramme...';
+    try {
+      const buffer = await file.arrayBuffer();
+      const audio = new AudioContext();
+      const decoded = await audio.decodeAudioData(buffer);
+      duration = decoded.duration; sampleRate = decoded.sampleRate;
+      document.getElementById('doppler-player').src = audioUrl = URL.createObjectURL(file);
+      renderSpectrogram(decoded);
+      status.textContent = `${file.name} · ${format(duration, 1)} s · ${format(sampleRate)} Hz`;
+    } catch (error) {
+      status.textContent = 'Impossible de decoder ce fichier audio dans ce navigateur.';
+      drawEmpty('Erreur de decodage');
+    }
+  });
+
+  function renderSpectrogram(audio) {
+    const size = 1024, hop = 256, data = audio.getChannelData(0);
+    const frames = Math.max(1, Math.floor((data.length - size) / hop));
+    const bins = size / 2;
+    maxFrequency = Math.min(value('doppler-fmax'), sampleRate / 2);
+    const maxBin = Math.max(1, Math.floor(maxFrequency / sampleRate * size));
+    const image = ctx.createImageData(canvas.width, canvas.height);
+    const magnitudes = [];
+    let minDb = 0, maxDb = -120;
+    for (let frame = 0; frame < frames; frame++) {
+      const offset = frame * hop, real = new Float64Array(size), imag = new Float64Array(size);
+      for (let i = 0; i < size; i++) { const window = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (size - 1)); real[i] = (data[offset + i] || 0) * window; }
+      fft(real, imag);
+      const row = new Float32Array(maxBin);
+      for (let bin = 0; bin < maxBin; bin++) { const db = 20 * Math.log10(Math.max(1e-8, Math.hypot(real[bin], imag[bin]) / size)); row[bin] = db; minDb = Math.min(minDb, db); maxDb = Math.max(maxDb, db); }
+      magnitudes.push(row);
+    }
+    for (let x = 0; x < canvas.width; x++) {
+      const row = magnitudes[Math.min(magnitudes.length - 1, Math.floor(x * magnitudes.length / canvas.width))];
+      for (let y = 0; y < canvas.height; y++) {
+        const bin = Math.min(maxBin - 1, Math.floor((canvas.height - 1 - y) * maxBin / canvas.height));
+        const level = Math.max(0, Math.min(1, (row[bin] - (maxDb - 65)) / 65));
+        const hue = 235 - level * 210, light = 8 + level * 55;
+        const rgb = hsl(hue, 82, light); const at = (y * canvas.width + x) * 4;
+        image.data[at] = rgb[0]; image.data[at + 1] = rgb[1]; image.data[at + 2] = rgb[2]; image.data[at + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    document.getElementById('doppler-time-right').textContent = `${format(duration, 1)} s`;
+    drawPoints();
+  }
+
+  function fft(real, imag) {
+    const n = real.length;
+    for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [real[i], real[j]] = [real[j], real[i]]; [imag[i], imag[j]] = [imag[j], imag[i]]; } }
+    for (let length = 2; length <= n; length <<= 1) { const angle = -2 * Math.PI / length; for (let start = 0; start < n; start += length) for (let i = 0; i < length / 2; i++) { const c = Math.cos(angle * i), s = Math.sin(angle * i), even = start + i, odd = even + length / 2, tr = real[odd] * c - imag[odd] * s, ti = real[odd] * s + imag[odd] * c; real[odd] = real[even] - tr; imag[odd] = imag[even] - ti; real[even] += tr; imag[even] += ti; } }
+  }
+  function hsl(h, s, l) { const a = s * Math.min(l, 100 - l) / 10000, f = n => { const k = (n + h / 30) % 12; return l / 100 - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1))); }; return [255 * f(0), 255 * f(8), 255 * f(4)]; }
+
+  canvas.addEventListener('click', event => {
+    if (!duration) return;
+    const rect = canvas.getBoundingClientRect(), x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height;
+    points.push({ t: x * duration, f: (1 - y) * maxFrequency });
+    drawPoints(); fitModel();
+  });
+  document.getElementById('doppler-clear').addEventListener('click', () => { points.length = 0; drawPoints(); fitModel(); });
+  document.getElementById('doppler-fmax').addEventListener('change', () => { if (duration) status.textContent = 'Recharge le fichier pour appliquer la nouvelle echelle de frequence.'; });
+
+  function drawPoints() {
+    if (!duration) return;
+    ctx.save(); ctx.font = '700 15px system-ui';
+    points.forEach((point, index) => { const x = point.t / duration * canvas.width, y = (1 - point.f / maxFrequency) * canvas.height; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#d65a3a'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText(String(index + 1), x + 10, y - 8); });
+    ctx.restore(); document.getElementById('doppler-point-count').textContent = points.length;
+  }
+
+  function fitModel() {
+    if (points.length < 3) { setResult('--', '--', '--', 'L\'ajustement apparaitra apres trois points.'); return; }
+    const f0 = value('doppler-f0'), c = value('doppler-c');
+    if (!(f0 > 0 && c > 0)) return;
+    const observations = points.map(p => ({ t: p.t, u: c * (1 - f0 / p.f) }));
+    let best = { error: Infinity, v: 0, h: 0, t0: 0 };
+    for (let v = 40; v <= 360; v += 16) for (let h = 100; h <= 12000; h += 550) for (let t0 = 0; t0 <= duration; t0 += Math.max(0.25, duration / 24)) best = score(best, v, h, t0, observations, c);
+    for (let pass = 0; pass < 3; pass++) { const vStep = Math.max(1, 16 / (pass + 2)), hStep = Math.max(10, 550 / (pass + 2)), tStep = Math.max(0.02, duration / (24 * (pass + 2))); for (let v = Math.max(15, best.v - 18); v <= best.v + 18; v += vStep) for (let h = Math.max(20, best.h - 700); h <= best.h + 700; h += hStep) for (let t0 = Math.max(0, best.t0 - 1); t0 <= Math.min(duration, best.t0 + 1); t0 += tStep) best = score(best, v, h, t0, observations, c); }
+    const spread = Math.sqrt(best.error / points.length);
+    setResult(`${format(best.v * 3.6, 1)} km/h`, `${format(best.h)} m`, `${format(best.t0, 2)} s`, `Erreur moyenne de vitesse radiale : ${format(spread, 1)} m/s. Le modele est sensible a la frequence de reference et aux clics.`);
+  }
+  function score(best, v, h, t0, observations) { let error = 0; observations.forEach(o => { const delta = o.t - t0, distance = Math.sqrt(h * h + v * v * delta * delta), predicted = -v * v * delta / distance; error += (predicted - o.u) ** 2; }); return error < best.error ? { error, v, h, t0 } : best; }
+  function setResult(speed, altitude, passage, note) { document.getElementById('doppler-speed').textContent = speed; document.getElementById('doppler-altitude').textContent = altitude; document.getElementById('doppler-t0').textContent = passage; document.getElementById('doppler-fit-note').textContent = note; }
+})();
+</script>
+</div>
+```
