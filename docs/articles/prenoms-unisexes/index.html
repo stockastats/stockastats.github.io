@@ -132,7 +132,25 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#jessy" id="toc-jessy" class="nav-link" data-scroll-target="#jessy">JESSY</a></li>
   <li><a href="#loïs" id="toc-loïs" class="nav-link" data-scroll-target="#loïs">LOÏS</a></li>
   </ul></li>
+  <li><a href="#code-source" id="toc-code-source" class="nav-link" data-scroll-target="#code-source">Code Source</a></li>
   <li><a href="#source" id="toc-source" class="nav-link" data-scroll-target="#source">Source</a></li>
+  <li><a href="#english-version" id="toc-english-version" class="nav-link" data-scroll-target="#english-version">English Version</a>
+  <ul class="collapse">
+  <li><a href="#unisex-firstnames-in-france-how-they-changed-over-time" id="toc-unisex-firstnames-in-france-how-they-changed-over-time" class="nav-link" data-scroll-target="#unisex-firstnames-in-france-how-they-changed-over-time">Unisex Firstnames in France: How They Changed Over Time</a></li>
+  <li><a href="#firstnames-that-changed-gender" id="toc-firstnames-that-changed-gender" class="nav-link" data-scroll-target="#firstnames-that-changed-gender">Firstnames that changed gender</a>
+  <ul class="collapse">
+  <li><a href="#alix-1" id="toc-alix-1" class="nav-link" data-scroll-target="#alix-1">ALIX</a></li>
+  <li><a href="#camille-1" id="toc-camille-1" class="nav-link" data-scroll-target="#camille-1">CAMILLE</a></li>
+  <li><a href="#charlie-1" id="toc-charlie-1" class="nav-link" data-scroll-target="#charlie-1">CHARLIE</a></li>
+  <li><a href="#dany-1" id="toc-dany-1" class="nav-link" data-scroll-target="#dany-1">DANY</a></li>
+  <li><a href="#dominique-1" id="toc-dominique-1" class="nav-link" data-scroll-target="#dominique-1">DOMINIQUE</a></li>
+  <li><a href="#eden-1" id="toc-eden-1" class="nav-link" data-scroll-target="#eden-1">EDEN</a></li>
+  <li><a href="#jessy-1" id="toc-jessy-1" class="nav-link" data-scroll-target="#jessy-1">JESSY</a></li>
+  <li><a href="#loïs-1" id="toc-loïs-1" class="nav-link" data-scroll-target="#loïs-1">LOÏS</a></li>
+  </ul></li>
+  <li><a href="#source-code" id="toc-source-code" class="nav-link" data-scroll-target="#source-code">Source Code</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data Source</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -146,6 +164,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="quarto-category">prénoms</div>
     <div class="quarto-category">statistiques</div>
     <div class="quarto-category">INSEE</div>
+    <div class="quarto-category">France</div>
   </div>
   </div>
 
@@ -277,12 +296,139 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
+<section id="code-source" class="level2">
+<h2 class="anchored" data-anchor-id="code-source">Code Source</h2>
+<p>Cette analyse est entièrement reproductible. Le code R complet est disponible sur GitHub:</p>
+<p>📍 <strong><a href="https://github.com/AAudes/Prenom_genre">Repository: AAudes/Prenom_genre</a></strong></p>
+<p>Contient: - Script d’analyse (<code>prenom_genre.R</code>) - Données INSEE 2025 (<code>data/prenoms-2025-nat.csv</code>) - Graphiques générés (<code>graphs/</code>)</p>
+<hr>
+</section>
 <section id="source" class="level2">
 <h2 class="anchored" data-anchor-id="source">Source</h2>
-<p>Données : <a href="https://www.insee.fr/fr/statistiques/7633685">INSEE — Fichier des prénoms</a>, édition 2025.<br>
-Code source : disponible sur <a href="https://github.com/AAudes/Prenom_genre">GitHub</a>.</p>
+<p>Données : <a href="https://www.insee.fr/fr/statistiques/7633685">INSEE — Fichier des prénoms</a>, édition 2025.</p>
+<hr>
+</section>
+<section id="english-version" class="level1">
+<h1>English Version</h1>
+<section id="unisex-firstnames-in-france-how-they-changed-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="unisex-firstnames-in-france-how-they-changed-over-time">Unisex Firstnames in France: How They Changed Over Time</h2>
+<p>We all know firstnames that can be given to both boys and girls without raising eyebrows (think of the classic « Dominique »), with the rule that the name is spelled the same way (ruling out comparisons like Pascale/Pascal).</p>
+<p>It can be interesting to look at all the firstnames that have been given to both sexes. To do this, we use INSEE data which lists each year the number of times each firstname was given in France to each sex, year by year since 1900 (provided it is not too rare: given at least 3 times).</p>
+</section>
+<section id="firstnames-that-changed-gender" class="level2">
+<h2 class="anchored" data-anchor-id="firstnames-that-changed-gender">Firstnames that changed gender</h2>
+<p>We focus here on firstnames whose girl/boy distribution <strong>evolved significantly</strong> over time. The filters applied to INSEE data (since 1900):</p>
+<ul>
+<li>At least <strong>10 years</strong> where the firstname was given with sufficient occurrences (≥ 50 births that year)</li>
+<li>At least <strong>10,000 births</strong> in total, to exclude rare firstnames</li>
+<li>An <strong>average ratio ≤ 4</strong> (the firstname is not structurally heavily gendered — ruling out the Johns, Maries, etc.)</li>
+<li>The firstname reached <strong>at least once an imbalance of 75/25</strong> in one direction or the other</li>
+</ul>
+<p>We then select the firstnames with the largest gap between their maximum and minimum proportion of boys, i.e., those whose gender “flipped” the most over time.</p>
+<p>The graphs are read as follows: on the x-axis the years, on the y-axis the proportion of boys/girls on a symmetric scale. The center line represents perfect parity. The blue zone indicates a majority of boys, the pink zone a majority of girls. The confidence intervals (gray zone) are particularly useful for small samples.</p>
+<hr>
+<section id="alix-1" class="level3">
+<h3 class="anchored" data-anchor-id="alix-1">ALIX</h3>
+<p>A currently rather feminine firstname (about 4 times more girls than boys), except during a period between 1930 and 1960 when the ratio was more balanced.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ALIX.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname ALIX</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="camille-1" class="level3">
+<h3 class="anchored" data-anchor-id="camille-1">CAMILLE</h3>
+<p>An extremely common firstname (thousands of births per year since the 1980s) that was rather masculine until 1960 — two Camilles out of three were boys. It became very feminine in the 2000s (20 times more girls than boys), then appears to be heading back towards a more equal gender distribution.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="CAMILLE.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname CAMILLE</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="charlie-1" class="level3">
+<h3 class="anchored" data-anchor-id="charlie-1">CHARLIE</h3>
+<p>An historically very masculine firstname in the 1980s–90s, which became more feminine since 2000, but with a trend back towards parity.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="CHARLIE.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname CHARLIE</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="dany-1" class="level3">
+<h3 class="anchored" data-anchor-id="dany-1">DANY</h3>
+<p>A rather rare firstname until the 1940s, with a sharp increase in the 1950s. Since the 1960s, this firstname has become increasingly masculine: there are now approximately 20 times more boys than girls.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="DANY.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname DANY</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="dominique-1" class="level3">
+<h3 class="anchored" data-anchor-id="dominique-1">DOMINIQUE</h3>
+<p>A relatively common and very masculine firstname until the 1940s (500 births per year), it exploded in the 1950s–60s with more than 20,000 children per year and a distribution close to 50/50. Since then, it has faded into relative obscurity and is again primarily borne by boys.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="DOMINIQUE.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname DOMINIQUE</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="eden-1" class="level3">
+<h3 class="anchored" data-anchor-id="eden-1">EDEN</h3>
+<p>A rapidly growing firstname whose number of occurrences has increased sharply since the 2000s, with a tendency to “masculinize” since 2010.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="EDEN.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname EDEN</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="jessy-1" class="level3">
+<h3 class="anchored" data-anchor-id="jessy-1">JESSY</h3>
+<p>A predominantly masculine firstname, but with a non-negligible feminine share up until the 1980s.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="JESSY.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname JESSY</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="loïs-1" class="level3">
+<h3 class="anchored" data-anchor-id="loïs-1">LOÏS</h3>
+<p>A discreet and rather masculine firstname except for a small shift towards balance in the 2000s (thanks to Lois Lane?).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="LOÏS.png" class="img-fluid figure-img"></p>
+<figcaption>Girl/boy distribution for the firstname LOÏS</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+</section>
+<section id="source-code" class="level2">
+<h2 class="anchored" data-anchor-id="source-code">Source Code</h2>
+<p>This analysis is fully reproducible. The complete R code is available on GitHub:</p>
+<p>📍 <strong><a href="https://github.com/AAudes/Prenom_genre">Repository: AAudes/Prenom_genre</a></strong></p>
+<p>Contains: - Analysis script (<code>prenom_genre.R</code>) - INSEE 2025 data (<code>data/prenoms-2025-nat.csv</code>) - Generated graphs (<code>graphs/</code>)</p>
+<hr>
+</section>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
+<p>Data: <a href="https://www.insee.fr/en/statistics/7633685">INSEE — Firstname Database</a>, 2025 edition.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
