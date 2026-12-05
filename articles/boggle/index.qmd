@@ -1,0 +1,78 @@
+---
+title: "Boggle : que peut rapporter une grille ?"
+date: "2026-12-05"
+description: "Un million de grilles de Boggle simulées : scores théoriques, mots longs et influence du nombre de E."
+categories: [probabilités, jeux, simulation]
+---
+
+Une grille de Boggle est parfois une mine de mots et parfois un désert de consonnes. Dans [l'article de 2020](https://stockastats.blogspot.com/2020/09/boggle.html), nous avions simulé un million de grilles pour explorer ces différences. Reprenons l'expérience avec un solveur retrouvé… ou plutôt reconstruit, et un lexique librement réutilisable.
+
+**Le score présenté ici est théorique** : l'ordinateur trouve tous les mots de son lexique, sans limite de temps et sans adversaire. Dans une vraie partie, on dispose généralement de trois minutes et les mots trouvés par plusieurs joueurs sont éliminés.
+
+## Comment construire une grille ?
+
+Nous utilisons les 16 dés de la version internationale décrite par [Wikipédia](https://fr.wikipedia.org/wiki/Boggle). Chaque dé est lancé, puis les dés sont disposés aléatoirement dans une grille de quatre cases sur quatre. Les mots se forment en passant d'une case à une case voisine, horizontalement, verticalement ou en diagonale, **sans réutiliser une case dans le même mot**.
+
+La case **QU** occupe une seule case mais compte pour **deux lettres**. Les mots de 3 ou 4 lettres valent 1 point ; ceux de 5, 6 et 7 lettres valent respectivement 2, 3 et 5 points ; à partir de 8 lettres, ils valent 11 points. Un mot trouvé par plusieurs chemins ne compte qu'une fois.
+
+Nous avons simulé **1 000 000 de grilles**. Il ne s'agit pas de tirer uniformément parmi toutes les grilles de lettres distinctes : le modèle tire uniformément les faces de chacun des dés puis leur disposition, et certaines grilles peuvent résulter de plusieurs tirages.
+
+## Quel dictionnaire ?
+
+Nous utilisons **Lexique 3.83**, base lexicale du français de Boris New, Christophe Pallier et contributeurs. Nous ne conservons que les graphies constituées de lettres, puis retirons les accents et dédoublonnons les écritures. Il reste **115 331 graphies** de 3 à 17 lettres.
+
+Ce lexique contient notamment des formes fléchies ; ce n'est **pas l'Officiel du Scrabble** et il ne garantit pas qu'un mot serait accepté dans une partie donnée. L'article de 2020 utilisait l'ODS 5 ; le lexique et peut-être les dés ou la règle de la case Q diffèrent. Les résultats des deux articles ne sont donc **pas directement comparables**.
+
+## Combien de points peut rapporter une grille ?
+
+![Histogramme des scores théoriques de un million de grilles : la distribution est concentrée sur les petits scores, avec une longue queue vers les scores élevés.](scores.png){.lightbox}
+
+Le score médian est de **111 points** : la moitié des grilles ont un score théorique inférieur ou égal à cette valeur. Le 10e percentile est **41 points** et le 90e, **260 points** : environ huit grilles sur dix se situent entre ces deux valeurs, aux arrondis et égalités près.
+
+Les grilles très riches existent, mais elles sont rares : **0,78 %** de notre simulation dépassent 500 points. À l'opposé, **107 grilles sur un million** ne contiennent aucun mot reconnu par notre lexique. Cela ne prouve pas qu'aucun mot français ne peut y être formé.
+
+## Et le mot le plus long ?
+
+![Histogramme de la longueur du mot le plus long dans chaque grille ; les longueurs de 6 à 8 lettres dominent.](longueurs.png){.lightbox}
+
+Dans **57,9 % des grilles**, le mot le plus long reconnu compte **7 ou 8 lettres**. Dans **89,8 %**, il compte entre **6 et 9 lettres**. Nous avons trouvé au moins un mot de **13 lettres** dans cinq grilles, sans démontrer qu'il est impossible de faire mieux.
+
+Comme QU occupe une case mais représente deux lettres, une grille de 16 cases avec un seul dé QU peut théoriquement former un mot de **17 lettres**. Cela ne garantit pas qu'un tel mot figure dans le lexique ou puisse être formé avec ces dés.
+
+## Les E sont-ils toujours utiles ?
+
+![Médiane et intervalle du 10e au 90e percentile du score selon le nombre de E ; la médiane augmente jusqu'à trois E puis diminue.](lettres-e.png){.lightbox}
+
+Avec ces dés, le nombre de E le plus fréquent est **deux** : il apparaît dans **29,7 %** des grilles simulées. On peut aussi calculer cette probabilité directement à partir des faces des dés : **29,6 %**.
+
+Le score médian passe de **62 points sans E** à **121 avec deux E**, puis **134 avec trois E**. Il redescend à **116 avec cinq E**. Cela suggère qu'un équilibre de lettres est utile : les grilles contenant plus de E ne diffèrent toutefois pas seulement par ces lettres. Cette comparaison décrit les tirages, elle ne démontre pas à elle seule l'effet causal d'ajouter un E.
+
+## Une grille particulièrement riche
+
+![Grille E L P E / N A I O / T I R S / B E S E, la meilleure de la simulation, avec 1 489 points théoriques et 511 mots reconnus.](meilleure-grille.png){.lightbox}
+
+La meilleure grille de notre million de tirages atteint **1 489 points théoriques**, avec **511 mots distincts** selon Lexique 3.83. On peut par exemple y former **PATISSERIE** en suivant des cases voisines, sans réutilisation. La [liste complète](meilleurs-mots.csv) est disponible ; les graphies y sont normalisées sans accents.
+
+Ce n'est pas un record mondial : c'est seulement le meilleur résultat de notre échantillon, avec ces dés, ce lexique et cette graine aléatoire.
+
+## Sources et reproduction
+
+Le code tire une face de chaque dé, mélange les dés puis recherche les mots au moyen d'un arbre de préfixes. La graine est **20201226**. Le calcul exact des E est indépendant de la simulation ; les [résultats par nombre de E](groupes-e.csv) montrent les probabilités et les effectifs observés.
+
+Source lexicale : [Lexique 3.83](https://www.lexique.org/databases/Lexique383/Lexique383.zip), Boris New, Christophe Pallier et contributeurs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Les graphies ont été sélectionnées, normalisées et dédoublonnées ; les données et figures dérivées sont partagées sous la même licence. Dés : [Boggle, Wikipédia](https://fr.wikipedia.org/wiki/Boggle), contributeurs de Wikipédia, CC BY-SA 4.0.
+
+[Code, lexique figé et résultats](https://github.com/AAudes/StockAStats/tree/main/boggle) · [Indicateurs](indicateurs.csv) · [Fréquence des mots de 7 et 8 lettres](frequences.csv) · [Mots de la meilleure grille](meilleurs-mots.csv).
+
+---
+
+## English: how many points can a Boggle board yield?
+
+We simulated **one million 4×4 boards** using the international dice described on [Wikipedia](https://fr.wikipedia.org/wiki/Boggle). A word follows adjacent cells without reusing a cell; the **QU** face occupies one cell but counts as two letters. Each distinct word is scored once.
+
+Our word list contains **115,331 normalized spellings** from **Lexique 3.83**. It is not the official Scrabble dictionary used in the [2020 article](https://stockastats.blogspot.com/2020/09/boggle.html), and the dice or Q rule may also differ, so the results are not directly comparable. These are **theoretical scores**: the solver finds every listed word, with no time limit or competing players.
+
+The median score is **111 points**; the 10th and 90th percentiles are **41 and 260**. In **57.9%** of boards, the longest recognized word has seven or eight letters. There are **107 boards** with no recognized word. The best board in this sample scores **1,489**, with **511 distinct words**; it is not a proven global maximum.
+
+The most common number of E tiles is two: **29.7%** in the simulation, compared with **29.6%** calculated exactly from the dice. Median scores rise from **62** with no E to **134** with three E, then fall to **116** with five E. This is a descriptive comparison, not a causal experiment.
+
+Lexical source: [Lexique 3.83](https://www.lexique.org/databases/Lexique383/Lexique383.zip), Boris New, Christophe Pallier and contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Spellings were filtered, normalized and deduplicated; derived data and figures are shared under the same license. Dice: [Wikipedia contributors](https://fr.wikipedia.org/wiki/Boggle), CC BY-SA 4.0. [Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/boggle) · [Summary](indicateurs.csv) · [Word frequencies](frequences.csv).
