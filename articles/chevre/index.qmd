@@ -1,0 +1,71 @@
+---
+title: "La chèvre et le champ carré"
+date: "2026-12-05"
+description: "Quelle longueur de corde donne accès à la moitié d'un champ carré ? Du coin à une zone optimale au centre."
+categories: [mathématiques, géométrie, visualisation]
+---
+
+Une chèvre, un champ carré, une corde : quelle longueur choisir pour rendre accessible exactement la moitié du champ ? Dans [l'article de 2019](https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html), nous avions placé le piquet dans un coin, puis le long d'un côté. Reprenons le problème et autorisons cette fois le piquet à se promener partout dans le carré.
+
+Il s'agit d'une **expérience géométrique** : le champ est plat, carré et sans obstacle ; la corde forme un disque autour du piquet, limité par les bords. Ce modèle n'est pas une recommandation pour attacher un animal.
+
+## Dans un coin
+
+Notons $c$ le côté du champ et $r$ la longueur de la corde. Si le piquet est dans un coin, la zone accessible est un quart de disque, tant que $r \leq c$. Pour couvrir la moitié du carré :
+
+$$
+\frac{\pi r^2}{4} = \frac{c^2}{2}
+\qquad\Longrightarrow\qquad
+r = c\sqrt{\frac{2}{\pi}} \approx 0{,}7979c.
+$$
+
+Le résultat est bien inférieur à $c$ : le quart de disque ne dépasse pas les deux côtés opposés. Pour un carré de **10 mètres de côté**, il faut environ **7,98 mètres** de corde.
+
+![Trois champs carrés : piquet au coin, au milieu d'un côté et au centre. La zone verte couvre dans chaque cas la moitié du champ.](trois-positions.png){.lightbox}
+
+## Au milieu d'un côté
+
+La zone accessible n'est plus un simple demi-disque : il déborde sur les côtés du carré. Pour un carré de côté 1, son aire vaut, lorsque $1/2 < r < 1$ :
+
+$$
+A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
+       + r^2\arcsin\!\left(\frac{1}{2r}\right).
+$$
+
+On cherche numériquement $A(r)=1/2$ et l'on obtient **$r \approx 0{,}5828$**. Le résultat appartient bien à l'intervalle utilisé pour la formule. Pour un champ de 10 mètres de côté, cela représente **5,83 mètres**, contre 7,98 mètres au coin.
+
+## Et tout au long du bord ?
+
+![Courbe symétrique de la longueur de corde selon la position sur un côté : environ 0,798 aux coins et 0,583 au milieu.](bord.png){.lightbox}
+
+La courbe descend depuis le coin, atteint son minimum au milieu du côté, puis remonte par symétrie. L'animation reprend l'idée de l'article de 2019 : à gauche, la longueur nécessaire ; à droite, la partie accessible, toujours égale à la moitié du champ dans notre modèle.
+
+![Animation : le piquet parcourt un côté et la corde s'adapte pour conserver une zone accessible de moitié du carré.](animation.gif)
+
+## Et si l'on plaçait le piquet à l'intérieur ?
+
+![Carte de la longueur nécessaire pour chaque position du piquet, avec une petite zone carrée optimale indiquée en pointillés au centre.](carte.png){.lightbox}
+
+La carte donne la longueur de corde pour une grille de **101 × 101 positions**. Plus le vert est foncé, plus la corde nécessaire est courte. Au centre, un disque entier de rayon $r$ tient dans le champ : il suffit de résoudre $\pi r^2 = c^2/2$. Cela donne **$r = c\sqrt{1/(2\pi)} \approx 0{,}3989c$**, soit **3,99 mètres** pour un côté de 10 mètres.
+
+Peut-on faire mieux ? Non : quelle que soit la position, la zone accessible est incluse dans un disque d'aire $\pi r^2$. Un rayon plus petit ne pourrait donc pas couvrir la moitié du champ. Le centre atteint cette borne : c'est un minimum global.
+
+Mais le centre n'est pas seul ! Tout piquet suffisamment éloigné des quatre bords pour contenir ce disque atteint la même borne. Les positions optimales forment le **petit carré en pointillés**, compris entre $r$ et $c-r$ sur chaque axe, avec $r=c\sqrt{1/(2\pi)}$.
+
+## Calculs et reproduction
+
+Le code décompose l'intersection du disque et du carré en quatre quadrants et calcule leurs aires à partir de la primitive de $\sqrt{r^2-x^2}$. Il résout ensuite numériquement l'équation de la demi-surface pour chaque position. Les figures approchent les disques par des polygones, mais les longueurs sont calculées indépendamment de cette approximation.
+
+Des tests comparent notamment les aires à une intégration numérique indépendante. [Code R, tests et figures](https://github.com/AAudes/StockAStats/tree/main/chevre) · [Trois positions](cas.csv) · [Courbe du bord](bord.csv) · [Données de la carte](positions.csv).
+
+---
+
+## English: the goat and the square field
+
+In this geometric thought experiment, the accessible region is the intersection of a square field and a disk centered at the tether point. There are no obstacles; this is not advice for tethering an animal.
+
+To reach half the field, the rope needs to be approximately **0.7979 times the side length** at a corner, **0.5828** at the midpoint of a side, and **0.3989** at the center. For a 10-meter side, these correspond to approximately 7.98, 5.83 and 3.99 meters.
+
+The center reaches the global minimum: no disk of smaller radius can have an area as large as half the field. In fact, every point in the dashed central square is optimal, because a disk of radius $c\sqrt{1/(2\pi)}$ fits entirely inside the field there.
+
+The [R code](https://github.com/AAudes/StockAStats/tree/main/chevre) computes intersection areas analytically and solves for the radius numerically; tests compare the results with independent numerical integration. [2019 article](https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html) · [Data](positions.csv).
