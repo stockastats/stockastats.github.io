@@ -1,0 +1,72 @@
+---
+title: "Quel est le pays étranger le plus proche de chez vous ?"
+date: "2026-12-05"
+description: "France, Allemagne, Italie et péninsule Ibérique : des cartes pour trouver le pays étranger le plus proche à vol d'oiseau."
+categories: [cartographie, géographie, visualisation]
+---
+
+Depuis Paris, quel pays étranger est le plus proche à vol d'oiseau ? Et depuis Brest ou Marseille ? La réponse ne dépend pas seulement des frontières terrestres : on peut aussi traverser la mer.
+
+Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html), nous découpons la France métropolitaine, l'Allemagne, l'Italie et la péninsule Ibérique selon le pays étranger le plus proche. Cette question est différente de celle de [Vue à 360°](../vue-360/) : ici, nous cherchons la **plus courte distance**, quelle que soit la direction.
+
+## Comment lire les cartes ?
+
+Chaque couleur désigne le pays étranger dont le **territoire** est le plus proche, pas celui auquel appartient la zone coloriée. Ainsi, en France, la zone « Suisse » regroupe les endroits français plus proches de la Suisse que de tout autre pays considéré. Sur la carte ibérique, la zone orange du Portugal signifie que son voisin le plus proche est l'Espagne.
+
+La distance est calculée **à vol d'oiseau sur la surface du globe**, y compris au-dessus de la mer. Ce n'est ni une distance par la route ni une durée de trajet. Les villes servent de repères ; sur la carte française, les traits fins indiquent les limites départementales.
+
+## France : l'Espagne et la Suisse en tête
+
+![Carte de la France métropolitaine colorée selon le pays étranger le plus proche, avec limites départementales et villes repères.](france.png){.lightbox}
+
+Selon notre grille, l'**Espagne** est la plus proche pour environ **26,2 %** de la surface étudiée, suivie de la **Suisse** avec **22,6 %**, du **Royaume-Uni** avec **16,8 %** et de la **Belgique** avec **16,6 %**. Viennent l'Italie (10,4 %), l'Allemagne (3,6 %), Andorre (1,9 %), Monaco (1,2 %) et le Luxembourg (0,7 %).
+
+La Belgique est le pays étranger le plus proche de Paris ; le Royaume-Uni l'est depuis Brest. Malgré leur petite taille, Andorre et Monaco dessinent des zones visibles. La Corse est ici plus proche de l'Italie.
+
+## Allemagne : la Tchéquie arrive première
+
+![Carte de l'Allemagne colorée selon le pays étranger le plus proche.](allemagne.png){.lightbox}
+
+La **Tchéquie** est la plus proche pour environ **24,3 %** de la surface étudiée, devant les **Pays-Bas** (19,4 %) et la **Pologne** (14,6 %). La France représente environ 11,9 %, le Danemark 10,5 % et l'Autriche 10,2 %.
+
+## Italie : deux micro-États bien visibles
+
+![Carte de l'Italie colorée selon le pays étranger le plus proche.](italie.png){.lightbox}
+
+La **France** est première sur environ **17,8 %** du territoire étudié, notamment grâce à la proximité entre la Corse et la Sardaigne. La **Suisse** suit avec 16,5 %. Le **Vatican** (15,2 %) et **Saint-Marin** (14,2 %) occupent chacun une place importante : même de très petits États peuvent être le point étranger le plus proche d'une grande région.
+
+La Croatie, Malte, l'Albanie ou la Tunisie apparaissent également grâce aux distances traversant la mer.
+
+## Péninsule Ibérique : deux pays, deux calculs
+
+![Carte de l'Espagne et du Portugal colorés séparément selon leur pays étranger le plus proche.](iberie.png){.lightbox}
+
+Pour l'**Espagne dans l'emprise étudiée**, le Portugal est le plus proche sur environ **48,6 %** de la surface, la France sur **29,4 %**, le Maroc sur **9,9 %**, l'Algérie sur **8,7 %** et Andorre sur **3,3 %**. Pour le **Portugal continental**, tous les centres de grille retenus sont plus proches de l'Espagne que d'un autre pays considéré.
+
+L'emprise inclut les Baléares, Ceuta et Melilla, mais pas les Canaries, Madère ni les Açores. Les pourcentages ne décrivent donc pas l'ensemble des territoires espagnols ou portugais.
+
+## Méthode et limites
+
+Nous utilisons les contours [Natural Earth « Admin 0 Countries » à l'échelle 1:10 millions](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/). Pour chaque pays étudié, nous plaçons une **grille de 2 km** dans une projection équivalente, puis recherchons pour chaque centre situé sur son territoire le polygone étranger le plus proche, à l'aide du moteur sphérique `s2`. La part des centres attribués à chaque pays donne une **estimation de part de surface**, pas de population.
+
+Les résultats dépendent de la grille, des contours généralisés et des pays retenus : les limites entre couleurs restent approximatives, et de très petites îles peuvent ne contenir aucun centre. Les pourcentages ne sont pas directement comparables à ceux de l'article de 2020, qui utilisait d'autres données et une autre grille.
+
+Pour définir les pays candidats, nous retenons les entités que Natural Earth associe à une souveraineté de même nom. Les micro-États comme Andorre, Monaco, Saint-Marin et le Vatican sont inclus. En revanche, les dépendances distinctes comme **Jersey, Guernesey et Gibraltar** sont exclues, sans être réattribuées à leur État de rattachement. Les résultats près de ces territoires seraient différents si on les incluait. Cette classification et ces contours ne sont pas une référence juridique.
+
+Les limites départementales sont issues des [contours administratifs Etalab 2022](https://www.data.gouv.fr/datasets/contours-administratifs/), source IGN Admin Express, licence ODbL ; elles servent uniquement à se repérer.
+
+[Code et données sur GitHub](https://github.com/AAudes/Vue_360/tree/main/pays_proche) (dépôt privé) · [Résultats détaillés](resultats.csv).
+
+---
+
+## English: which foreign country is closest?
+
+These maps revisit the [2020 article](https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html). For each location in metropolitan France, Germany, Italy and the mapped part of the Iberian Peninsula, the colour identifies the **nearest foreign country**, measured over the Earth's surface, including across water. It does not indicate which country owns the coloured land, nor a road distance.
+
+In France, Spain is closest for approximately **26.2%** of the mapped area, Switzerland for **22.6%**, the United Kingdom for **16.8%** and Belgium for **16.6%**. In Germany, Czechia leads with **24.3%**. In Italy, France leads with **17.8%**, followed by Switzerland (**16.5%**), Vatican City (**15.2%**) and San Marino (**14.2%**).
+
+Within the mapped Spanish area, Portugal is closest for **48.6%** and France for **29.4%**. Every sampled point in mainland Portugal is closest to Spain. The Spanish area includes the Balearic Islands, Ceuta and Melilla, but excludes the Canary Islands; Madeira and the Azores are also outside the mapped area.
+
+The calculation uses Natural Earth 1:10 million country polygons and the spherical `s2` engine at the centres of a **2 km equal-area grid**. Shares estimate land area, not population. Tiny islands may lack a grid centre, and borders are approximate. We retain Natural Earth entities whose administrative name matches their sovereign name; separate dependencies such as Jersey, Guernsey and Gibraltar are excluded, not assigned to their sovereign state. This choice affects nearby results. French departmental boundaries are Etalab 2022 / IGN Admin Express, ODbL, and are shown for orientation only.
+
+[Code and data on GitHub](https://github.com/AAudes/Vue_360/tree/main/pays_proche) (private repository) · [Detailed results](resultats.csv).

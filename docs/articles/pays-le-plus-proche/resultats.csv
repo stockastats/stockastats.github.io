@@ -1,0 +1,36 @@
+"origine","code","nom_fr","nom_en","cellules","part"
+"FRA","ESP","Espagne","Spain",35904,0.262116997744147
+"FRA","CHE","Suisse","Switzerland",30920,0.225731327157114
+"FRA","GBR","Royaume-Uni","United Kingdom",23069,0.168415135387693
+"FRA","BEL","Belgique","Belgium",22696,0.165692050490228
+"FRA","ITA","Italie","Italy",14222,0.103827649897428
+"FRA","DEU","Allemagne","Germany",4930,0.0359914438190353
+"FRA","AND","Andorre","Andorra",2595,0.0189447863509932
+"FRA","MCO","Monaco","Monaco",1699,0.0124035422005154
+"FRA","LUX","Luxembourg","Luxembourg",942,0.0068770669528461
+"DEU","CZE","Tchéquie","Czech Republic",21708,0.242764482218743
+"DEU","NLD","Pays-Bas","Netherlands",17341,0.193927532990382
+"DEU","POL","Pologne","Poland",13083,0.146309550436144
+"DEU","FRA","France","France",10623,0.118798926414672
+"DEU","DNK","Danemark","Denmark",9351,0.104573920823082
+"DEU","AUT","Autriche","Austria",9103,0.101800492059942
+"DEU","BEL","Belgique","Belgium",4120,0.0460747036457168
+"DEU","CHE","Suisse","Switzerland",2655,0.0296913442182957
+"DEU","LUX","Luxembourg","Luxembourg",1436,0.0160590471930217
+"ITA","FRA","France","France",13434,0.178444290951597
+"ITA","CHE","Suisse","Switzerland",12424,0.165028425694703
+"ITA","VAT","Cité du Vatican","Vatican City",11451,0.152104032729398
+"ITA","SMR","Saint-Marin","San Marino",10684,0.141915944955103
+"ITA","HRV","Croatie","Croatia",7213,0.0958105307900749
+"ITA","MLT","Malte","Malta",6215,0.0825540619520748
+"ITA","ALB","Albanie","Albania",4890,0.064954040699219
+"ITA","AUT","Autriche","Austria",4490,0.0596408267360927
+"ITA","TUN","Tunisie","Tunisia",1837,0.0244009351256575
+"ITA","SVN","Slovénie","Slovenia",1437,0.0190877211625312
+"ITA","GRC","Grèce","Greece",1209,0.0160591892035492
+"ESP","PRT","Portugal","Portugal",60693,0.48610788514677
+"ESP","FRA","France","France",36766,0.294469584718273
+"ESP","MAR","Maroc","Morocco",12353,0.0989387689720075
+"ESP","DZA","Algérie","Algeria",10924,0.0874934924512434
+"ESP","AND","Andorre","Andorra",4119,0.0329902687117056
+"PRT","ESP","Espagne","Spain",21995,1
