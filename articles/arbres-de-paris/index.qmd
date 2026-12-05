@@ -1,0 +1,101 @@
+---
+title: "Où sont les arbres recensés à Paris ?"
+date: "2026-12-05"
+description: "Carte, densité par arrondissement et principaux genres des arbres recensés par la Ville de Paris."
+categories: [cartographie, environnement, visualisation]
+---
+
+Une avenue bordée de platanes, un square, une cour d'école : où se trouvent les arbres recensés par la Ville de Paris ? Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html), nous actualisons la carte et ajoutons une comparaison des arrondissements et des genres botaniques.
+
+## Une carte dessinée par les arbres
+
+![Carte de Paris formée par les points représentant les arbres recensés, hors périmètres des bois de Boulogne et de Vincennes.](arbres.png){.lightbox}
+
+Chaque point représente un arbre du fichier municipal situé dans Paris, à l'exception de ceux placés dans les périmètres des deux bois que nous avons retirés du calcul. Les alignements révèlent les grandes avenues ; les concentrations de points dessinent aussi des jardins et d'autres équipements.
+
+Dans l'export téléchargé le **5 décembre 2026**, le fichier contient **220 299 arbres**, y compris des arbres situés hors des limites administratives de Paris. Après sélection géographique et exclusion des périmètres des deux bois, notre carte en montre **182 693**. Parmi eux, **100 561**, soit environ **55 %**, relèvent de la catégorie « Alignement » du fichier.
+
+**Attention : ce n'est pas la carte de tous les arbres parisiens.** La Ville précise que ses données couvrent une partie des arbres municipaux, mais excluent notamment les ensembles forestiers, les bosquets et les arbres privés. Elles ne sont pas mises à jour en temps réel.
+
+## Combien d'arbres par arrondissement ?
+
+Pour comparer des arrondissements de tailles différentes, nous rapportons le nombre d'arbres recensés à leur surface. La carte montre donc des **arbres recensés par km²**, et non la proportion de sol couverte par leurs feuillages.
+
+![Carte des arrondissements de Paris indiquant le nombre d'arbres recensés par kilomètre carré, hors périmètres des deux bois.](densite.png){.lightbox}
+
+Dans ce périmètre, le **20e arrondissement** arrive en tête avec environ **2 799 arbres recensés par km²**, devant le **13e** (2 573) et le **12e** (2 515). À l'autre extrémité, le **2e** en compte environ **593** et le **9e**, **653**. Ce classement décrit le fichier étudié : il ne classe pas l'ensemble des arbres, publics et privés, ni la qualité du cadre de vie.
+
+| Arrondissement | Arbres recensés | Surface hors bois (km²) | Arbres par km² |
+|---:|---:|---:|---:|
+| 1er | 1 677 | 1,82 | 919 |
+| 2e | 588 | 0,99 | 593 |
+| 3e | 1 294 | 1,17 | 1 105 |
+| 4e | 2 966 | 1,60 | 1 853 |
+| 5e | 3 051 | 2,54 | 1 201 |
+| 6e | 1 815 | 2,15 | 843 |
+| 7e | 8 827 | 4,09 | 2 158 |
+| 8e | 7 727 | 3,88 | 1 991 |
+| 9e | 1 422 | 2,18 | 653 |
+| 10e | 3 767 | 2,89 | 1 303 |
+| 11e | 6 313 | 3,67 | 1 722 |
+| 12e | 17 697 | 7,04 | 2 515 |
+| 13e | 18 391 | 7,15 | 2 573 |
+| 14e | 12 741 | 5,61 | 2 269 |
+| 15e | 18 563 | 8,49 | 2 185 |
+| 16e | 19 692 | 8,32 | 2 367 |
+| 17e | 12 552 | 5,67 | 2 214 |
+| 18e | 11 491 | 6,00 | 1 916 |
+| 19e | 15 369 | 6,79 | 2 263 |
+| 20e | 16 750 | 5,98 | 2 799 |
+
+*La densité est calculée avant arrondi de la surface. Les tableaux complets sont disponibles en fin d'article.*
+
+## Pourquoi retirer les deux bois ?
+
+Les bois de Vincennes et de Boulogne occupent une grande partie des 12e et 16e arrondissements, alors que le jeu des arbres **ne couvre pas les peuplements forestiers**. Ajouter toute leur surface au dénominateur sans disposer de tous leurs arbres fausserait la comparaison.
+
+Nous retirons donc **à la fois** les surfaces des deux objets « bois » de la couche des espaces verts et les arbres recensés dans ces mêmes polygones. Certaines enclaves, représentées séparément dans la couche de la Ville, restent incluses. Ces contours constituent un choix de méthode, pas une frontière naturelle parfaite.
+
+Pour illustrer son importance, si nous gardons les bois et les arbres du fichier qui s'y trouvent, la densité calculée passe de **2 515 à 1 535** arbres par km² dans le 12e, et de **2 367 à 1 452** dans le 16e. Ce deuxième calcul ne compte toujours pas les arbres forestiers absents : il illustre l'effet du périmètre, pas la densité réelle des bois.
+
+## Quels arbres retrouve-t-on le plus ?
+
+![Barres horizontales des dix genres botaniques les plus fréquents parmi les arbres recensés, avec Platanus en tête.](genres.png){.lightbox}
+
+Le genre **Platanus**, celui des platanes, arrive nettement en tête avec **37 697 arbres**, soit **20,6 %** des arbres de notre périmètre. Viennent **Aesculus** (marronniers, 10,7 %), **Tilia** (tilleuls, 10,0 %) et **Acer** (érables, 8,3 %). Ensemble, ces quatre genres représentent environ la moitié du fichier retenu.
+
+Un **genre botanique** peut regrouper plusieurs espèces : ce graphique ne dit donc pas quelles espèces ou variétés précises dominent. Les pourcentages utilisent tous les arbres du périmètre comme dénominateur, y compris ceux sans genre renseigné.
+
+## Et leur hauteur ?
+
+Pour **173 196 arbres**, soit environ **94,8 %** de notre sélection, le fichier indique une hauteur strictement positive. Parmi ces valeurs, la **médiane est de 9 mètres** : la moitié des hauteurs positives renseignées sont inférieures ou égales à cette valeur et l'autre moitié supérieures ou égales.
+
+Les hauteurs nulles ou absentes sont exclues de ce calcul. Les mesures n'ont pas été vérifiées individuellement et ne sont pas nécessairement récentes ; cette médiane ne décrit pas les arbres non recensés.
+
+## Méthode et sources
+
+Nous projetons les coordonnées en **Lambert-93**, puis attribuons les arbres aux arrondissements selon leur position géographique. Les **26 175 arbres hors Paris** sont exclus, ainsi que les **11 431 arbres** situés dans les périmètres des deux bois à l'intérieur de Paris. La surface utilisée est celle des polygones administratifs après retrait de ces mêmes périmètres.
+
+Sources : [Arbres](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) et [Espaces verts et assimilés](https://opendata.paris.fr/explore/dataset/espaces_verts/), Ville de Paris / Paris Data, [ODbL](https://opendatacommons.org/licenses/odbl/). Les exports ont été téléchargés le 5 décembre 2026 ; le portail indiquait une mise à jour du fichier des arbres le 4 décembre.
+
+L'article de 2020 indiquait environ **164 000 arbres**, mais les résultats ne sont pas directement comparables : les données, les périmètres et la méthode peuvent différer. Une variation du nombre enregistré ne mesure pas à elle seule des plantations ou des abattages.
+
+[Code et données figées sur GitHub](https://github.com/AAudes/StockAStats/tree/main/arbres-paris) · [Densités par arrondissement](arrondissements.csv) · [Genres](genres.csv) · [Catégories de lieu](domaines.csv) · [Indicateurs](indicateurs.csv).
+
+---
+
+## English: where are Paris's recorded trees?
+
+This update to the [2020 article](https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html) maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.
+
+The export downloaded on **5 December 2026** contains **220,299** records, including trees outside the city. Spatially selecting Paris and excluding the mapped footprints of the Bois de Boulogne and Bois de Vincennes leaves **182,693** trees; about **55%** are in the dataset's street-alignment category.
+
+On this basis, the **20th arrondissement** has around **2,799 recorded trees per km²**, followed by the **13th** (2,573) and **12th** (2,515). The **2nd** has around **593**. These are counts of recorded trees, not total tree density or canopy coverage.
+
+For the two woods, we remove both their mapped areas and the recorded points inside those same polygons. Some separately mapped enclaves remain included. Keeping the woods would lower the calculated figures for the 12th and 16th to about **1,535** and **1,452** per km², but the missing forest trees would still not be counted.
+
+The most common genus is **Platanus** (plane trees), with **37,697**, or **20.6%** of the selected records; it is followed by **Aesculus**, **Tilia** and **Acer**. A genus can include several species. Among the **173,196** strictly positive recorded heights, the median is **9 metres**; zero or missing heights are excluded, and the measurements were not independently checked.
+
+Sources: City of Paris / Paris Data, [Trees](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) and [Green spaces](https://opendata.paris.fr/explore/dataset/espaces_verts/), [ODbL](https://opendatacommons.org/licenses/odbl/). Areas and spatial selections use Lambert-93. Differences from the 2020 article cannot be interpreted as net planting or removal because coverage and methods may differ.
+
+[Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/arbres-paris) · [Arrondissement results](arrondissements.csv) · [Genera](genres.csv) · [Land categories](domaines.csv) · [Summary](indicateurs.csv).
