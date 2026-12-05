@@ -45,6 +45,20 @@ Ce chiffre décrit les **rectangles de ces 14 points**, pas un facteur de défor
 
 Pour illustrer cette sensibilité, si l'on retire une ville à la fois, le facteur varie entre **5,0 et 5,7** pour les 13 villes restantes. Ce n'est pas un intervalle de confiance : cela montre seulement l'effet de ces retraits sur notre sélection.
 
+## Et si l'on corrigeait l'aplatissement ?
+
+Essayons maintenant de rapprocher les deux cartes. Nous étirons le fac-similé en hauteur et le repositionnons pour rapprocher les 14 villes de leurs coordonnées actuelles, **sans rotation ni déformation locale**. L'échelle horizontale et l'échelle verticale sont ajustées séparément sur ces villes ; l'image entière subit ensuite la même transformation.
+
+![Superposition de la table étirée et du contour de la France actuelle. Des points rouges et bleus, reliés par des traits, montrent les positions anciennes ajustées et les positions modernes des villes.](superposition.png){.lightbox}
+
+Le **contour bleu** est celui de la France actuelle. Pour chaque ville, le point rouge indique sa position sur la table étirée, le point bleu sa position moderne ; le trait montre l'écart entre les deux. La disposition générale devient plus familière, mais les positions ne se superposent pas parfaitement : par exemple, Lyon est relativement proche, tandis que Nantes et Strasbourg restent plus éloignées.
+
+Dans cet ajustement, l'échelle verticale est environ **5,9 fois** l'échelle horizontale. Ce n'est pas exactement le facteur **5,5** calculé plus haut : les rectangles dépendent de leurs seuls points extrêmes, tandis que l'ajustement utilise toutes les villes.
+
+Pour les 14 villes ayant servi à l'ajustement, l'écart médian entre les points est d'environ **80 km** dans le plan Lambert-93. Si l'on refait l'ajustement en laissant chaque ville de côté, puis que l'on mesure son écart, la médiane est d'environ **88 km**. Ce second chiffre illustre la sensibilité de l'ajustement ; il ne constitue pas une mesure indépendante de la précision de la carte antique.
+
+Ces résultats dépendent des villes choisies et de l'identification des inscriptions ou symboles. Ils ne mesurent pas la précision des distances routières et ne corrigent pas localement les déformations. La partie occidentale manquante a été reconstituée sur ce fac-similé du XIXe siècle.
+
 ## Données et limites
 
 Les 14 lieux sont une sélection illustrative, pas un échantillon aléatoire de toutes les étapes. Ils proviennent de [Peutinger Map](https://github.com/cyberhirsch/peutinger-map), qui utilise notamment [OmnesViae](https://omnesviae.org/) et [Pleiades](https://pleiades.stoa.org/). Nous avons retenu des lieux dont le projet source qualifie la localisation moderne de précise et dont le placement sur le fac-similé reçoit un score d'au moins 85 sur 100. **Ces scores sont propres au projet source**, pas des probabilités ni une vérification indépendante de notre part.
@@ -53,7 +67,7 @@ Les points du fac-similé correspondent à des inscriptions ou symboles identifi
 
 **Crédits des données :** René Voorburg / OmnesViae, licence MIT ; contributeurs de Pleiades, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ; traitement et positions sur l'image par [Peutinger Map](https://github.com/cyberhirsch/peutinger-map). Les sélections, coordonnées projetées et mesures sont calculées par notre script à partir d'une copie figée.
 
-[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Villes et coordonnées](villes.csv) · [Mesure détaillée](mesure.csv) · [Sensibilité](sensibilite.csv).
+[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Villes et coordonnées](villes.csv) · [Mesure détaillée](mesure.csv) · [Sensibilité](sensibilite.csv) · [Écarts de superposition](superposition.csv).
 
 ---
 
@@ -67,6 +81,10 @@ For these 14 locations, the horizontal/vertical extent is **3,561 / 649 pixels**
 
 Removing one location at a time gives factors from **5.0 to 5.7**. This is a sensitivity check on the chosen locations, not a confidence interval.
 
+We also overlay the facsimile and modern French outline after fitting separate horizontal and vertical scales and translations to the 14 locations, without rotation or local warping. The same transformation is applied to the image and the markers. In the overlay above, red points are the transformed facsimile positions, blue points are modern positions, and the lines connect each pair.
+
+The fitted vertical scale is about **5.9 times** the horizontal scale. Unlike the 5.5 bounding-box ratio, this fit uses every location, not only the extreme points. The median residual is about **80 km** in the Lambert-93 plane for the 14 fitted locations. Refitting without each location in turn and predicting that location gives a median error of about **88 km**. These figures depend on the selected identifications and image placements; they do not measure road-distance accuracy or independently establish the accuracy of the ancient map. The facsimile also reconstructs the missing western section.
+
 The selection is illustrative, and identifications and image placements are uncertain. We use the source project's high-confidence category, not an independently measured probability. Miller's facsimile and Natural Earth are public domain. Place data: René Voorburg / OmnesViae, MIT, and Pleiades contributors, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via Peutinger Map.
 
-[Code and data on GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Locations](villes.csv) · [Detailed calculation](mesure.csv) · [Sensitivity](sensibilite.csv).
+[Code and data on GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Locations](villes.csv) · [Detailed calculation](mesure.csv) · [Sensitivity](sensibilite.csv) · [Overlay residuals](superposition.csv).
