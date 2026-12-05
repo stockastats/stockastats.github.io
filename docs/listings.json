@@ -2,6 +2,7 @@
   {
     "listing": "/articles/index.html",
     "items": [
+      "/articles/decoupage-regions/index.html",
       "/articles/loto-euromillions/index.html",
       "/articles/repartition-populations-regionales/index.html",
       "/articles/avions-doppler/index.html",
@@ -12,6 +13,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/articles/decoupage-regions/index.html",
       "/articles/loto-euromillions/index.html",
       "/articles/repartition-populations-regionales/index.html",
       "/articles/avions-doppler/index.html",
