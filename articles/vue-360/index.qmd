@@ -1,0 +1,78 @@
+---
+title: "Vue à 360° : quel pays rencontre-t-on en premier ?"
+date: "2026-12-05"
+description: "Depuis la tour Eiffel ou cinq autres villes, suivons chaque direction à la surface du globe jusqu'au premier pays ou territoire étranger."
+categories: [cartographie, géographie, visualisation]
+---
+
+Depuis la tour Eiffel, on regarde **plein ouest**. Si notre regard pouvait suivre la surface de la Terre par-delà l'horizon, quel pays rencontrerait-il en premier, une fois la France ignorée ? Le Canada ? Les États-Unis ?
+
+Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/06/vue-360.html), la réponse est toujours surprenante : **la République dominicaine**, à environ **7 100 km** de la tour Eiffel le long de la trajectoire.
+
+Il ne s'agit pas d'une véritable ligne de visée : impossible de voir si loin à cause de la courbure terrestre, sans même parler du relief ou de l'atmosphère. Nous imaginons une trajectoire qui **suit la surface du globe**.
+
+## Pourquoi la République dominicaine ?
+
+Sur une carte classique, suivre l'ouest peut suggérer de rester à la latitude de Paris. Mais nous partons vers l'ouest **au départ**, puis suivons un **grand cercle** : l'équivalent d'une ligne droite sur la sphère. La direction de boussole change au cours du trajet.
+
+![Carte de l'Atlantique montrant la trajectoire de grand cercle depuis la tour Eiffel jusqu'à la République dominicaine, comparée au parallèle de Paris.](paris_ouest.png){.lightbox}
+
+La ligne rouge descend vers les Caraïbes sur cette carte ; le pointillé indique la latitude de départ. Le calcul ignore toutes les terres françaises, y compris si la trajectoire en traverse à nouveau.
+
+## Tourner sur soi-même à Paris
+
+![Anneau des premiers pays et territoires rencontrés selon les 360 directions initiales depuis Paris.](vue_paris.png){.lightbox}
+
+Le nord est en haut, l'est à droite et les directions augmentent dans le sens horaire. Chaque degré correspond à une trajectoire calculée. Les pays ou territoires sont colorés de façon constante entre les six graphiques ; les couleurs sont choisies pour différencier les secteurs voisins. Les traits relient les noms à leurs secteurs. Un même territoire peut apparaître à plusieurs endroits, notamment à cause des îles.
+
+Les secteurs correspondant à **un seul degré** ne portent pas d'étiquette pour éviter de surcharger le dessin : ils restent dans les [résultats détaillés](resultats.csv). Les frontières entre secteurs sont placées à mi-chemin entre deux directions testées ; elles ne sont donc pas des limites mesurées au demi-degré près.
+
+Depuis Paris, les directions vers l'est rencontrent notamment l'Allemagne, la Suisse ou l'Italie. En partant vers l'ouest, de petites variations d'angle peuvent conduire à différentes îles des Caraïbes ou à l'Amérique du Sud.
+
+## Cinq autres points de départ
+
+![Anneau des premiers pays et territoires rencontrés depuis Brest.](vue_brest.png){.lightbox}
+
+Depuis **Brest**, le Brésil apparaît dans **23 directions sur 360**, grâce à un départ vers l'Atlantique qui évite l'Espagne.
+
+![Anneau des premiers pays et territoires rencontrés depuis Calais.](vue_calais.png){.lightbox}
+
+Depuis **Calais**, le Royaume-Uni occupe **97 directions sur 360**. Vers l'est, la Belgique est très proche.
+
+![Anneau des premiers pays et territoires rencontrés depuis Marseille.](vue_marseille.png){.lightbox}
+
+Depuis **Marseille**, l'Italie, l'Espagne et l'Algérie représentent respectivement **128, 73 et 40 directions**, soit environ **67 %** des directions testées à elles trois.
+
+![Anneau des premiers pays et territoires rencontrés depuis Strasbourg.](vue_strasbourg.png){.lightbox}
+
+Depuis **Strasbourg**, l'Allemagne est première dans **241 directions**, soit environ **67 %** du tour.
+
+![Anneau des premiers pays et territoires rencontrés depuis Ajaccio.](vue_ajaccio.png){.lightbox}
+
+Depuis **Ajaccio**, l'Italie arrive en tête dans **230 directions**, soit environ **64 %**.
+
+Ces nombres comptent des directions échantillonnées tous les degrés : ils ne sont pas des mesures exactes de l'ouverture angulaire. Les coordonnées des villes ont été revues, notamment celles de la tour Eiffel ; les résultats peuvent donc différer de l'article de 2020, qui utilisait aussi des contours moins détaillés.
+
+## Comment est fait le calcul ?
+
+Nous utilisons les contours **Natural Earth à l'échelle 1:50 millions**, conservés avec le code. Certains territoires, comme Jersey ou Porto Rico, y sont représentés séparément : nous les présentons donc comme des **pays ou territoires**, sans les réattribuer à leur État de rattachement. Les entités dont la souveraineté est indiquée comme française sont toutes exclues. Ces contours ne constituent pas une référence juridique.
+
+Pour chacune des six villes et chacun des angles entiers de **0° à 359°**, le code construit un grand cercle sur une Terre sphérique, cherche ses intersections avec les polygones et retient la première. La recherche s'arrête avant l'antipode, à 179° de distance angulaire ; les 2 160 directions de cette étude rencontrent toutes un territoire avant cette limite.
+
+La carte est généralisée et les angles sont espacés de 1° : un îlot, une frontière ou une direction précise peuvent donner un autre résultat avec des données plus fines. Les positions des cinq villes autres que Paris sont des approximations de leur centre.
+
+**Code, données et reproduction :** [AAudes/Vue_360 sur GitHub](https://github.com/AAudes/Vue_360). Les [2 160 résultats](resultats.csv) comprennent la direction et la distance calculée.
+
+---
+
+## A 360° view: which country comes first?
+
+Starting at the Eiffel Tower and heading **due west initially**, a great-circle path on a spherical Earth first reaches the **Dominican Republic**, around **7,100 km** away, after excluding French territory. The red curve on the map is that path; the dashed line is Paris's parallel. This is a thought experiment, not actual visibility over the horizon.
+
+The six rings show the first country or territory reached for each initial bearing from 0° to 359°, clockwise from north. Labels identify sectors spanning at least two sampled degrees; the [CSV](resultats.csv) includes every result. Colours remain consistent across cities and are chosen to distinguish adjacent sectors. A territory can appear in several separate sectors.
+
+For example, Italy, Spain and Algeria account for **128, 73 and 40** sampled directions from Marseille. Germany is first in **241** directions from Strasbourg, and Italy in **230** from Ajaccio.
+
+The calculations use a fixed copy of Natural Earth 1:50 million country and territory polygons. Dependencies such as Jersey and Puerto Rico remain separate entities; all entities recorded as French sovereign territory are excluded. The code intersects spherical great-circle paths with the polygons up to 179° from the origin. Results depend on the chosen starting points, the one-degree sampling and the map's simplified boundaries; terrain and actual visibility are not modelled.
+
+[Code and data on GitHub](https://github.com/AAudes/Vue_360).
