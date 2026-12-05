@@ -1,0 +1,85 @@
+---
+title: "Combien de pays peut-on traverser en allant tout droit ?"
+date: "2026-12-05"
+description: "Parallèles, méridiens et grands cercles : trois façons de faire le tour du monde."
+categories: [cartographie, géographie, visualisation]
+---
+
+Imaginons un tour du monde sans routes, sans bateaux et sans obstacles : combien de pays pourrait-on rencontrer en suivant une ligne ? La question semble simple, jusqu'à ce qu'on se rappelle que la Terre est ronde et qu'une ligne droite sur une carte n'est pas forcément un trajet « droit » sur le globe.
+
+Cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html) utilise des contours actualisés et compare **parallèles, méridiens et grands cercles**.
+
+## D'abord, que compte-t-on ?
+
+Nous utilisons les contours [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) à l'échelle 1:10 millions. Le jeu distingue des **pays, territoires et entités disputées** : chacun est compté séparément, une seule fois par trajet, même s'il est rencontré plusieurs fois. L'Antarctique est exclu du décompte.
+
+Il ne s'agit donc pas d'un classement des seuls États souverains. Par exemple, le Groenland est distinct du Danemark dans ce jeu ; la Guyane française appartient à la même entité que la France. Une entité est entièrement colorée sur les cartes même si le trajet n'en traverse qu'une petite partie. Ces contours ne constituent pas une prise de position juridique.
+
+## 1. En suivant un parallèle
+
+![Carte du monde avec le parallèle de 11 degrés nord et les 27 pays et territoires qu'il rencontre.](parallele.png){.lightbox}
+
+Un parallèle relie les points de même latitude. Nous testons les latitudes tous les **0,1°** : parmi elles, le **11e parallèle nord** rencontre le plus d'entités, soit **27**. Il passe notamment par l'Amérique centrale, l'Afrique de l'Ouest et l'Asie du Sud-Est.
+
+L'article de 2020 trouvait déjà 11° nord, mais dénombrait 26 pays. Les contours, la résolution et les choix de périmètre peuvent changer le nombre : nos résultats ne sont pas directement comparables sans connaître exactement les données utilisées à l'époque.
+
+À 11° nord, le tour complet mesure environ **39 300 km** sur une sphère de rayon 6 371 km. Plus on se rapproche d'un pôle, plus les parallèles raccourcissent. À l'exception de l'équateur, ils ne sont pas des grands cercles.
+
+## 2. En passant par les pôles
+
+![Carte du monde avec les deux demi-méridiens opposés à 22,5 degrés est et 157,5 degrés ouest et les 28 entités rencontrées.](meridien.png){.lightbox}
+
+Un demi-méridien va d'un pôle à l'autre. Dans notre grille, le meilleur en rencontre **26**, notamment autour de **22,4° est**. Pour faire un tour complet, il faut lui ajouter le demi-méridien opposé.
+
+Le meilleur tour méridien testé associe **22,5° est** et **157,5° ouest** : il rencontre **28 entités distinctes**. Une même entité coupée sur les deux moitiés ne compte qu'une fois. Sur la carte plane, le trajet semble séparé en deux ; sur le globe, les deux parties se rejoignent aux pôles.
+
+![Deux courbes montrant le nombre d'entités rencontrées selon la latitude pour les parallèles et selon la longitude pour les méridiens complets.](profils.png){.lightbox}
+
+Le graphique présente les longitudes ouest entre −180° et 0° pour les méridiens complets : chaque valeur est associée à sa longitude opposée. Des pics étroits montrent qu'un léger déplacement peut faire entrer ou sortir une petite île ou un territoire.
+
+## 3. Un grand cercle en diagonale
+
+Sur une sphère, un **grand cercle** est l'intersection de la surface avec un plan passant par le centre. L'équateur et les méridiens complets en sont des exemples. Un arc de grand cercle décrit le plus court chemin sur la sphère entre deux points non antipodaux ; le cercle complet permet, lui, de faire un tour du monde.
+
+![Carte d'un grand cercle passant par l'Amérique du Sud, l'Europe et l'Asie, puis l'Australie et la Nouvelle-Zélande ; 36 entités sont colorées.](grand-cercle.png){.lightbox}
+
+Parmi les trajectoires que nous avons testées, celle-ci rencontre **36 pays et territoires**. Elle passe par l'équateur à **61° ouest**, avec un **cap initial de 44°** depuis le nord ; elle rencontre notamment le Brésil, la France via la Guyane, l'Andorre, l'Inde et l'Australie. Le cap change ensuite au fil du trajet : on ne suit pas une direction de boussole constante.
+
+**Ce n'est pas un record mondial démontré.** Nous avons d'abord testé 2 592 grands cercles avec une grille de 5° pour le point équatorial et le cap : le meilleur en rencontrait 33. Une recherche au pas de 1° autour de ce candidat en trouve 36. Des trajectoires entre les points testés ou ailleurs pourraient faire mieux.
+
+## « Tout droit » dépend de la carte
+
+Une ligne droite tracée à la règle dépend de la **projection** choisie. Sur une carte de Mercator, une trajectoire à cap constant — une *loxodromie* — apparaît droite, mais elle n'est généralement pas un grand cercle. À l'inverse, les grands cercles apparaissent droits sur une projection gnomonique, dans la zone qu'elle peut représenter.
+
+Une précision par rapport à l'article de 2020 : la projection gnomonique **ne conserve pas les distances**, même si elle représente les grands cercles par des droites ([Esri](https://desktop.arcgis.com/en/arcmap/latest/map/projections/gnomonic.htm)). Et sur le globe, la ligne reste une courbe à la surface, pas une droite passant à travers la Terre.
+
+## Sensibilité et méthode
+
+| Pas testé | Parallèle | Demi-méridien | Méridien complet |
+|---:|---:|---:|---:|
+| 0,25° | 27 | 26 | 28 |
+| 0,1° | 27 | 26 | 28 |
+
+Dans les deux grilles, les **meilleurs nombres observés** sont identiques. Cela ne prouve pas qu'une latitude ou une longitude intermédiaire ne fasse pas mieux. Les petits territoires, les frontières et leur représentation dans les données peuvent aussi changer le résultat.
+
+Pour les grands cercles, les points sont calculés sur une sphère puis reliés par de courts segments en longitude-latitude. Pour le meilleur candidat, les pas de tracé de **0,1° et 0,05° d'arc** donnent la même liste de 36 entités. Le calcul compte les intersections avec les contours ; pour les trajets présentés, nous avons vérifié que la ligne passe aussi à l'intérieur de chaque entité retenue.
+
+Les contours proviennent de **Natural Earth 5.1.1**, domaine public ; la carte utilise la projection Equal Earth. Il s'agit d'une expérience géométrique : elle traverse librement mers, frontières, reliefs et autres obstacles.
+
+[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/voyager-ligne-droite) · [Liste des entités par trajet](entites.csv) · [Résultats](maxima.csv) · [Sensibilité des grilles](sensibilite.csv).
+
+---
+
+## English: how many countries can a straight route cross?
+
+This update to the [2020 article](https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html) compares latitude circles, meridians and great circles using [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 1:10m boundaries. The map counts distinct geographic **entities**, including territories and disputed areas, not just sovereign states. Antarctica is excluded.
+
+Among parallels tested at 0.1° intervals, **11° north** meets 27 entities. The best complete meridian combines **22.5° east and 157.5° west**, meeting 28. Each entity is counted once even if the route crosses it more than once.
+
+The diagonal great-circle example meets **36 entities**. Its equatorial crossing is 61° west and its initial bearing is 44° clockwise from north. This is the best result from a local refinement around the best point in a 5° grid, **not a proven global maximum**.
+
+On a spherical Earth, great circles are geodesics; except for the equator, parallels are not. A constant-bearing rhumb line appears straight on a Mercator map, while a great circle appears straight in a gnomonic projection. A gnomonic projection does **not** preserve distances.
+
+Results depend on the chosen boundaries and sampling. The selected great-circle route gives the same entity list using arc steps of 0.1° and 0.05°, but other routes or finer angular searches may produce different results.
+
+[Code and data](https://github.com/AAudes/StockAStats/tree/main/voyager-ligne-droite) · [Entities by route](entites.csv) · [Results](maxima.csv).
