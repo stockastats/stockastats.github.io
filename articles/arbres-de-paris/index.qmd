@@ -9,9 +9,9 @@ Une avenue bordée de platanes, un square, une cour d'école : où se trouvent l
 
 ## Une carte dessinée par les arbres
 
-![Carte de Paris formée par les points représentant les arbres recensés, hors périmètres des bois de Boulogne et de Vincennes.](arbres.png){.lightbox}
+![Carte de Paris formée par les points représentant les arbres recensés, colorés selon leur genre botanique, hors périmètres des deux bois.](arbres.png){.lightbox}
 
-Chaque point représente un arbre du fichier municipal situé dans Paris, à l'exception de ceux placés dans les périmètres des deux bois que nous avons retirés du calcul. Les alignements révèlent les grandes avenues ; les concentrations de points dessinent aussi des jardins et d'autres équipements.
+Chaque point représente un arbre du fichier municipal situé dans Paris, à l'exception de ceux placés dans les périmètres des deux bois que nous avons retirés du calcul. Les couleurs distinguent **huit genres botaniques fréquents** ; les autres et les genres non renseignés sont regroupés en gris. Les alignements révèlent les grandes avenues ; les concentrations de points dessinent aussi des jardins et d'autres équipements. Des points peuvent se superposer.
 
 Dans l'export téléchargé le **5 décembre 2026**, le fichier contient **220 299 arbres**, y compris des arbres situés hors des limites administratives de Paris. Après sélection géographique et exclusion des périmètres des deux bois, notre carte en montre **182 693**. Parmi eux, **100 561**, soit environ **55 %**, relèvent de la catégorie « Alignement » du fichier.
 
@@ -60,7 +60,7 @@ Pour illustrer son importance, si nous gardons les bois et les arbres du fichier
 
 ## Quels arbres retrouve-t-on le plus ?
 
-![Barres horizontales des dix genres botaniques les plus fréquents parmi les arbres recensés, avec Platanus en tête.](genres.png){.lightbox}
+![Barres horizontales des dix genres botaniques les plus fréquents parmi les arbres recensés, avec Platanus en tête ; les couleurs correspondent à celles de la carte.](genres.png){.lightbox}
 
 Le genre **Platanus**, celui des platanes, arrive nettement en tête avec **37 697 arbres**, soit **20,6 %** des arbres de notre périmètre. Viennent **Aesculus** (marronniers, 10,7 %), **Tilia** (tilleuls, 10,0 %) et **Acer** (érables, 8,3 %). Ensemble, ces quatre genres représentent environ la moitié du fichier retenu.
 
@@ -87,6 +87,8 @@ L'article de 2020 indiquait environ **164 000 arbres**, mais les résultats ne s
 ## English: where are Paris's recorded trees?
 
 This update to the [2020 article](https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html) maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.
+
+On the map, colours distinguish eight common genera; other or unknown genera are shown in grey. Points may overlap.
 
 The export downloaded on **5 December 2026** contains **220,299** records, including trees outside the city. Spatially selecting Paris and excluding the mapped footprints of the Bois de Boulogne and Bois de Vincennes leaves **182,693** trees; about **55%** are in the dataset's street-alignment category.
 
