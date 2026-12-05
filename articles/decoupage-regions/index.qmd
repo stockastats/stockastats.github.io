@@ -13,6 +13,8 @@ Ce sont des **expériences géométriques**, pas des propositions de circonscrip
 
 Chaque carte présente quatre découpages de la même région : **2, 3, 4 ou 5 zones**. Les couleurs distinguent les groupes ; les pourcentages au-dessus de chaque panneau indiquent la part réelle de population de chaque groupe, dans l'ordre de la légende.
 
+Les traits noirs indiquent les **limites départementales**. Les points blancs repèrent les cinq communes les plus peuplées de la région en 2020 ; les arrondissements de Paris, Lyon et Marseille sont regroupés pour ce classement. Les points sont placés à l'intérieur des contours, sans représenter nécessairement le centre-ville.
+
 ![Découpage de l'Auvergne-Rhône-Alpes en deux à cinq bandes de population comparable.](bandes_Auvergne_Rhone_Alpes.png){.lightbox}
 
 En Auvergne-Rhône-Alpes, avec quatre zones, les groupes représentent environ **25,0 %, 25,0 %, 24,5 % et 25,5 %** de la population. Les bandes ont pourtant des superficies très différentes : cela reflète la répartition inégale des habitants dans la région.
@@ -81,7 +83,7 @@ Les cartes utilisent les **populations municipales INSEE de 2020**, dans les lim
 
 ## Dividing regions into similarly populated areas
 
-The maps above split each of the 13 regions of metropolitan France into **2, 3, 4 and 5 groups** of municipalities, with approximately equal populations. Percentages above each panel show the actual share for each numbered colour. Municipalities and municipal arrondissements remain intact, so exact equality is not always possible.
+The maps above split each of the 13 regions of metropolitan France into **2, 3, 4 and 5 groups** of municipalities, with approximately equal populations. Percentages above each panel show the actual share for each numbered colour. Municipalities and municipal arrondissements remain intact, so exact equality is not always possible. Black lines mark department boundaries; white points indicate the five most populous municipalities in each region in 2020. Paris, Lyon and Marseille are ranked after combining their arrondissements. Points are placed inside the polygons, not necessarily at city centres.
 
 For example, the four groups in Auvergne-Rhône-Alpes contain about **25.0%, 25.0%, 24.5% and 25.5%** of the region's population, despite their very different areas. The selected four-group division in **Corsica** ranges from **14.7% to 35.3%**: minimizing spread does not enforce a maximum population imbalance.
 
