@@ -1,0 +1,68 @@
+---
+title: "Si chaque drapeau ne gardait qu'une couleur"
+date: "2026-12-05"
+description: "Une carte mondiale obtenue en calculant la couleur moyenne des drapeaux, et ce que cette moyenne cache."
+categories: [cartographie, visualisation, couleurs]
+---
+
+Que se passerait-il si l'on résumait chaque drapeau par **une seule couleur** ? Le résultat ne serait plus vraiment un drapeau : les bandes, les étoiles et les emblèmes auraient disparu. Mais on obtiendrait une autre façon de regarder la carte du monde.
+
+Cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/04/average-color-of-national-flags.html) recalcule les couleurs à partir d'une collection de drapeaux figée en mars 2026, puis compare ce que la moyenne montre… et ce qu'elle efface.
+
+## Une carte aux couleurs moyennes
+
+![Carte du monde où chaque pays ou territoire est coloré par la moyenne des pixels de son drapeau ; les zones sans drapeau retenu sont gris clair.](monde.png){.lightbox}
+
+Chaque zone reprend la couleur moyenne de l'image du drapeau qui lui est associée. La Chine apparaît rouge, le Brésil vert et l'Australie bleu foncé ; la France et les États-Unis deviennent plutôt rose ou mauve. Ces couleurs ne figurent pas forcément telles quelles sur les drapeaux : elles résultent du calcul.
+
+La carte colore **238 entités géographiques**, parmi lesquelles figurent aussi des territoires dépendants et des entités disputées : il ne s'agit pas de 238 États indépendants. Trois zones sans code associé sont grisées ; l'Antarctique n'est pas représenté. Les très petits territoires peuvent être difficiles à distinguer.
+
+## Comment résumer un drapeau ?
+
+Une image numérique donne à chaque pixel trois valeurs : **rouge, vert et bleu**. Nous calculons la moyenne de chacune de ces trois composantes sur l'ensemble du drapeau. Les pixels entièrement transparents sont exclus ; les pixels partiellement transparents contribuent proportionnellement à leur opacité.
+
+Cette précaution compte notamment pour le **Népal**, dont le drapeau n'est pas rectangulaire : le fond transparent autour du dessin ne doit pas devenir une couleur du drapeau. Les images sont rendues à **600 pixels de large**, sans modifier leurs proportions.
+
+Le calcul utilise les valeurs **sRGB encodées** des images, comme dans une moyenne numérique simple. Ce n'est ni un mélange de peinture ni une moyenne tenant compte de la perception humaine ; une autre méthode de mélange pourrait produire une autre couleur.
+
+## La moyenne cache le dessin
+
+![Six exemples comparant les parts des nuances les plus fréquentes à une couleur moyenne : France, Pays-Bas, États-Unis, Japon, Brésil et Afrique du Sud.](melanges.png){.lightbox}
+
+À gauche, chaque barre présente les **quatre nuances exactes les plus fréquentes**, dans l'ordre de leur fréquence ; le gris clair regroupe toutes les autres nuances, y compris celles produites sur les contours. Ces segments ne reproduisent pas le dessin des drapeaux. À droite, un seul carré montre leur moyenne.
+
+La France et les Pays-Bas ont des couleurs moyennes proches, alors que leurs bandes ne sont pas disposées de la même façon et que les nuances utilisées diffèrent. Le Japon, dont le fond est largement blanc, donne un rose clair ; le Brésil reste vert. L'Afrique du Sud aboutit à un gris sombre, bien que son drapeau soit multicolore.
+
+La moyenne **perd la disposition et les contrastes** : deux dessins différents peuvent avoir la même moyenne. Elle ne permet pas non plus de retrouver les proportions de chaque couleur. Dans nos images, par exemple, les trois couleurs françaises couvrent chacune environ un tiers de la surface ; la couleur moyenne ne suffit pas à le deviner.
+
+## Une correction depuis l'article de 2020
+
+L'article d'origine citait la Libye comme exemple de drapeau entièrement vert. Ce drapeau a été utilisé **de 1977 à 2011** ; le drapeau repris en 2011 comporte des bandes rouge, noire et verte ainsi qu'un croissant et une étoile blancs. Notre carte utilise cette représentation plus récente ([Britannica](https://www.britannica.com/topic/flag-of-Libya)).
+
+Un drapeau et son contexte peuvent changer : la collection utilisée ici n'est pas une garantie que chaque représentation soit la seule en usage. Pour l'Afghanistan, elle retient le drapeau tricolore de l'ancienne République, alors que les autorités de fait utilisent un drapeau blanc ([contexte](https://nukta.com/why-afghanistans-flag-keeps-changing)). Ces choix influencent directement la couleur obtenue.
+
+## Sources et limites
+
+Les images analysées proviennent de [country-flags](https://github.com/hampusborgos/country-flags/tree/c09927e63705529bbf59ca6684cd9b23225dddad/svg), révision `c09927e` du **10 mars 2026**. Les couleurs décrivent ces fichiers : les nuances, les emblèmes, la résolution et le moteur de rendu peuvent modifier légèrement les résultats.
+
+Les contours proviennent de [Natural Earth « Admin 0 Countries » 1:50 millions](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/), version 5.1.1, domaine public. La jointure utilise les codes du jeu géographique, dont `XK` pour le Kosovo. Les limites et les associations de drapeaux ne constituent pas une prise de position juridique.
+
+Le code conserve les résultats chiffrés et les contours ; les images de drapeaux ne sont pas redistribuées. Le recalcul les télécharge depuis la révision indiquée.
+
+[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/drapeaux) · [Couleurs par territoire](couleurs-par-territoire.csv) · [Nuances les plus fréquentes](dominantes.csv).
+
+---
+
+## English: what if each flag had only one colour?
+
+This update to the [2020 article](https://stockastats.blogspot.com/2020/04/average-color-of-national-flags.html) colours each mapped area using the average pixels of its associated flag image. The map shows **238 geographic entities**, including dependent territories and disputed areas, not 238 independent states. Three unmatched areas are grey; Antarctica is omitted.
+
+Each SVG is rendered at 600 pixels wide without changing its proportions. We average the **encoded sRGB channels**, weighting by opacity; transparent pixels do not contribute, including those outside Nepal's non-rectangular flag. This is neither a perceptual colour average nor a physical paint mixture.
+
+The comparison above shows the four most frequent exact pixel colours and groups all remaining shades in grey. Its segments are ordered by frequency, not by their position on a flag. A single average loses the design, contrast and individual colour proportions: France and the Netherlands, for example, produce broadly similar mauve tones despite different layouts and shades.
+
+The 2020 article described Libya's flag as entirely green. That flag was used from **1977 to 2011**; the later flag used here has red, black and green bands with a white crescent and star ([Britannica](https://www.britannica.com/topic/flag-of-Libya)). Flag choices may be contested or change: the source uses the former Afghan Republic's tricolour, while the de facto authorities use a white flag ([context](https://nukta.com/why-afghanistans-flag-keeps-changing)).
+
+Flag images: [country-flags](https://github.com/hampusborgos/country-flags/tree/c09927e63705529bbf59ca6684cd9b23225dddad/svg), revision `c09927e` from 10 March 2026. Boundaries: [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/) 1:50m, version 5.1.1, public domain. The boundaries and flag assignments are not legal statements; colour values depend on the chosen images and rendering.
+
+[Code and data](https://github.com/AAudes/StockAStats/tree/main/drapeaux) · [Colours by territory](couleurs-par-territoire.csv) · [Most frequent shades](dominantes.csv).
