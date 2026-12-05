@@ -1,13 +1,13 @@
 ---
 title: "Loto ou EuroMillions : quelles chances et quels gains ?"
 date: "2026-12-05"
-description: "Une comparaison des probabilités et des gains historiques par rang, sans oublier le prix de la grille."
+description: "Les gains sont-ils proportionnels à leur rareté ? Une comparaison du Loto et de l'EuroMillions jusqu'en 2026."
 categories: [probabilités, loteries, statistiques]
 ---
 
 Une chance sur 19 millions ou sur 140 millions ? Le Loto et l'EuroMillions proposent des jackpots très différents, mais aussi des chances de gagner très différentes. Reprenons [l'article publié en 2021](https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html) avec un graphique reproductible et quelques précautions supplémentaires.
 
-**En bref :** le jackpot du Loto est environ 7,3 fois plus probable par grille. Pour les gains intermédiaires, la comparaison dépend du rang et du montant effectivement distribué. Cela ne permet pas de conclure que le Loto est toujours plus rentable, ni que l'un des deux est un placement.
+**En bref :** rapportés au coût moyen nécessaire pour atteindre leur rang, les petits gains et les jackpots remportés ressortent davantage que les gains intermédiaires. Dans cet échantillon historique, les points dessinent globalement un U irrégulier. Il ne s'agit pas d'une garantie pour les futurs tirages.
 
 ## Deux grilles, deux jeux
 
@@ -22,13 +22,51 @@ La probabilité d'obtenir tous les numéros est donc :
 
 Les autres rangs sont beaucoup plus fréquents. Sur la seule combinaison principale, la probabilité d'obtenir un gain quelconque est d'environ **1 sur 6** au Loto et **1 sur 13** à l'EuroMillions. Un gain brut peut toutefois être inférieur ou égal au prix de la grille.
 
-## Comparer la rareté et les gains
+## Le gain rapporté à l'espérance du coût
 
-![Gains médians par rang en fonction de leur rareté au Loto et à l'EuroMillions, avec les 10e et 90e percentiles des rapports observés.](comparaison_2021.png)
+Si un rang a une probabilité $p$ par grille, le nombre moyen de grilles nécessaires pour l'obtenir une première fois est $1/p$, pour des essais indépendants. À prix de grille constant, le coût moyen correspondant est donc $\text{mise}/p$. Nous comparons le gain moyen observé à ce coût :
 
-Chaque point représente un rang de gain : plus il est à droite, plus le rang est rare ; plus il est haut, plus le gain médian est élevé. Les deux axes sont logarithmiques. Les segments représentent les **10e et 90e percentiles des gains positifs observés**, et non un intervalle de confiance.
+$$
+\text{Indicateur du rang}
+= \frac{\text{gain moyen observé}}{\text{mise}/p}
+= \frac{p \times \text{gain moyen observé}}{\text{mise}}.
+$$
 
-Les données utilisées sont les archives présentes dans le dépôt : **209 tirages Loto du 5 février 2020 au 5 juin 2021** et **140 tirages EuroMillions du 4 février 2020 au 4 juin 2021**. Le graphique ne décrit donc pas les gains actuels. Pour chaque rang, nous retenons les rapports positifs publiés : les rapports nuls, notamment lorsqu'il n'y a pas de gagnant, sont exclus. Les médianes et percentiles sont ainsi conditionnés aux rapports disponibles ; les rangs les plus rares disposent de moins d'observations. Le jackpot est exclu, car son montant et son partage dépendent notamment des reports et du nombre de gagnants.
+Si un rang est 100 fois plus rare qu'un autre, son gain doit être 100 fois plus élevé pour atteindre le même indicateur. S'il ne rapporte que 20 fois plus, son indicateur est cinq fois plus faible. L'indicateur est exprimé en pourcentage de la mise ; il décrit **un rang**, pas le rendement total du jeu.
+
+![Gain moyen rapporté au coût moyen pour atteindre chaque rang au Loto et à l'EuroMillions. Les points dessinent un U irrégulier, avec des jackpots conditionnés aux tirages gagnants.](contribution_2021.png){.lightbox}
+
+À gauche figurent les rangs les plus fréquents, à droite les plus rares. Des points à la même hauteur signifieraient que les gains compensent exactement leur différence de rareté. Dans les deux jeux, les points descendent vers les rangs intermédiaires puis remontent vers les très gros gains : ils ne forment toutefois pas un U parfaitement régulier. Les axes sont logarithmiques.
+
+La **couleur** indique le nombre de numéros corrects ; la **forme** indique le nombre d'étoiles correctes ou si le numéro Chance est correct. Chaque point porte aussi une étiquette : **n** signifie bon numéro, **E** bonne étoile et **C** numéro Chance correct. Par exemple, `3n+2E` signifie trois numéros et deux étoiles ; `4n+0C` signifie quatre numéros sans le numéro Chance. `0/1n+1C` regroupe zéro ou un numéro avec le numéro Chance. Dans l'ancienne formule du Loto, `*C` et la forme « Indifférent » signifient que le rang est le même avec ou sans numéro Chance.
+
+Par exemple, dans les données EuroMillions, **2 numéros sans étoile** apparaissent environ une fois sur 22 pour un gain moyen de **3,97 €** ; **4 numéros sans étoile** apparaissent environ une fois sur 13 811 pour **40,80 €**. Le second rang est environ **632 fois plus rare**, mais ne rapporte qu'environ **10 fois plus** : son indicateur est donc environ **61 fois plus faible**.
+
+Le calcul utilise les archives du dépôt : **209 tirages Loto du 5 février 2020 au 5 juin 2021** et **140 tirages EuroMillions du 4 février 2020 au 4 juin 2021**. Les rapports nuls sont exclus. Pour les jackpots (`5n+1C` et `5n+2E`), seuls les tirages avec gagnant et rapport positif sont retenus : **39 au Loto et 25 à l'EuroMillions**. Le nombre de gagnants EuroMillions est celui de l'ensemble des pays participants. La moyenne du jackpot est donc **conditionnée aux tirages gagnants**, pas une moyenne sur tous les tirages : reports, nombre de participants et partage influencent les montants. La remontée des jackpots décrit cet échantillon et ne démontre pas à elle seule une rentabilité générale. Les moyennes des autres rangs sont également conditionnées aux rapports positifs disponibles.
+
+## La forme change-t-elle selon les époques ?
+
+Étendons l'analyse aux archives disponibles jusqu'au **2 décembre 2026 pour le Loto** et au **4 décembre 2026 pour l'EuroMillions**. Chaque panneau a les mêmes échelles que les autres panneaux du même jeu : on peut comparer les formes et niveaux. Chaque point représente toujours le gain moyen du rang rapporté au coût moyen pour l'atteindre.
+
+![Évolution du rapport entre gain et coût moyen au Loto, par période de 2008 à 2026, avec les combinaisons de chaque rang.](evolution_loto.png){.lightbox}
+
+![Évolution du rapport entre gain et coût moyen à l'EuroMillions, par période de 2004 à 2026, avec les combinaisons de chaque rang.](evolution_euromillions.png){.lightbox}
+
+Le creux des gains intermédiaires et la remontée aux extrémités se retrouvent globalement dans ces échantillons, mais pas sous la forme d'un U parfaitement lisse, notamment pour le Loto.
+
+- **Loto :** de 2008 à mars 2017, six rangs regroupaient notamment les gains à 2, 3 ou 4 numéros avec ou sans numéro Chance ; depuis mars 2017, neuf rangs distinguent plus souvent ce numéro. Le prix de la grille simple est passé de 2 € à 2,20 €. L'ancien Loto à 6 numéros, avant octobre 2008, n'est pas inclus.
+- **EuroMillions :** les étoiles sont passées de 9 à 11 en mai 2011, puis à 12 en septembre 2016. Certains numéros de rang ont changé de combinaison : les probabilités sont recalculées pour chaque formule. La grille française valait 2 € avant My Million en février 2014, puis 2,50 €.
+- Les périodes 2020–2021 et 2022–2025 sont des découpages d'observation, pas nécessairement des changements de règles. L'année 2026 est séparée au **4 mai**, date d'un changement du taux de retour au joueur annoncé par la FDJ pour le Loto ; la même coupure est utilisée pour l'EuroMillions pour faciliter la comparaison, sans supposer de réforme de celui-ci.
+
+Les montants sont nominaux, sans correction de l'inflation. Les points des jackpots restent conditionnés aux tirages gagnants : en 2026, l'EuroMillions ne compte que **3 jackpots remportés avant mai et 7 ensuite** dans ces données ; les deux valeurs sont donc particulièrement instables. Ces comparaisons n'isolent pas l'effet des réformes, de la participation ou des reports.
+
+## Comparer directement rareté et gains
+
+![Gains médians par rang en fonction de leur rareté au Loto et à l'EuroMillions.](comparaison_2021.png){.lightbox}
+
+Chaque point représente un rang de gain : plus il est à droite, plus le rang est rare ; plus il est haut, plus le gain médian est élevé. Les deux axes sont logarithmiques.
+
+Ce second graphique utilise les mêmes archives historiques, mais montre les **médianes** plutôt que les moyennes et exclut le jackpot. Les médianes sont conditionnées aux rapports positifs disponibles ; les rangs les plus rares disposent de moins d'observations.
 
 Dans cet échantillon, quatre numéros sans numéro Chance au Loto correspondent à environ **1 chance sur 9 631**, pour un gain médian brut de **465 €**. À l'EuroMillions, trois numéros et deux étoiles correspondent à environ **1 chance sur 14 125**, pour **61,50 €** de gain médian. Ces rangs ne sont pas exactement aussi rares et leurs gains varient selon le tirage : c'est une comparaison illustrative, pas une promesse de gain.
 
@@ -54,14 +92,15 @@ $$
 
 ## Et la rentabilité ?
 
-Pour une grille, l'espérance de gain combine **tous** les rangs : $\sum P(\text{rang})\times\text{gain du rang}$. Il faut ensuite déduire la mise. Comparer un seul rang, ou calculer le coût moyen nécessaire pour atteindre ce rang, ne suffit pas à calculer la rentabilité totale. Ici, les rapports historiques positifs ne permettent pas d'estimer correctement l'espérance du jackpot, ni celle des codes associés : **aucun rendement global n'est calculé**.
+Pour une grille, l'espérance de gain combine **tous** les rangs : $\sum P(\text{rang})\times\text{gain du rang}$. Il faut ensuite déduire la mise. L'indicateur ci-dessus utilise des moyennes historiques conditionnelles comme gains de référence : il décrit leur rapport à la rareté, mais ne calcule pas l'espérance réelle du jackpot pour chaque tirage. Comparer un seul rang ne suffit pas à calculer la rentabilité totale. En particulier, les codes associés sont exclus : **aucun rendement global n'est calculé**.
 
 Les jeux de loterie comportent un risque de perte ; ils ne constituent pas une stratégie d'investissement. Voir [Joueurs Info Service](https://www.joueurs-info-service.fr/) pour une aide indépendante.
 
 ## Sources et code
 
 - [Article original, 5 juin 2021](https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html).
-- Archives de tirages FDJ incluses dans le [dépôt de code](https://github.com/AAudes/Loto_Euromillions) ; voir `comparaison_2021.R` pour les calculs et le graphique.
+- Archives de tirages FDJ : [Loto](https://www.fdj.fr/jeux-de-tirage/loto/historique) et [EuroMillions](https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique), incluses dans le [dépôt de code](https://github.com/AAudes/Loto_Euromillions) ; voir `comparaison_2021.R` et `comparaison_periodes.R`.
+- [Historique des changements de l'EuroMillions](https://www.touslesresultats.com/euromillions/histoire-de-leuromillions-20-ans-devolution-depuis-2004-5891.html) et [historique du Loto](https://www.touslesresultats.com/loto/histoire-du-loto-francais-50-ans-devolution-depuis-1976-5875.html).
 - Présentation FDJ des chances au [Loto](https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-loto-120326) et à l'[EuroMillions](https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-euromillions-020326).
 
 ---
@@ -70,17 +109,51 @@ Les jeux de loterie comportent un risque de perte ; ils ne constituent pas une s
 
 ## Loto or EuroMillions: odds and payouts
 
-The French Loto jackpot is about **7.3 times more likely per ticket** than the EuroMillions jackpot: 1 in 19,068,840 versus 1 in 139,838,160. This revisits the [2021 article](https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html). It does not establish that either game is always more profitable.
+How does a prize compare with the average cost of reaching its tier? In this historical sample, frequent small prizes and won jackpots stand out relative to intermediate prizes, forming an approximately U-shaped pattern. This revisits the [2021 article](https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html); it is not a prediction of future returns.
 
-Loto uses 5 numbers from 49 and one Chance number from 10; EuroMillions uses 5 numbers from 50 and two stars from 12. The reference prices for a standard French ticket are €2.20 and €2.50 respectively. Promotional codes and optional games are excluded. The probability of any prize on the main draw is roughly **1 in 6** for Loto and **1 in 13** for EuroMillions; a gross prize may be no greater than the ticket price.
+Loto uses 5 numbers from 49 and one Chance number from 10; EuroMillions uses 5 numbers from 50 and two stars from 12. The French Loto jackpot is about **7.3 times more likely per ticket**: 1 in 19,068,840 versus 1 in 139,838,160. Standard French tickets cost €2.20 and €2.50 respectively. Promotional codes and optional games are excluded. The probability of any prize on the main draw is roughly **1 in 6** for Loto and **1 in 13** for EuroMillions; a gross prize may be no greater than the ticket price.
+
+## Payout relative to the expected cost
+
+If a tier has probability $p$ per ticket, the expected number of independent tickets needed to reach it for the first time is $1/p$. At a constant ticket price, its expected cost is therefore $\text{price}/p$. We compare the observed average prize with this cost:
+
+$$
+\text{Tier indicator}
+= \frac{\text{observed mean prize}}{\text{price}/p}
+= \frac{p \times \text{observed mean prize}}{\text{price}}.
+$$
+
+If a tier is 100 times rarer, it must pay 100 times more to have the same indicator. If it pays only 20 times more, its indicator is five times lower.
+
+![Average prize divided by the expected cost to reach each tier. The points are roughly U-shaped; jackpots are conditional on winning draws.](contribution_2021.png){.lightbox}
+
+The x-axis moves from frequent tiers to rare tiers; points at the same height would mean that payouts exactly compensate for differences in rarity. Both axes are logarithmic. The points dip for intermediate prizes and rise again for the largest prizes, although the pattern is not perfectly smooth.
+
+**Colour** shows the number of matching numbers; **shape** shows the number of matching stars or whether the Chance number matches. Labels show the combination: **n** means matching numbers, **E** matching stars and **C** the correct Chance number. For example, `3n+2E` means three numbers and two stars; `4n+0C` means four numbers without the Chance number. `0/1n+1C` means zero or one number with Chance. In the older Loto format, `*C` and the “Indifférent” shape mean the tier pays with or without Chance.
+
+For example, EuroMillions **2 numbers without a star** occur about once in 22 tickets, with a mean payout of **€3.97**. **4 numbers without a star** occur once in 13,811 tickets and paid **€40.80** on average. The latter is about **632 times rarer** but pays only **10 times more**, so its indicator is about **61 times lower**.
+
+The sample contains 209 Loto draws from 5 February 2020 to 5 June 2021 and 140 EuroMillions draws from 4 February 2020 to 4 June 2021. Zero reports are excluded. Jackpot points (`5n+1C` and `5n+2E`) use only draws with a winner and a positive payout: **39 Loto and 25 EuroMillions draws**, using Europe-wide winners for EuroMillions. These means are **conditional on winning draws**, not averages over all draws; rollovers, participation and prize sharing affect jackpots. The rise at the jackpot describes this sample, not a general guarantee. Other tier means are also conditional on positive reported payouts.
+
+## Comparing periods through 2026
+
+The extended archives run through **2 December 2026 for Loto** and **4 December 2026 for EuroMillions**. Panels for the same game use common scales.
+
+![Loto prize-to-expected-cost indicator by period from 2008 to 2026, with combinations labelled.](evolution_loto.png){.lightbox}
+
+![EuroMillions prize-to-expected-cost indicator by period from 2004 to 2026, with combinations labelled.](evolution_euromillions.png){.lightbox}
+
+The intermediate dip and rise at the extremes broadly recur, although the pattern is irregular. Loto used six tiers in 2008–2017, with several tiers paying regardless of the Chance number; nine tiers replaced them in March 2017. Its earlier six-number format is excluded. EuroMillions used 9 stars until May 2011, 11 until September 2016, and 12 thereafter. Tier mappings and probabilities are recalculated for each format.
+
+French standard-ticket prices were €2 for Loto before March 2017 and €2 for EuroMillions before My Million in February 2014, then €2.20 and €2.50 respectively. Values are nominal and not inflation-adjusted. The periods 2020–2021 and 2022–2025 are observation windows, not necessarily rule changes. Both games are split at 4 May 2026 to facilitate comparison; FDJ announced a change to Loto's payout rate on that date, not necessarily to EuroMillions. The 2026 EuroMillions jackpot points are based on only **3 and 7 winning draws** respectively and are especially unstable. Differences cannot be attributed to rule changes alone.
 
 ## How do prize tiers compare?
 
-![Median gross prizes by tier versus their rarity, with the 10th and 90th percentiles of observed payouts.](comparaison_2021.png)
+![Median gross prizes by tier versus their rarity.](comparaison_2021.png){.lightbox}
 
-Each dot is a prize tier. Both axes are logarithmic. The vertical segments show the **10th and 90th percentiles of positive recorded payouts**, not confidence intervals. The sample comprises 209 Loto draws from 5 February 2020 to 5 June 2021 and 140 EuroMillions draws from 4 February 2020 to 4 June 2021; these are historical, not current, payouts.
+Each dot is a prize tier. Both axes are logarithmic. The sample comprises 209 Loto draws from 5 February 2020 to 5 June 2021 and 140 EuroMillions draws from 4 February 2020 to 4 June 2021; these are historical, not current, payouts.
 
-Zero reports are excluded, so summaries are conditional on positive reported payouts and rare tiers have fewer observations. The jackpot is excluded because rollovers and the number of winners affect it. In this sample, four numbers without the Chance number at Loto had odds of approximately **1 in 9,631** and a median gross payout of **€465**. Three numbers and two stars at EuroMillions had odds of **1 in 14,125** and a median of **€61.50**. The odds are not identical and payouts vary. The original article omitted EuroMillions' 13th tier, two numbers without a star; it is included here.
+This second chart uses medians rather than means and excludes the jackpot. Summaries are conditional on positive reported payouts and rare tiers have fewer observations. In this sample, four numbers without the Chance number at Loto had odds of approximately **1 in 9,631** and a median gross payout of **€465**. Three numbers and two stars at EuroMillions had odds of **1 in 14,125** and a median of **€61.50**. The odds are not identical and payouts vary. The original article omitted EuroMillions' 13th tier, two numbers without a star; it is included here.
 
 ## The calculation
 
@@ -102,6 +175,6 @@ $$
 
 ## Return and limitations
 
-Expected payout sums probability times payout across **all** tiers; net return also subtracts the ticket price. The cost of reaching a single tier is not the overall return. The historical positive reports used here cannot reliably estimate jackpot or promotional-code returns, so we do not calculate an overall return. Lotteries involve a risk of loss and are not an investment strategy.
+Expected payout sums probability times payout across **all** tiers; net return also subtracts the ticket price. The indicator uses conditional historical means as reference prizes, not the actual expected jackpot for every draw. The cost of reaching a single tier is not the overall return. Promotional codes are excluded, so we do not calculate an overall return. Lotteries involve a risk of loss and are not an investment strategy.
 
 Reproduce the calculation and chart with [the R code and archived data](https://github.com/AAudes/Loto_Euromillions). For the games and prices, see FDJ's [Loto](https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-loto-120326) and [EuroMillions](https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-euromillions-020326) descriptions.
