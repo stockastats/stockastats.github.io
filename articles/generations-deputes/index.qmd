@@ -1,0 +1,58 @@
+---
+title: "Quelles générations ont siégé à l'Assemblée nationale ?"
+date: "2026-12-05"
+description: "De 1958 à aujourd'hui, les décennies de naissance des députés de la Ve République."
+categories: [histoire, visualisation, statistiques]
+---
+
+Comment les générations se succèdent-elles à l'Assemblée nationale ? Dans [l'article de 2021](https://stockastats.blogspot.com/2021/03/quelles-generations-de-deputes-ont.html), nous explorions cette question à partir des dates de naissance des députés de la Ve République. Cette nouvelle version prolonge la série jusqu'à la **XVIIe législature**, encore en cours au 5 décembre 2026.
+
+Plutôt que d'attribuer à chacun une étiquette comme « baby-boomer » ou « génération X », nous regroupons ici les naissances par **décennie**. Les frontières entre générations sociologiques sont discutables ; ces intervalles de dix ans sont simplement un découpage lisible.
+
+## Des années 1900 aux années 1990
+
+![Grille indiquant la part des députés par décennie de naissance pour chacune des 17 législatures ; les cohortes dominantes se déplacent progressivement vers les années récentes.](generations.png){.lightbox}
+
+Chaque colonne correspond à une législature ; chaque ligne, à une décennie de naissance. Plus une case est foncée, plus sa part est élevée. Les cases correspondant à moins de 5 % restent colorées, mais leur chiffre n'est pas affiché ; une case blanche indique qu'aucune personne de cette décennie n'a été recensée.
+
+Dans la **Ire législature**, commencée en 1958, environ **35 %** des personnes ayant siégé sont nées dans les années 1910 et **32 %** dans les années 1900. Dans la **XIe**, commencée en 1997, les années 1940 représentent environ **46 %** des dates de naissance renseignées.
+
+Pour la **XVIIe législature**, en cours au 5 décembre 2026, les personnes nées dans les années 1960 représentent environ **28 %** de notre liste, celles des années 1970 **26 %**, celles des années 1980 **22 %** et celles des années 1990 **12 %**. Ces proportions pourront encore évoluer.
+
+**Attention à ce que l'on compte :** chaque personne qui a siégé est comptée une fois dans la législature, y compris si elle est arrivée en remplacement ou n'est restée que peu de temps. Ce n'est donc pas une photographie des sièges occupés simultanément. Pour la XVIIe législature, notre liste comprend **657 personnes** ayant siégé depuis 2024, et non 657 sièges.
+
+## Les députés sont-ils plus jeunes ?
+
+![Courbe de l'âge médian calculé au début de chaque législature pour l'ensemble des députés ayant siégé pendant celle-ci.](ages.png){.lightbox}
+
+Pour comparer les législatures, nous calculons l'âge qu'avait chaque personne **au début de la législature**, puis la médiane de ces âges. La médiane sépare la liste en deux : au moins la moitié des âges sont inférieurs ou égaux à cette valeur et au moins la moitié lui sont supérieurs ou égaux.
+
+Avec cette méthode, la médiane passe de **56 ans** pour la XIIIe législature, commencée en 2007, à **49 ans** pour la XVe, commencée en 2017. Elle est de **51 ans** pour la XVIIe dans notre extraction actuelle.
+
+Cet indicateur demande une précaution : une personne entrée en cours de législature est comptée avec l'âge qu'elle avait **au début**, même si elle ne siégeait pas encore. Le graphique ne donne donc pas l'âge médian des députés présents ce jour-là, ni celui des députés en fonction aujourd'hui. De même, le résultat de la XVIIe législature reste provisoire.
+
+## Méthode et limites
+
+Les listes des Ire à XVe législatures viennent de [Sycomore](https://www2.assemblee-nationale.fr/sycomore/liste/48), la base historique de l'Assemblée nationale. Pour les XVIe et XVIIe, nous utilisons le fichier ouvert [Historique des députés](https://data.assemblee-nationale.fr/acteurs/historique-des-deputes) : une personne est retenue si son mandat à l'Assemblée a une date de prise de fonction renseignée, au plus tard le 5 décembre 2026.
+
+Les deux sources recensent **618 personnes** pour la XVIe législature. Nous avons toutefois repéré une différence de date de naissance entre elles ; nous avons retenu le fichier individuel, cohérent dans ce cas avec la [fiche parlementaire](https://www.assemblee-nationale.fr/dyn/deputes/PA794286). Cela ne garantit pas l'absence d'autres erreurs dans les données historiques.
+
+Pour la XIe législature, **trois dates de naissance manquent** sur 657 personnes : elles sont exclues des calculs de parts et d'âge. Pour les autres législatures, toutes les dates sont renseignées dans notre extraction. Les pourcentages utilisent comme dénominateur les personnes dont la date de naissance est connue.
+
+Enfin, une décennie de naissance n'est pas une opinion politique. Ces graphiques décrivent la composition du fichier retenu ; ils ne permettent pas, à eux seuls, de conclure à une représentation des aspirations d'une génération ou de la population française.
+
+[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/deputes-generations) · [Données par décennie](decennies.csv) · [Effectifs et âges médians](statistiques.csv).
+
+---
+
+## English: generations in the French National Assembly
+
+This update to the [2021 article](https://stockastats.blogspot.com/2021/03/quelles-generations-de-deputes-ont.html) groups members of the French National Assembly by **birth decade** across the 17 legislatures of the Fifth Republic. Decades are a descriptive choice, not a claim that sociological generations have precise boundaries.
+
+Each person is counted once per legislature in which they served, including replacements, regardless of the length of service. The 17th legislature is ongoing: as of **5 December 2026**, the data include 657 people who had served since 2024, not 657 simultaneous seats. About 28% were born in the 1960s, 26% in the 1970s, 22% in the 1980s and 12% in the 1990s.
+
+The second chart shows the **median age at the start of each legislature** for everyone who served during it: 56 for the 13th legislature and 49 for the 15th. For members who entered later, their age is calculated retrospectively at that start date. It is therefore not a snapshot of the members sitting on that day, and the 17th legislature's value remains provisional.
+
+Sources: [Sycomore](https://www2.assemblee-nationale.fr/sycomore/liste/48) for legislatures 1–15 and the Assembly's [open historical data](https://data.assemblee-nationale.fr/acteurs/historique-des-deputes) for legislatures 16–17. Three birth dates are missing for the 11th legislature and excluded from the calculations. The sources differ on one birth date for the 16th legislature; the individual open-data record agrees with the [member's official profile](https://www.assemblee-nationale.fr/dyn/deputes/PA794286). Other source errors may remain.
+
+[Code and data](https://github.com/AAudes/StockAStats/tree/main/deputes-generations) · [Birth-decade data](decennies.csv) · [Counts and median ages](statistiques.csv).
