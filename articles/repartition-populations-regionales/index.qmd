@@ -1,0 +1,96 @@
+---
+title: "Où vivent les habitants de nos régions ?"
+date: "2026-12-05"
+description: "Deux zones, environ un quart de la population régionale chacune : quelle différence de superficie ?"
+categories: [cartographie, population, régions]
+---
+
+Une petite zone autour d'une grande ville peut accueillir autant d'habitants qu'une vaste partie rurale de la même région. Pour le visualiser, reprenons [l'article de 2019](https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html) avec des cartes recalculées.
+
+Pour chacune des **13 régions métropolitaines**, nous cherchons deux ensembles de communes contenant **au moins un quart** de la population régionale : l'un aussi compact que possible dans notre recherche, l'autre aussi étendu que possible. Ils n'ont pas exactement la même population : les communes sont prises entières, ce qui peut faire dépasser le seuil.
+
+## Comment lire les cartes ?
+
+- **Orange** : zone compacte.
+- **Bleu** : zone étendue.
+- **Violet** : communes appartenant aux deux zones.
+- **Gris** : communes hors des deux zones.
+
+Les pourcentages indiqués sur chaque carte sont les parts de superficie et de population de chaque zone. Une commune violette compte dans **les deux** : la zone grise ne représente donc pas nécessairement les 50 % d'habitants restants.
+
+## Quelques contrastes
+
+En **Auvergne-Rhône-Alpes**, la zone compacte autour de Lyon représente environ **3,8 % de la superficie** régionale ; la zone étendue, centrée sur Arches dans le Cantal, en couvre **44,2 %**. Chacune rassemble environ 25 % des habitants.
+
+![Répartition en Auvergne-Rhône-Alpes : les zones compactes et étendues regroupent chacune au moins un quart de la population.](repartition_Auvergne_Rhone_Alpes.png){.lightbox}
+
+En **Île-de-France**, la zone compacte occupe environ **1,3 % de la superficie**, contre **55,4 %** pour la zone étendue. Le contraste est particulièrement marqué entre la capitale et l'est de la région.
+
+![Répartition de la population en Île-de-France.](repartition_Ile_de_France.png){.lightbox}
+
+En **Provence-Alpes-Côte d'Azur**, la zone compacte autour de Marseille couvre **3,0 %** du territoire et rassemble environ **25,0 %** des habitants. La zone étendue représente **73,2 %** du territoire et **26,4 %** des habitants : le dépassement du quart illustre l'effet du choix de communes entières.
+
+![Répartition de la population en Provence-Alpes-Côte d'Azur.](repartition_Provence_Alpes_Cote_d_Azur.png){.lightbox}
+
+## Les autres régions
+
+![Bourgogne-Franche-Comté.](repartition_Bourgogne_Franche_Comte.png){.lightbox}
+
+![Bretagne.](repartition_Bretagne.png){.lightbox}
+
+![Centre-Val de Loire.](repartition_Centre_Val_de_Loire.png){.lightbox}
+
+![Corse.](repartition_Corse.png){.lightbox}
+
+![Grand Est.](repartition_Grand_Est.png){.lightbox}
+
+![Hauts-de-France.](repartition_Hauts_de_France.png){.lightbox}
+
+![Normandie.](repartition_Normandie.png){.lightbox}
+
+![Nouvelle-Aquitaine.](repartition_Nouvelle_Aquitaine.png){.lightbox}
+
+![Occitanie.](repartition_Occitanie.png){.lightbox}
+
+![Pays de la Loire.](repartition_Pays_de_la_Loire.png){.lightbox}
+
+## Méthode et limites
+
+Nous utilisons les **populations municipales INSEE de 2020**, dans les limites administratives du **1er janvier 2022**. Les contours communaux correspondants, généralisés à 100 mètres, proviennent de data.gouv.fr et de l'IGN. Paris, Lyon et Marseille sont traités par arrondissement municipal, conformément au fichier de population utilisé. Les régions d'outre-mer ne font pas partie de cette comparaison métropolitaine.
+
+Pour chaque commune ou arrondissement d'une région :
+
+1. On calcule les distances à vol d'oiseau entre les centroïdes des contours, en projection Lambert-93.
+2. On ajoute les communes de la plus proche à la plus éloignée jusqu'à atteindre **au moins 25 %** de la population régionale ; celle qui franchit le seuil est incluse.
+3. On additionne les superficies des communes ainsi sélectionnées. Parmi tous les centres testés, on garde les deux ensembles de superficie minimale et maximale.
+
+Les résultats sont **optimaux seulement parmi ces ensembles centrés sur un centroïde communal** : ils ne prétendent pas trouver la meilleure forme possible. Les polygones sélectionnés suivent les limites des communes plutôt qu'un cercle parfait ; leurs centres peuvent se trouver hors d'un polygone. Les contours sont simplifiés et les superficies calculées à partir de ceux-ci sont approximatives.
+
+L'article de 2019 excluait dans son code la commune franchissant le seuil ; ici, nous l'incluons pour respecter l'objectif « au moins 25 % ». Le changement de données, de contours et de traitement de Paris, Lyon et Marseille empêche une comparaison directe des valeurs avec les cartes originales. Ces cartes décrivent des contrastes démographiques, pas les décisions politiques ou les services accessibles aux habitants.
+
+## Sources et code
+
+- [Populations légales INSEE 2020](https://www.insee.fr/fr/statistiques/6683035).
+- [Contours administratifs data.gouv.fr](https://www.data.gouv.fr/datasets/contours-administratifs), issus notamment d'IGN Admin Express, licence [ODbL](https://opendatacommons.org/licenses/odbl/).
+- [Code R, données et résultats](https://github.com/AAudes/Repartition_Region).
+- [Article original de 2019](https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html).
+
+---
+
+# English version
+
+## Where do people live within French regions?
+
+For each of the 13 regions of metropolitan France, the maps above compare two sets of municipalities, each containing **at least 25%** of the region's population. Orange is the smallest-area set found by our search; blue is the largest. Purple municipalities belong to both sets, while grey ones are outside both. Because municipalities are indivisible and the sets can overlap, their populations are not exactly equal and the grey area does not necessarily contain the other 50%.
+
+In **Auvergne-Rhône-Alpes**, the compact set occupies about **3.8% of the region's area**, compared with **44.2%** for the extensive set. In **Île-de-France**, the corresponding shares are **1.3%** and **55.4%**. In **Provence-Alpes-Côte d'Azur**, the extensive set covers **73.2%** of the area and contains **26.4%** of the population: including a whole municipality can take us beyond the target.
+
+## Method and limitations
+
+We use INSEE's **2020 municipal populations**, expressed in the administrative boundaries of **1 January 2022**, and 2022 administrative contours generalized to 100 metres. Paris, Lyon and Marseille are represented by their municipal arrondissements, as in the population file. Overseas regions are excluded.
+
+For every municipality or arrondissement in a region, we sort all units by straight-line distance between their polygon centroids in Lambert-93. We add the nearest units until the cumulative population reaches **at least 25%**, including the unit that crosses the threshold. Of the candidate sets, we select the ones with the smallest and largest sums of polygon area.
+
+The results are optimal **only among the candidate centres and this proximity rule**, not among all possible shapes. Coloured boundaries follow municipalities rather than perfect circles; simplified contours give approximate areas. The original 2019 code excluded the unit crossing the threshold, whereas this version includes it. Changes in data, boundaries and treatment of the three cities also prevent a direct comparison with the original figures.
+
+The [R code, input data and results](https://github.com/AAudes/Repartition_Region) are available for reproduction. Sources: [INSEE](https://www.insee.fr/fr/statistiques/6683035) and [data.gouv.fr / IGN administrative contours](https://www.data.gouv.fr/datasets/contours-administratifs), licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/).
