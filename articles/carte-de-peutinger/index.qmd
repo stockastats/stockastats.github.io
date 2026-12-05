@@ -1,0 +1,72 @@
+---
+title: "La table de Peutinger : à quel point la Gaule est-elle déformée ?"
+date: "2026-12-05"
+description: "Quatorze villes comparées entre le fac-similé de la table de Peutinger et une carte moderne."
+categories: [cartographie, histoire, visualisation]
+---
+
+Paris, Lyon ou Bordeaux sont reconnaissables sur la table de Peutinger, mais leur disposition a de quoi surprendre. Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/07/la-carte-de-peutinger.html), nous retrouvons **14 lieux en Gaule**, puis comparons leur disposition à une carte actuelle.
+
+## Une carte en forme de bande
+
+La [table de Peutinger](https://www.unesco.org/fr/memory-world/tabula-peutingeriana) est une copie médiévale d'une carte routière de tradition antique. Le manuscrit conservé comprend **11 segments** ; la partie occidentale manque. Sa forme très allongée privilégie les itinéraires et leurs étapes plutôt qu'une représentation géographique à l'échelle.
+
+![Vue d'ensemble du fac-similé de Konrad Miller de la table de Peutinger.](vue-ensemble.jpg){.lightbox}
+
+*Vue d'ensemble : fac-similé de Konrad Miller, 1887, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TabulaPeutingeriana.jpg), domaine public. Il s'agit d'une reproduction du XIXe siècle, pas d'une photographie du parchemin médiéval ; la partie perdue est indiquée à l'ouest. [Image originale en haute définition](https://upload.wikimedia.org/wikipedia/commons/5/50/TabulaPeutingeriana.jpg).*
+
+Les routes relient des étapes et portent des indications de distance. Comme pour un plan schématique, on peut lire un itinéraire sans que les longueurs et les directions sur le dessin correspondent directement à la géographie. Les unités indiquées varient selon les régions et les distances peuvent comporter des erreurs de copie.
+
+## Retrouver les villes
+
+Voici un extrait centré sur la Gaule. Les points repèrent les inscriptions ou symboles identifiés par le projet [Peutinger Map](https://github.com/cyberhirsch/peutinger-map) ; les noms ajoutés sont ceux des villes actuelles correspondantes.
+
+![Extrait du fac-similé de la table de Peutinger montrant quatorze villes de la Gaule, annotées avec leurs noms actuels.](facsimile.png){.lightbox}
+
+Et voici ces mêmes lieux sur une carte moderne :
+
+![Carte de la France actuelle montrant les mêmes quatorze villes.](carte-moderne.png){.lightbox}
+
+On retrouve notamment **Lutèce** (Paris), **Lugdunum** (Lyon) et **Burdigala** (Bordeaux). La disposition générale est reconnaissable, mais pas partout : sur le fac-similé, Bordeaux apparaît à gauche de Rennes, alors que Bordeaux est plus à l'est sur la carte actuelle.
+
+Les contours de la France actuelle servent uniquement à se repérer. Ils ne représentent ni les frontières de la Gaule ni celles de l'Empire romain.
+
+## Combien mesure l'aplatissement ?
+
+Pour donner un ordre de grandeur à cette impression, nous entourons les **mêmes 14 points** par un rectangle sur chaque représentation, puis nous ramenons les deux rectangles à la **même largeur**.
+
+![Deux rectangles de même largeur entourant les mêmes quatorze villes : celui de la table est beaucoup plus bas que celui de la carte moderne.](deformation.png){.lightbox}
+
+Sur le fac-similé, le rectangle mesure **3 561 pixels de large pour 649 de haut**, soit un rapport largeur/hauteur d'environ **5,49**. Dans la projection moderne Lambert-93, il mesure environ **698 km de large pour 697 km de haut**, soit un rapport proche de **1**.
+
+**Pour cette sélection**, le rectangle des villes sur le fac-similé est donc environ **5,5 fois plus large relativement à sa hauteur**. Autrement dit, si les deux rectangles ont la même largeur, celui du fac-similé est environ 5,5 fois moins haut.
+
+Ce chiffre décrit les **rectangles de ces 14 points**, pas un facteur de déformation valable partout sur la table. Il dépend des villes choisies, notamment des points les plus éloignés, de la projection moderne et du placement des points. Il ne permet pas de « corriger » toute la carte, ni de mesurer la précision des distances inscrites le long des routes.
+
+Pour illustrer cette sensibilité, si l'on retire une ville à la fois, le facteur varie entre **5,0 et 5,7** pour les 13 villes restantes. Ce n'est pas un intervalle de confiance : cela montre seulement l'effet de ces retraits sur notre sélection.
+
+## Données et limites
+
+Les 14 lieux sont une sélection illustrative, pas un échantillon aléatoire de toutes les étapes. Ils proviennent de [Peutinger Map](https://github.com/cyberhirsch/peutinger-map), qui utilise notamment [OmnesViae](https://omnesviae.org/) et [Pleiades](https://pleiades.stoa.org/). Nous avons retenu des lieux dont le projet source qualifie la localisation moderne de précise et dont le placement sur le fac-similé reçoit un score d'au moins 85 sur 100. **Ces scores sont propres au projet source**, pas des probabilités ni une vérification indépendante de notre part.
+
+Les points du fac-similé correspondent à des inscriptions ou symboles identifiés dans une reproduction : leur position n'est pas une coordonnée archéologique exacte. Les correspondances avec les villes modernes peuvent aussi être discutées. Les contours de la carte actuelle proviennent de [Natural Earth](https://www.naturalearthdata.com/), domaine public.
+
+**Crédits des données :** René Voorburg / OmnesViae, licence MIT ; contributeurs de Pleiades, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ; traitement et positions sur l'image par [Peutinger Map](https://github.com/cyberhirsch/peutinger-map). Les sélections, coordonnées projetées et mesures sont calculées par notre script à partir d'une copie figée.
+
+[Code et données sur GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Villes et coordonnées](villes.csv) · [Mesure détaillée](mesure.csv) · [Sensibilité](sensibilite.csv).
+
+---
+
+## English: how distorted is Gaul on the Peutinger Table?
+
+The [Peutinger Table](https://www.unesco.org/en/memory-world/tabula-peutingeriana) is a medieval copy of a road map from an ancient tradition. Its surviving manuscript has eleven segments and a missing western section. The image shown here is **Konrad Miller's 1887 facsimile**, not a photograph of the medieval parchment.
+
+We compare **14 selected locations** on the facsimile with their estimated present-day positions. The ancient-map markers identify labels or symbols placed by [Peutinger Map](https://github.com/cyberhirsch/peutinger-map), using sources including OmnesViae and Pleiades. Modern French borders are shown only for orientation, not as historical boundaries.
+
+For these 14 locations, the horizontal/vertical extent is **3,561 / 649 pixels** on the facsimile and approximately **698 / 697 km** on the modern Lambert-93 map. At equal widths, the facsimile's bounding rectangle is therefore about **5.5 times shorter**. This describes only these selected points and their axis-aligned bounding rectangles: it is not a universal distortion factor, a road-distance accuracy test or a way to correct the entire map.
+
+Removing one location at a time gives factors from **5.0 to 5.7**. This is a sensitivity check on the chosen locations, not a confidence interval.
+
+The selection is illustrative, and identifications and image placements are uncertain. We use the source project's high-confidence category, not an independently measured probability. Miller's facsimile and Natural Earth are public domain. Place data: René Voorburg / OmnesViae, MIT, and Pleiades contributors, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via Peutinger Map.
+
+[Code and data on GitHub](https://github.com/AAudes/StockAStats/tree/main/peutinger) · [Locations](villes.csv) · [Detailed calculation](mesure.csv) · [Sensitivity](sensibilite.csv).
