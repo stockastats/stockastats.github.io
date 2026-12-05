@@ -133,97 +133,6 @@
     "text": "Footnotes\n\n\nSpotify comptait 675 millions d’utilisateurs actifs mensuels fin 2024 (Spotify Earnings Q4 2024). La France représente environ 3,5% du marché mondial, soit ~24 millions d’utilisateurs. Le SNEP rapporte 122 milliards d’écoutes en streaming en France en 2024. Voir SNEP, Les Chiffres.↩︎\nSpotify rapporte un temps d’écoute moyen d’environ 30 minutes par jour et par utilisateur dans ses rapports trimestriels. Cette estimation est cohérente avec les données IFPI (Global Music Report).↩︎\nTour Eiffel : charpente métallique de 7 300 tonnes, poids total 10 100 tonnes, hauteur 330 m, surface à peindre 200 000 m². Source : site officiel, chiffres clés et Wikipédia, données techniques.↩︎\nTour Eiffel : charpente métallique de 7 300 tonnes, poids total 10 100 tonnes, hauteur 330 m, surface à peindre 200 000 m². Source : site officiel, chiffres clés et Wikipédia, données techniques.↩︎\nKinsler L.E. et al., Fundamentals of Acoustics, 4e éd., Wiley (2000). La loi de l’inverse du carré (\\(I = P/4\\pi r^2\\)) est le modèle standard pour une source ponctuelle en champ libre.↩︎\nINRS, Bruit en milieu de travail : l’ouïe est en danger à partir de 80 dB sur 8h, danger immédiat au-dessus de 135 dB. Le seuil de douleur est généralement situé autour de 120-130 dB. Voir inrs.fr. Voir aussi OMS, Guidelines for Community Noise (1999).↩︎\nNelson J.P., Meta-analysis of airport noise and hedonic property values, Journal of Transport Economics and Policy, vol. 38, n° 1 (2004). Cette méta-analyse de 33 études trouve un indice de dépréciation moyen (NSDI) de 0,5% à 2% par dB au-dessus du bruit ambiant. Nous utilisons 0,9%, valeur médiane de la littérature.↩︎\nPrix immobiliers par arrondissement : base DVF (Demandes de Valeurs Foncières), données publiques. Voir app.dvf.etalab.gouv.fr.↩︎\nRépartition par genre estimée à partir des données SNEP (Bilan du marché de la musique), des classements Spotify France et de la littérature sur les habitudes d’écoute françaises. Les proportions exactes ne sont pas publiées par Spotify et constituent des estimations.↩︎\nTzanetakis G. & Cook P., Musical Genre Classification of Audio Signals, IEEE Transactions on Speech and Audio Processing, vol. 10, n° 5 (2002). Les profils spectraux par genre utilisés dans cet article sont des modélisations simplifiées inspirées de cette littérature.↩︎\nISO 9613-1:1993, Acoustics — Attenuation of sound during propagation outdoors — Part 1: Calculation of the absorption of sound by the atmosphere. Norme internationale de référence pour l’absorption atmosphérique, conditions standard 20°C, 50% HR.↩︎\nLe seuil de perception vibrotactile des basses fréquences se situe autour de 100-110 dB SPL. Voir : Verrillo R.T., Vibration Sensation in Humans, Perception & Psychophysics (1966) ; et la synthèse dans Russo F.A. et al., Vibrotactile Sensitivity of the Foot, Ear and Hearing (2020).↩︎\nLes seuils de dommages structurels par ondes acoustiques proviennent de la littérature sur les bangs soniques et les vibrations industrielles. Voir : Bachmann H. et al., Vibration Problems in Structures, Birkhäuser (1995). Les valeurs exactes (140-170 dB) sont des ordres de grandeur issus de la littérature, pas des seuils normés.↩︎\nJul a dépassé les 10 milliards de streams cumulés sur Spotify (visible sur sa page artiste). Avec une durée moyenne de ~3 min par morceau et un volume annuel estimé à 1,5-2 milliards de streams, cela représente 75-100 millions d’heures/an, soit ~1,5% du total français (4,4 milliards d’heures/an, source SNEP : 122 milliards de streams en 2024).↩︎\nISO 9613-1:1993, Acoustics — Attenuation of sound during propagation outdoors — Part 1: Calculation of the absorption of sound by the atmosphere. Norme internationale de référence pour l’absorption atmosphérique, conditions standard 20°C, 50% HR.↩︎\nUn réacteur nucléaire français produit en moyenne 900 MW à 1 450 MW de puissance électrique. Source : EDF, Le parc nucléaire EDF.↩︎"
   },
   {
-    "objectID": "articles/index.html",
-    "href": "articles/index.html",
-    "title": "Articles",
-    "section": "",
-    "text": "Tous les articles publies.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\nLoto ou EuroMillions : quelles chances et quels gains ?\n\n\n\nprobabilités\n\nloteries\n\nstatistiques\n\n\n\nUne comparaison des probabilités et des gains historiques par rang, sans oublier le prix de la grille.\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\nAvion Doppler : estimer la vitesse depuis un enregistrement\n\n\n\nacoustique\n\navions\n\nDoppler\n\nsignal\n\nexperience\n\n\n\nUne experience interactive pour mesurer une trace Doppler dans un fichier audio et ajuster un modele simplifie de survol.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\nEt si on accrochait Spotify à la Tour Eiffel ?\n\n\n\nacoustique\n\nSpotify\n\nquestion idiote\n\nimmobilier\n\ncartographie\n\n\n\nOn prend tout ce que la France écoute sur Spotify en une journée, on le diffuse sur des enceintes accrochées à la Tour Eiffel, et on observe les conséquences acoustiques…\n\n\n\nSep 1, 2026\n\n\n\n\n\n\n\n\n\n\nLes prénoms unisexes mais pas trop\n\n\n\nprénoms\n\nstatistiques\n\nINSEE\n\nFrance\n\n\n\nAnalyse des prénoms donnés aux deux sexes en France depuis 1900 : ratios, fréquences et évolutions surprenantes au fil du temps.\n\n\n\nAug 31, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "articles/avions-doppler/index.html",
-    "href": "articles/avions-doppler/index.html",
-    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
-    "section": "",
-    "text": "Un avion qui passe au-dessus de nous laisse une signature particuliere : le son monte en frequence pendant l’approche, puis descend apres le passage. Cette variation est l’effet Doppler.\nCette page permet de tester l’idee directement dans le navigateur. Le fichier audio reste local : il est decode par le navigateur, transforme en spectrogramme, puis les calculs sont faits dans la page."
-  },
-  {
-    "objectID": "articles/avions-doppler/index.html#ce-que-calcule-lexperience",
-    "href": "articles/avions-doppler/index.html#ce-que-calcule-lexperience",
-    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
-    "section": "Ce que calcule l’experience",
-    "text": "Ce que calcule l’experience\nPour une source sonore de frequence \\(f_0\\), la frequence observee est approximee par :\n\\[f(t) = f_0 \\frac{c}{c-v_r(t)}\\]\nou \\(c\\) est la vitesse du son et \\(v_r(t)\\) la composante de la vitesse de l’avion dirigee vers le microphone. Le modele geometrique utilise ici est :\n\\[v_r(t) = \\frac{-v^2(t-t_0)}{\\sqrt{h^2+v^2(t-t_0)^2}}\\]\navec \\(v\\) la vitesse horizontale, \\(h\\) l’altitude et \\(t_0\\) l’instant du passage au plus pres. L’appli cherche les valeurs de \\(v\\), \\(h\\) et \\(t_0\\) qui expliquent au mieux les points cliques."
-  },
-  {
-    "objectID": "articles/avions-doppler/index.html#ce-que-le-resultat-ne-dit-pas",
-    "href": "articles/avions-doppler/index.html#ce-que-le-resultat-ne-dit-pas",
-    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
-    "section": "Ce que le resultat ne dit pas",
-    "text": "Ce que le resultat ne dit pas\nCette V1 est un instrument d’exploration, pas un radar acoustique. La frequence \\(f_0\\) doit etre connue ou estimee, et un avion reel peut accelerer, tourner, produire plusieurs harmoniques et etre masque par le vent ou le bruit ambiant. Sans heure, position, trajectoire ADS-B ou seconde source de mesure, vitesse et altitude ne sont pas identifiables de maniere unique.\nLe resultat est donc une approximation conditionnelle au modele. La suite logique serait de detecter automatiquement les traces, de regrouper les harmoniques, puis de comparer la courbe a des trajectoires ADS-B historiques, dans l’esprit de DOPPLERGEIST."
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html",
-    "href": "articles/prenoms-unisexes/index.html",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "",
-    "text": "On connaît les prénoms qui peuvent être donnés indépendamment aux garçons et aux filles sans que cela ne choque trop (on pensera au classique « Dominique »), la règle étant que le prénom s’écrive de la même façon (exit donc la comparaison Pascale/Pascal).\nIl peut être intéressant de regarder l’ensemble des prénoms qui ont été donnés aux deux sexes. Pour ce faire, on utilise les données de l’INSEE qui liste pour chaque année le nombre de fois où chaque prénom a été donné en France pour chacun des sexes, année par année depuis 1900 (à condition que celui-ci ne soit pas trop rare : au moins donné 3 fois)."
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#les-prénoms-qui-changent-de-sexe",
-    "href": "articles/prenoms-unisexes/index.html#les-prénoms-qui-changent-de-sexe",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Les prénoms qui changent de sexe",
-    "text": "Les prénoms qui changent de sexe\nOn s’intéresse ici aux prénoms dont la répartition filles/garçons a évolué significativement au cours du temps. Les filtres appliqués sur les données INSEE (depuis 1900) :\n\nau moins 10 années où le prénom a été donné avec suffisamment d’occurrences (≥ 50 naissances cette année-là)\nau moins 10 000 naissances au total, pour écarter les prénoms trop rares\nun ratio moyen ≤ 4 (le prénom n’est pas structurellement très genré — exit les Jean, Marie, etc.)\nle prénom a atteint au moins une fois un déséquilibre 75/25 dans un sens ou dans l’autre\n\nOn retient ensuite les prénoms avec le plus grand écart entre leur proportion maximale et minimale de garçons, c’est-à-dire ceux dont le genre a le plus « basculé » dans le temps.\nLes graphiques se lisent ainsi : en abscisse les années, en ordonnée la proportion garçons/filles sur une échelle symétrique. La ligne centrale représente la parité parfaite. La zone bleue indique une majorité de garçons, la zone rose une majorité de filles. Les intervalles de confiance (zone grise) sont particulièrement utiles pour les petits effectifs.\n\n\nALIX\nPrénom actuellement plutôt féminin (environ 4 fois plus de filles que de garçons), sauf durant une période entre 1930 et 1960 où le rapport était plus équilibré.\n\n\n\nRépartition filles/garçons du prénom ALIX\n\n\n\n\n\nCAMILLE\nPrénom extrêmement fréquent (plusieurs milliers de naissances par an depuis les années 1980) qui était plutôt masculin jusqu’en 1960 — deux Camille sur trois étaient des garçons. Il est devenu très féminin dans les années 2000 (20 fois plus de filles que de garçons), puis semble amorcer un retour vers un genre plus masculin.\n\n\n\nRépartition filles/garçons du prénom CAMILLE\n\n\n\n\n\nCHARLIE\nPrénom anciennement très masculin dans les années 1980–90, devenu plus féminin depuis 2000, mais une tendance vers un retour à la parité.\n\n\n\nRépartition filles/garçons du prénom CHARLIE\n\n\n\n\n\nDANY\nPrénom plutôt rare jusque dans les années 1940, avec une forte augmentation dans les années 1950. Depuis les années 1960, ce prénom devient de plus en plus masculin : il y a désormais environ 20 fois plus de garçons que de filles.\n\n\n\nRépartition filles/garçons du prénom DANY\n\n\n\n\n\nDOMINIQUE\nPrénom relativement fréquent et très masculin jusque dans les années 1940 (500 naissances par an), il a explosé dans les années 1950–60 avec plus de 20 000 enfants par an et une répartition proche du 50/50. Depuis, il est retourné dans un certain anonymat et est de nouveau principalement porté par des garçons.\n\n\n\nRépartition filles/garçons du prénom DOMINIQUE\n\n\n\n\n\nEDEN\nPrénom en forte croissance dont le nombre d’occurrences augmente fortement depuis les années 2000, avec une tendance à se « masculiniser » depuis 2010.\n\n\n\nRépartition filles/garçons du prénom EDEN\n\n\n\n\n\nJESSY\nPrénom à dominante masculine mais avec une part féminine non négligeable jusque dans les années 80.\n\n\n\nRépartition filles/garçons du prénom JESSY\n\n\n\n\n\nLOÏS\nPrénom discret et plutôt masculin sauf pour un petit équilibrage dans les années 2000 (à cause de Loïs Lane ?).\n\n\n\nRépartition filles/garçons du prénom LOÏS"
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#source",
-    "href": "articles/prenoms-unisexes/index.html#source",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Source",
-    "text": "Source\nDonnées : INSEE — Fichier des prénoms, édition 2025."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "StockaStats",
-    "section": "",
-    "text": "Analyses statistiques, experiences de pensee et visualisations en tous genres.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\nLoto ou EuroMillions : quelles chances et quels gains ?\n\n\n\nprobabilités\n\nloteries\n\nstatistiques\n\n\n\nUne comparaison des probabilités et des gains historiques par rang, sans oublier le prix de la grille.\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\nAvion Doppler : estimer la vitesse depuis un enregistrement\n\n\n\nacoustique\n\navions\n\nDoppler\n\nsignal\n\nexperience\n\n\n\nUne experience interactive pour mesurer une trace Doppler dans un fichier audio et ajuster un modele simplifie de survol.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\nEt si on accrochait Spotify à la Tour Eiffel ?\n\n\n\nacoustique\n\nSpotify\n\nquestion idiote\n\nimmobilier\n\ncartographie\n\n\n\nOn prend tout ce que la France écoute sur Spotify en une journée, on le diffuse sur des enceintes accrochées à la Tour Eiffel, et on observe les conséquences acoustiques…\n\n\n\nSep 1, 2026\n\n\n\n\n\n\n\n\n\n\nLes prénoms unisexes mais pas trop\n\n\n\nprénoms\n\nstatistiques\n\nINSEE\n\nFrance\n\n\n\nAnalyse des prénoms donnés aux deux sexes en France depuis 1900 : ratios, fréquences et évolutions surprenantes au fil du temps.\n\n\n\nAug 31, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#code-source",
-    "href": "articles/prenoms-unisexes/index.html#code-source",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Code Source",
-    "text": "Code Source\nCette analyse est entièrement reproductible. Le code R complet est disponible sur GitHub:\n📍 Repository: AAudes/Prenom_genre\nContient: - Script d’analyse (prenom_genre.R) - Données INSEE 2025 (data/prenoms-2025-nat.csv) - Graphiques générés (graphs/)"
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#unisex-firstnames-in-france-how-they-changed-over-time",
-    "href": "articles/prenoms-unisexes/index.html#unisex-firstnames-in-france-how-they-changed-over-time",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Unisex Firstnames in France: How They Changed Over Time",
-    "text": "Unisex Firstnames in France: How They Changed Over Time\nWe all know firstnames that can be given to both boys and girls without raising eyebrows (think of the classic « Dominique »), with the rule that the name is spelled the same way (ruling out comparisons like Pascale/Pascal).\nIt can be interesting to look at all the firstnames that have been given to both sexes. To do this, we use INSEE data which lists each year the number of times each firstname was given in France to each sex, year by year since 1900 (provided it is not too rare: given at least 3 times)."
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#firstnames-that-changed-gender",
-    "href": "articles/prenoms-unisexes/index.html#firstnames-that-changed-gender",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Firstnames that changed gender",
-    "text": "Firstnames that changed gender\nWe focus here on firstnames whose girl/boy distribution evolved significantly over time. The filters applied to INSEE data (since 1900):\n\nAt least 10 years where the firstname was given with sufficient occurrences (≥ 50 births that year)\nAt least 10,000 births in total, to exclude rare firstnames\nAn average ratio ≤ 4 (the firstname is not structurally heavily gendered — ruling out the Johns, Maries, etc.)\nThe firstname reached at least once an imbalance of 75/25 in one direction or the other\n\nWe then select the firstnames with the largest gap between their maximum and minimum proportion of boys, i.e., those whose gender “flipped” the most over time.\nThe graphs are read as follows: on the x-axis the years, on the y-axis the proportion of boys/girls on a symmetric scale. The center line represents perfect parity. The blue zone indicates a majority of boys, the pink zone a majority of girls. The confidence intervals (gray zone) are particularly useful for small samples.\n\n\nALIX\nA currently rather feminine firstname (about 4 times more girls than boys), except during a period between 1930 and 1960 when the ratio was more balanced.\n\n\n\nGirl/boy distribution for the firstname ALIX\n\n\n\n\n\nCAMILLE\nAn extremely common firstname (thousands of births per year since the 1980s) that was rather masculine until 1960 — two Camilles out of three were boys. It became very feminine in the 2000s (20 times more girls than boys), then appears to be heading back towards a more equal gender distribution.\n\n\n\nGirl/boy distribution for the firstname CAMILLE\n\n\n\n\n\nCHARLIE\nAn historically very masculine firstname in the 1980s–90s, which became more feminine since 2000, but with a trend back towards parity.\n\n\n\nGirl/boy distribution for the firstname CHARLIE\n\n\n\n\n\nDANY\nA rather rare firstname until the 1940s, with a sharp increase in the 1950s. Since the 1960s, this firstname has become increasingly masculine: there are now approximately 20 times more boys than girls.\n\n\n\nGirl/boy distribution for the firstname DANY\n\n\n\n\n\nDOMINIQUE\nA relatively common and very masculine firstname until the 1940s (500 births per year), it exploded in the 1950s–60s with more than 20,000 children per year and a distribution close to 50/50. Since then, it has faded into relative obscurity and is again primarily borne by boys.\n\n\n\nGirl/boy distribution for the firstname DOMINIQUE\n\n\n\n\n\nEDEN\nA rapidly growing firstname whose number of occurrences has increased sharply since the 2000s, with a tendency to “masculinize” since 2010.\n\n\n\nGirl/boy distribution for the firstname EDEN\n\n\n\n\n\nJESSY\nA predominantly masculine firstname, but with a non-negligible feminine share up until the 1980s.\n\n\n\nGirl/boy distribution for the firstname JESSY\n\n\n\n\n\nLOÏS\nA discreet and rather masculine firstname except for a small shift towards balance in the 2000s (thanks to Lois Lane?).\n\n\n\nGirl/boy distribution for the firstname LOÏS"
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#source-code",
-    "href": "articles/prenoms-unisexes/index.html#source-code",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Source Code",
-    "text": "Source Code\nThis analysis is fully reproducible. The complete R code is available on GitHub:\n📍 Repository: AAudes/Prenom_genre\nContains: - Analysis script (prenom_genre.R) - INSEE 2025 data (data/prenoms-2025-nat.csv) - Generated graphs (graphs/)"
-  },
-  {
-    "objectID": "articles/prenoms-unisexes/index.html#data-source",
-    "href": "articles/prenoms-unisexes/index.html#data-source",
-    "title": "Les prénoms unisexes mais pas trop",
-    "section": "Data Source",
-    "text": "Data Source\nData: INSEE — Firstname Database, 2025 edition."
-  },
-  {
     "objectID": "articles/loto-euromillions/index.html",
     "href": "articles/loto-euromillions/index.html",
     "title": "Loto ou EuroMillions : quelles chances et quels gains ?",
@@ -292,5 +201,96 @@
     "title": "Loto ou EuroMillions : quelles chances et quels gains ?",
     "section": "Return and limitations",
     "text": "Return and limitations\nExpected payout sums probability times payout across all tiers; net return also subtracts the ticket price. The cost of reaching a single tier is not the overall return. The historical positive reports used here cannot reliably estimate jackpot or promotional-code returns, so we do not calculate an overall return. Lotteries involve a risk of loss and are not an investment strategy.\nReproduce the calculation and chart with the R code and archived data. For the games and prices, see FDJ’s Loto and EuroMillions descriptions."
+  },
+  {
+    "objectID": "articles/avions-doppler/index.html",
+    "href": "articles/avions-doppler/index.html",
+    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
+    "section": "",
+    "text": "Un avion qui passe au-dessus de nous laisse une signature particuliere : le son monte en frequence pendant l’approche, puis descend apres le passage. Cette variation est l’effet Doppler.\nCette page permet de tester l’idee directement dans le navigateur. Le fichier audio reste local : il est decode par le navigateur, transforme en spectrogramme, puis les calculs sont faits dans la page."
+  },
+  {
+    "objectID": "articles/avions-doppler/index.html#ce-que-calcule-lexperience",
+    "href": "articles/avions-doppler/index.html#ce-que-calcule-lexperience",
+    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
+    "section": "Ce que calcule l’experience",
+    "text": "Ce que calcule l’experience\nPour une source sonore de frequence \\(f_0\\), la frequence observee est approximee par :\n\\[f(t) = f_0 \\frac{c}{c-v_r(t)}\\]\nou \\(c\\) est la vitesse du son et \\(v_r(t)\\) la composante de la vitesse de l’avion dirigee vers le microphone. Le modele geometrique utilise ici est :\n\\[v_r(t) = \\frac{-v^2(t-t_0)}{\\sqrt{h^2+v^2(t-t_0)^2}}\\]\navec \\(v\\) la vitesse horizontale, \\(h\\) l’altitude et \\(t_0\\) l’instant du passage au plus pres. L’appli cherche les valeurs de \\(v\\), \\(h\\) et \\(t_0\\) qui expliquent au mieux les points cliques."
+  },
+  {
+    "objectID": "articles/avions-doppler/index.html#ce-que-le-resultat-ne-dit-pas",
+    "href": "articles/avions-doppler/index.html#ce-que-le-resultat-ne-dit-pas",
+    "title": "Avion Doppler : estimer la vitesse depuis un enregistrement",
+    "section": "Ce que le resultat ne dit pas",
+    "text": "Ce que le resultat ne dit pas\nCette V1 est un instrument d’exploration, pas un radar acoustique. La frequence \\(f_0\\) doit etre connue ou estimee, et un avion reel peut accelerer, tourner, produire plusieurs harmoniques et etre masque par le vent ou le bruit ambiant. Sans heure, position, trajectoire ADS-B ou seconde source de mesure, vitesse et altitude ne sont pas identifiables de maniere unique.\nLe resultat est donc une approximation conditionnelle au modele. La suite logique serait de detecter automatiquement les traces, de regrouper les harmoniques, puis de comparer la courbe a des trajectoires ADS-B historiques, dans l’esprit de DOPPLERGEIST."
+  },
+  {
+    "objectID": "articles/index.html",
+    "href": "articles/index.html",
+    "title": "Articles",
+    "section": "",
+    "text": "Tous les articles publies.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\nLoto ou EuroMillions : quelles chances et quels gains ?\n\n\n\nprobabilités\n\nloteries\n\nstatistiques\n\n\n\nUne comparaison des probabilités et des gains historiques par rang, sans oublier le prix de la grille.\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\nAvion Doppler : estimer la vitesse depuis un enregistrement\n\n\n\nacoustique\n\navions\n\nDoppler\n\nsignal\n\nexperience\n\n\n\nUne experience interactive pour mesurer une trace Doppler dans un fichier audio et ajuster un modele simplifie de survol.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\nEt si on accrochait Spotify à la Tour Eiffel ?\n\n\n\nacoustique\n\nSpotify\n\nquestion idiote\n\nimmobilier\n\ncartographie\n\n\n\nOn prend tout ce que la France écoute sur Spotify en une journée, on le diffuse sur des enceintes accrochées à la Tour Eiffel, et on observe les conséquences acoustiques…\n\n\n\nSep 1, 2026\n\n\n\n\n\n\n\n\n\n\nLes prénoms unisexes mais pas trop\n\n\n\nprénoms\n\nstatistiques\n\nINSEE\n\nFrance\n\n\n\nAnalyse des prénoms donnés aux deux sexes en France depuis 1900 : ratios, fréquences et évolutions surprenantes au fil du temps.\n\n\n\nAug 31, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html",
+    "href": "articles/prenoms-unisexes/index.html",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "",
+    "text": "On connaît les prénoms qui peuvent être donnés indépendamment aux garçons et aux filles sans que cela ne choque trop (on pensera au classique « Dominique »), la règle étant que le prénom s’écrive de la même façon (exit donc la comparaison Pascale/Pascal).\nIl peut être intéressant de regarder l’ensemble des prénoms qui ont été donnés aux deux sexes. Pour ce faire, on utilise les données de l’INSEE qui liste pour chaque année le nombre de fois où chaque prénom a été donné en France pour chacun des sexes, année par année depuis 1900 (à condition que celui-ci ne soit pas trop rare : au moins donné 3 fois)."
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#les-prénoms-qui-changent-de-sexe",
+    "href": "articles/prenoms-unisexes/index.html#les-prénoms-qui-changent-de-sexe",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Les prénoms qui changent de sexe",
+    "text": "Les prénoms qui changent de sexe\nOn s’intéresse ici aux prénoms dont la répartition filles/garçons a évolué significativement au cours du temps. Les filtres appliqués sur les données INSEE (depuis 1900) :\n\nau moins 10 années où le prénom a été donné avec suffisamment d’occurrences (≥ 50 naissances cette année-là)\nau moins 10 000 naissances au total, pour écarter les prénoms trop rares\nun ratio moyen ≤ 4 (le prénom n’est pas structurellement très genré — exit les Jean, Marie, etc.)\nle prénom a atteint au moins une fois un déséquilibre 75/25 dans un sens ou dans l’autre\n\nOn retient ensuite les prénoms avec le plus grand écart entre leur proportion maximale et minimale de garçons, c’est-à-dire ceux dont le genre a le plus « basculé » dans le temps.\nLes graphiques se lisent ainsi : en abscisse les années, en ordonnée la proportion garçons/filles sur une échelle symétrique. La ligne centrale représente la parité parfaite. La zone bleue indique une majorité de garçons, la zone rose une majorité de filles. Les intervalles de confiance (zone grise) sont particulièrement utiles pour les petits effectifs.\n\n\nALIX\nPrénom actuellement plutôt féminin (environ 4 fois plus de filles que de garçons), sauf durant une période entre 1930 et 1960 où le rapport était plus équilibré.\n\n\n\nRépartition filles/garçons du prénom ALIX\n\n\n\n\n\nCAMILLE\nPrénom extrêmement fréquent (plusieurs milliers de naissances par an depuis les années 1980) qui était plutôt masculin jusqu’en 1960 — deux Camille sur trois étaient des garçons. Il est devenu très féminin dans les années 2000 (20 fois plus de filles que de garçons), puis semble amorcer un retour vers un genre plus masculin.\n\n\n\nRépartition filles/garçons du prénom CAMILLE\n\n\n\n\n\nCHARLIE\nPrénom anciennement très masculin dans les années 1980–90, devenu plus féminin depuis 2000, mais une tendance vers un retour à la parité.\n\n\n\nRépartition filles/garçons du prénom CHARLIE\n\n\n\n\n\nDANY\nPrénom plutôt rare jusque dans les années 1940, avec une forte augmentation dans les années 1950. Depuis les années 1960, ce prénom devient de plus en plus masculin : il y a désormais environ 20 fois plus de garçons que de filles.\n\n\n\nRépartition filles/garçons du prénom DANY\n\n\n\n\n\nDOMINIQUE\nPrénom relativement fréquent et très masculin jusque dans les années 1940 (500 naissances par an), il a explosé dans les années 1950–60 avec plus de 20 000 enfants par an et une répartition proche du 50/50. Depuis, il est retourné dans un certain anonymat et est de nouveau principalement porté par des garçons.\n\n\n\nRépartition filles/garçons du prénom DOMINIQUE\n\n\n\n\n\nEDEN\nPrénom en forte croissance dont le nombre d’occurrences augmente fortement depuis les années 2000, avec une tendance à se « masculiniser » depuis 2010.\n\n\n\nRépartition filles/garçons du prénom EDEN\n\n\n\n\n\nJESSY\nPrénom à dominante masculine mais avec une part féminine non négligeable jusque dans les années 80.\n\n\n\nRépartition filles/garçons du prénom JESSY\n\n\n\n\n\nLOÏS\nPrénom discret et plutôt masculin sauf pour un petit équilibrage dans les années 2000 (à cause de Loïs Lane ?).\n\n\n\nRépartition filles/garçons du prénom LOÏS"
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#code-source",
+    "href": "articles/prenoms-unisexes/index.html#code-source",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Code Source",
+    "text": "Code Source\nCette analyse est entièrement reproductible. Le code R complet est disponible sur GitHub:\n📍 Repository: AAudes/Prenom_genre\nContient: - Script d’analyse (prenom_genre.R) - Données INSEE 2025 (data/prenoms-2025-nat.csv) - Graphiques générés (graphs/)"
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#source",
+    "href": "articles/prenoms-unisexes/index.html#source",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Source",
+    "text": "Source\nDonnées : INSEE — Fichier des prénoms, édition 2025."
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#unisex-firstnames-in-france-how-they-changed-over-time",
+    "href": "articles/prenoms-unisexes/index.html#unisex-firstnames-in-france-how-they-changed-over-time",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Unisex Firstnames in France: How They Changed Over Time",
+    "text": "Unisex Firstnames in France: How They Changed Over Time\nWe all know firstnames that can be given to both boys and girls without raising eyebrows (think of the classic « Dominique »), with the rule that the name is spelled the same way (ruling out comparisons like Pascale/Pascal).\nIt can be interesting to look at all the firstnames that have been given to both sexes. To do this, we use INSEE data which lists each year the number of times each firstname was given in France to each sex, year by year since 1900 (provided it is not too rare: given at least 3 times)."
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#firstnames-that-changed-gender",
+    "href": "articles/prenoms-unisexes/index.html#firstnames-that-changed-gender",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Firstnames that changed gender",
+    "text": "Firstnames that changed gender\nWe focus here on firstnames whose girl/boy distribution evolved significantly over time. The filters applied to INSEE data (since 1900):\n\nAt least 10 years where the firstname was given with sufficient occurrences (≥ 50 births that year)\nAt least 10,000 births in total, to exclude rare firstnames\nAn average ratio ≤ 4 (the firstname is not structurally heavily gendered — ruling out the Johns, Maries, etc.)\nThe firstname reached at least once an imbalance of 75/25 in one direction or the other\n\nWe then select the firstnames with the largest gap between their maximum and minimum proportion of boys, i.e., those whose gender “flipped” the most over time.\nThe graphs are read as follows: on the x-axis the years, on the y-axis the proportion of boys/girls on a symmetric scale. The center line represents perfect parity. The blue zone indicates a majority of boys, the pink zone a majority of girls. The confidence intervals (gray zone) are particularly useful for small samples.\n\n\nALIX\nA currently rather feminine firstname (about 4 times more girls than boys), except during a period between 1930 and 1960 when the ratio was more balanced.\n\n\n\nGirl/boy distribution for the firstname ALIX\n\n\n\n\n\nCAMILLE\nAn extremely common firstname (thousands of births per year since the 1980s) that was rather masculine until 1960 — two Camilles out of three were boys. It became very feminine in the 2000s (20 times more girls than boys), then appears to be heading back towards a more equal gender distribution.\n\n\n\nGirl/boy distribution for the firstname CAMILLE\n\n\n\n\n\nCHARLIE\nAn historically very masculine firstname in the 1980s–90s, which became more feminine since 2000, but with a trend back towards parity.\n\n\n\nGirl/boy distribution for the firstname CHARLIE\n\n\n\n\n\nDANY\nA rather rare firstname until the 1940s, with a sharp increase in the 1950s. Since the 1960s, this firstname has become increasingly masculine: there are now approximately 20 times more boys than girls.\n\n\n\nGirl/boy distribution for the firstname DANY\n\n\n\n\n\nDOMINIQUE\nA relatively common and very masculine firstname until the 1940s (500 births per year), it exploded in the 1950s–60s with more than 20,000 children per year and a distribution close to 50/50. Since then, it has faded into relative obscurity and is again primarily borne by boys.\n\n\n\nGirl/boy distribution for the firstname DOMINIQUE\n\n\n\n\n\nEDEN\nA rapidly growing firstname whose number of occurrences has increased sharply since the 2000s, with a tendency to “masculinize” since 2010.\n\n\n\nGirl/boy distribution for the firstname EDEN\n\n\n\n\n\nJESSY\nA predominantly masculine firstname, but with a non-negligible feminine share up until the 1980s.\n\n\n\nGirl/boy distribution for the firstname JESSY\n\n\n\n\n\nLOÏS\nA discreet and rather masculine firstname except for a small shift towards balance in the 2000s (thanks to Lois Lane?).\n\n\n\nGirl/boy distribution for the firstname LOÏS"
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#source-code",
+    "href": "articles/prenoms-unisexes/index.html#source-code",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Source Code",
+    "text": "Source Code\nThis analysis is fully reproducible. The complete R code is available on GitHub:\n📍 Repository: AAudes/Prenom_genre\nContains: - Analysis script (prenom_genre.R) - INSEE 2025 data (data/prenoms-2025-nat.csv) - Generated graphs (graphs/)"
+  },
+  {
+    "objectID": "articles/prenoms-unisexes/index.html#data-source",
+    "href": "articles/prenoms-unisexes/index.html#data-source",
+    "title": "Les prénoms unisexes mais pas trop",
+    "section": "Data Source",
+    "text": "Data Source\nData: INSEE — Firstname Database, 2025 edition."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "StockaStats",
+    "section": "",
+    "text": "Analyses statistiques, experiences de pensee et visualisations en tous genres.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\nLoto ou EuroMillions : quelles chances et quels gains ?\n\n\n\nprobabilités\n\nloteries\n\nstatistiques\n\n\n\nUne comparaison des probabilités et des gains historiques par rang, sans oublier le prix de la grille.\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\n\n\nAvion Doppler : estimer la vitesse depuis un enregistrement\n\n\n\nacoustique\n\navions\n\nDoppler\n\nsignal\n\nexperience\n\n\n\nUne experience interactive pour mesurer une trace Doppler dans un fichier audio et ajuster un modele simplifie de survol.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\nEt si on accrochait Spotify à la Tour Eiffel ?\n\n\n\nacoustique\n\nSpotify\n\nquestion idiote\n\nimmobilier\n\ncartographie\n\n\n\nOn prend tout ce que la France écoute sur Spotify en une journée, on le diffuse sur des enceintes accrochées à la Tour Eiffel, et on observe les conséquences acoustiques…\n\n\n\nSep 1, 2026\n\n\n\n\n\n\n\n\n\n\nLes prénoms unisexes mais pas trop\n\n\n\nprénoms\n\nstatistiques\n\nINSEE\n\nFrance\n\n\n\nAnalyse des prénoms donnés aux deux sexes en France depuis 1900 : ratios, fréquences et évolutions surprenantes au fil du temps.\n\n\n\nAug 31, 2026\n\n\n\n\n\n\nNo matching items"
   }
 ]
