@@ -1,0 +1,74 @@
+---
+title: "Où trouver des toilettes publiques à Paris ?"
+date: "2026-12-05"
+description: "Carte des toilettes publiques parisiennes et estimation des temps de marche sur le réseau OpenStreetMap."
+categories: [cartographie, Paris, visualisation]
+---
+
+Une envie pressante ne prévient pas toujours. Dans [l'article de 2020](https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html), nous cartographiions déjà les toilettes parisiennes et tentions d'estimer le temps nécessaire pour les rejoindre. Reprenons l'exercice avec les données actuelles et un réseau de rues et de chemins issu d'OpenStreetMap.
+
+**Attention : cette carte est une estimation statistique, pas un service d'itinéraires en temps réel.** Les horaires, fermetures temporaires, obstacles et temps d'attente ne sont pas pris en compte.
+
+## 573 équipements retenus
+
+![Carte de Paris : chaque point est un équipement retenu, les arrondissements sont colorés selon leur densité de toilettes par kilomètre carré.](toilettes.png){.lightbox}
+
+Le fichier [Toilettes publiques](https://opendata.paris.fr/explore/dataset/sanisettesparis/) de la Ville de Paris contient **611 enregistrements** dans l'export téléchargé le **5 décembre 2026**. Nous retenons les équipements indiqués « En service » et situés dans Paris, soit **573** : 423 sanisettes, 144 WC et 6 « Lavatory », ces derniers étant payants selon la Ville.
+
+Nous excluons les **10 urinoirs** et les **28 WC signalés hors service**. Un point représente un équipement, pas nécessairement une cabine. Le fichier recense des installations sur l'espace public, dans les parcs et jardins et sur les quais de Seine ; il ne garantit pas que toutes les toilettes accessibles au public figurent dans notre carte.
+
+## Les arrondissements les mieux dotés ?
+
+Le **4e** compte 21 équipements retenus, soit environ **13,1 par km²** ; le **10e** en compte 37, soit **12,8 par km²**. À l'autre extrémité, le **16e** en compte 29, soit **1,8 par km²**, et le **12e** en compte 43, soit **2,6 par km²**.
+
+Ces densités utilisent la surface administrative entière, **bois de Boulogne et de Vincennes compris**. Ils occupent une large part des 16e et 12e arrondissements et pèsent donc fortement sur ce classement. Un rapport au nombre d'habitants ou à la fréquentation donnerait une autre lecture.
+
+## Combien de temps à pied ?
+
+![Carte des temps de marche estimés par fragments d'une grille de 250 mètres : les zones proches sont vertes, les plus éloignées orange ou rouges, les fragments non reliés gris.](temps.png){.lightbox}
+
+Nous avons découpé Paris en une grille de **250 mètres**, puis séparé les fragments à cheval sur plusieurs arrondissements. Pour chacun des **2 192 fragments**, nous calculons depuis un point intérieur un trajet vers l'équipement retenu le plus proche sur un **réseau piéton approché**, et convertissons sa longueur en temps à **4 km/h**. La couleur est attribuée à tout le fragment : elle n'est pas une mesure effectuée à chaque adresse.
+
+Selon cette approximation, **48,4 % de la surface** de Paris se trouve dans des fragments estimés à moins de cinq minutes. Cela ne signifie pas que 48,4 % des habitants sont à moins de cinq minutes : les fragments sont pondérés par leur surface, sans tenir compte de la population.
+
+Les fragments gris, soit **4,0 % de la surface**, sont rattachés à une partie du graphe sans équipement relié. Cela peut venir d'un chemin manquant ou mal raccordé dans notre modèle ; **ce n'est pas la preuve qu'il n'existe aucun trajet réel**.
+
+### Les bois et le centre
+
+![Barres empilées indiquant, pour chacun des vingt arrondissements, la part de surface par classe de temps estimé et la part non reliée.](repartition.png){.lightbox}
+
+Dans le **12e**, environ **49 %** de la surface est classée à 10 minutes ou plus ; dans le **16e**, environ **42 %**. Les bois contribuent à ces résultats. Les portions non reliées, respectivement **7 %** et **3 %**, sont comptées séparément.
+
+À l'inverse, les arrondissements centraux ne sont pas tous identiques : dans le **1er**, environ **38 % de la surface** se trouve dans des fragments estimés à moins de cinq minutes, tandis qu'environ **23 %** se situe entre 10 et 15 minutes. Ces parts reflètent la surface et les hypothèses du calcul, pas la répartition des passants.
+
+## Peut-on se fier à ces temps ?
+
+Pour vérifier l'effet de la taille des mailles, nous avons recommencé avec une grille de **125 mètres**. La part de surface estimée à moins de cinq minutes passe de **48,4 % à 49,7 %**. Ce test montre l'effet de l'échantillonnage ; il ne vérifie ni la qualité du réseau ni la disponibilité des toilettes.
+
+Le réseau est construit à partir des voies OpenStreetMap, en excluant notamment les autoroutes et certaines voies explicitement interdites ou privées. Il est **simplifié** : toutes les restrictions ne sont pas interprétées, et les voies retenues sont supposées praticables dans les deux sens. Les points sont raccordés au sommet de réseau le plus proche par une ligne droite, qui peut traverser un obstacle. Les équipements hors de Paris sont ignorés, même près des limites de la ville.
+
+Surtout, nous ne modélisons pas les horaires des parcs et des toilettes, les fermetures temporaires, les travaux, les escaliers, les files d'attente ou les vitesses de marche individuelles. Le fichier signale **485 des 573 équipements retenus comme accessibles aux personnes à mobilité réduite**, mais nous n'avons pas vérifié ce renseignement et notre réseau ne calcule pas d'itinéraires accessibles en fauteuil.
+
+## Et par rapport à 2020 ?
+
+L'article d'origine utilisait **644 points** et une autre méthode de calcul des trajets. Les **611 enregistrements** du fichier actuel et notre sélection de **573 équipements** ne forment pas une comparaison à périmètre constant : les données, les catégories retenues et les méthodes diffèrent. On ne peut donc pas en déduire le nombre d'ouvertures ou de fermetures depuis 2020.
+
+Sources : [Toilettes publiques](https://opendata.paris.fr/explore/dataset/sanisettesparis/) et [arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/), Ville de Paris / Paris Data ; réseau © [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright), extrait [BBBike Paris](https://download.bbbike.org/osm/bbbike/Paris/) du 28 novembre 2026. Données sous [ODbL](https://opendatacommons.org/licenses/odbl/).
+
+[Code et données figées](https://github.com/AAudes/StockAStats/tree/main/toilettes-paris) · [Densités par arrondissement](arrondissements.csv) · [Répartition des surfaces](repartition.csv) · [Sensibilité des grilles](sensibilite.csv) · [Indicateurs](indicateurs.csv).
+
+---
+
+## English: finding public toilets in Paris
+
+This update to the [2020 article](https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html) maps public toilets listed by the City of Paris and estimates walking times using a simplified OpenStreetMap network. It is **not a real-time routing service**.
+
+The city export downloaded on **5 December 2026** contains **611 records**. We retain **573** facilities listed as in service within Paris: 423 automated toilets, 144 WCs and six paid facilities. The ten urinals and 28 WCs listed as out of service are excluded. The city dataset does not necessarily include every publicly accessible toilet.
+
+The **4th arrondissement** has around **13.1 facilities per km²**, and the **10th** has **12.8**. The **16th** has **1.8** and the **12th** has **2.6**; the administrative areas include the large Bois de Boulogne and Bois de Vincennes.
+
+We route from one point in each fragment of a **250-metre grid** to the nearest selected facility, using an approximate street and path network and a walking speed of **4 km/h**. About **48.4% of Paris's area** falls in fragments estimated at under five minutes; this is not a population-weighted proportion. About **4.0%** is not connected to a facility in our graph, which does not establish that no real path exists. Repeating the calculation with 125-metre cells gives **49.7%** under five minutes.
+
+The network simplifies pedestrian access and uses straight-line connections to nearby vertices. Opening hours, temporary closures, barriers, stairs, waiting times and accessible routes are not modelled. Facilities outside Paris are excluded. The city labels **485 of the 573** facilities as accessible to people with reduced mobility; we did not verify those labels.
+
+The original article counted 644 points using different data and methods, so the numbers cannot be interpreted as openings or closures over time. Sources: [City of Paris](https://opendata.paris.fr/explore/dataset/sanisettesparis/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/Paris/), [ODbL](https://opendatacommons.org/licenses/odbl/). [Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/toilettes-paris) · [Results](repartition.csv) · [Grid sensitivity](sensibilite.csv).
