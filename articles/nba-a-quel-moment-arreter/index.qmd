@@ -1,0 +1,112 @@
+---
+title: "À quel moment arrêter de regarder un match de NBA ?"
+date: "2026-12-07"
+description: "Un modèle de probabilité de victoire, entraîné sur le play-by-play NBA et testé sur 3 942 matchs récents."
+categories: [basket, probabilités, modélisation]
+---
+
+Un match est-il encore vraiment jouable quand une équipe a plusieurs points de retard dans la dernière minute ? Pour répondre, nous reconstruisons les situations du quatrième quart-temps à partir du play-by-play ESPN, puis estimons la probabilité de victoire de l'équipe à domicile selon le score et le temps restant.
+
+**En bref :** dans notre modèle, une équipe à domicile menée de 5 points à une minute de la fin gagne environ **4 %** du temps ; menée de 7 points, moins de **1 %**. À l'inverse, une avance de 5 points à une minute de la fin correspond à environ **96 %** de chances de gagner. Ce sont des estimations, pas une règle universelle : si 4 % de chances de retournement suffisent à vous garder devant l'écran, le match n'est pas fini.
+
+## Score et temps : deux ingrédients essentiels
+
+Le graphique montre la probabilité estimée de victoire à domicile selon l'écart de points et le temps restant. Le modèle prend en compte l'avantage du terrain, mais pas le niveau pré-match des équipes.
+
+![Probabilité estimée de victoire à domicile selon l'écart et le temps restant au quatrième quart-temps. Les couleurs passent du rouge pour les faibles probabilités au vert pour les fortes probabilités.](probabilites-victoire.png){.lightbox}
+
+Quelques situations donnent un repère concret :
+
+| Écart domicile − extérieur | 1 min restante | 30 s restantes |
+|---:|---:|---:|
+| −7 points | moins de 1 % | moins de 1 % |
+| −5 points | environ 4 % | environ 2 % |
+| +5 points | environ 96 % | environ 98 % |
+| +7 points | environ 99 % | plus de 99 % |
+
+Ces nombres viennent du modèle score-temps, sans spread pré-match. Ils résument une situation moyenne sur les matchs étudiés : ils ne tiennent pas compte de la possession, des temps morts, des fautes, des blessures ou de la qualité particulière des équipes. Un match à égalité peut aussi se prolonger ; le vainqueur final, après prolongation, est bien la cible prédite.
+
+On peut donc choisir son propre seuil : par exemple, si l'on estime qu'un retournement devient trop improbable sous **5 %**, une avance de 5 points avec une minute au chronomètre passe tout juste ce seuil. Une avance de 7 points le dépasse nettement. Il n'existe cependant pas de moment objectif où il faudrait éteindre la télévision : les dernières possessions peuvent être les plus spectaculaires.
+
+## Le test sur des matchs jamais vus
+
+Pour vérifier que le modèle ne fait pas que décrire les matchs qui lui ont servi à apprendre, nous entraînons les modèles sur les saisons jusqu'à 2022, puis les testons sur les saisons 2023 à 2025. Le test porte sur **3 942 matchs**, soit **224 694 situations** du quatrième quart-temps.
+
+| Modèle | Score de Brier (plus bas = meilleur) | Log-loss (plus bas = meilleur) |
+|---|---:|---:|
+| Score et temps | **0,0841** (IC 95 % : 0,0795–0,0886) | **0,2626** (0,2493–0,2759) |
+| Score, temps et spread pré-match | 0,0842 (0,0797–0,0887) | 0,2628 (0,2497–0,2760) |
+
+Le spread pré-match est l'écart de points attribué au favori dans les données ESPN ; il est positif quand l'équipe à domicile est favorite. Il aurait pu apporter une information sur la différence de niveau des équipes. Dans ce test, il ne rend pas les prédictions plus précises : les deux scores sont même très légèrement moins bons, avec des intervalles qui se chevauchent. Nous retenons donc le modèle plus simple, fondé sur le score et le temps.
+
+Le score de Brier mesure l'erreur quadratique des probabilités, tandis que la log-loss pénalise particulièrement les prédictions très sûres lorsqu'elles sont fausses. Les intervalles sont calculés entre matchs ; les 57 situations d'un même match ne sont pas traitées comme des observations indépendantes.
+
+## D'où viennent les données ?
+
+Les données sont le play-by-play des matchs NBA publié par ESPN et chargé avec le package R [`hoopR`](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html). Nous couvrons les saisons 2002 à 2025, en saison régulière et en playoffs. Le flux est conservé saison par saison pour limiter la mémoire nécessaire.
+
+Pour chaque match, nous gardons un état toutes les 15 secondes du quatrième quart-temps, puis toutes les 5 secondes dans la dernière minute, soit **57 états**. Le score au début du quart-temps est celui de la dernière action du troisième. Le temps est lu sur l'horloge affichée de la période, car le compteur absolu ESPN présente des incohérences à certaines transitions historiques. Le résultat à prédire est le vainqueur final, y compris si le match va en prolongation.
+
+Sur les **29 785 matchs** disponibles pour ces saisons dans les données filtrées, **29 679** ont pu être utilisés ; **106** sont écartés à cause d'une égalité finale dans la source, d'une horloge incomplète ou d'un état manquant. Les archives anciennes ont une couverture plus partielle que les saisons récentes.
+
+## Un modèle utile, mais pas inédit ni complet
+
+Des modèles de probabilité en direct existent déjà. [Inpredictable](https://www.inpredictable.com/2015/02/updated-nba-win-probability-calculator.html) décrit notamment un modèle NBA utilisant le temps, l'écart au score, la possession et la cote pré-match. [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/nba-winprobs) a aussi publié des probabilités de victoire par minute.
+
+Notre objectif n'est donc pas de revendiquer une nouvelle idée, mais de rendre l'extraction et l'évaluation reproductibles, avec un test chronologique récent. Le modèle reste volontairement simple : une régression logistique avec des splines naturelles de l'écart au score et du temps, ainsi que leur interaction. La possession n'est pas ajoutée, car nous n'avons pas encore établi une règle de reconstruction assez fiable pour toutes les saisons.
+
+Les probabilités doivent être lues comme des repères moyens, pas comme des certitudes. Une cote ou une possession pourrait améliorer les prévisions dans certains scénarios, même si le spread pré-match n'améliore pas le score global dans notre test. Les tactiques de fin de match, les joueurs sur le terrain et les fautes peuvent aussi changer la dynamique d'une dernière minute.
+
+## Code et sources
+
+Le [code R, les tests et les résultats agrégés](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) permettent de reproduire l'analyse. Le dépôt contient le protocole de validation, les scripts d'extraction et de modélisation, ainsi que les métriques et le graphique ; les fichiers bruts volumineux ne sont pas versionnés.
+
+Source des données : [play-by-play ESPN via hoopR](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html). Travaux antérieurs : [Inpredictable](https://www.inpredictable.com/2015/02/updated-nba-win-probability-calculator.html) et [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/nba-winprobs).
+
+---
+
+# English version
+
+## When should you stop watching an NBA game?
+
+Can a team still come back when it is several points down in the final minute? We reconstruct fourth-quarter game states from ESPN play-by-play and estimate the home team's chance of winning from the score margin and time remaining.
+
+**In short:** in our model, a home team trailing by 5 points with one minute left wins about **4%** of the time; trailing by 7 points, it wins less than **1%**. A 5-point lead with one minute remaining corresponds to about a **96%** chance of winning. These are estimates, not a universal rule: if a 4% comeback chance is enough to keep you watching, the game is not over.
+
+## Score and time
+
+![Estimated home win probability by score margin and time remaining in the fourth quarter. Red indicates lower probabilities and green higher probabilities.](probabilites-victoire.png){.lightbox}
+
+| Home margin | 1 minute left | 30 seconds left |
+|---:|---:|---:|
+| −7 points | less than 1% | less than 1% |
+| −5 points | about 4% | about 2% |
+| +5 points | about 96% | about 98% |
+| +7 points | about 99% | over 99% |
+
+These estimates come from the score-and-time model, without a pre-game spread. They describe an average across the games studied and do not account for possession, timeouts, fouls, injuries or team quality. A tie at the end of regulation can go to overtime; the predicted outcome is the final winner, including overtime.
+
+You can choose your own cutoff. If you consider a comeback too unlikely below **5%**, a 5-point lead with one minute left is close to that threshold, while a 7-point lead is well beyond it. There is no objective point at which everyone should turn off the TV: the final possessions may be the most exciting.
+
+## Testing on unseen games
+
+We train on seasons through 2022 and test chronologically on the 2023–2025 seasons: **3,942 games** and **224,694 fourth-quarter states**.
+
+| Model | Brier score (lower is better) | Log loss (lower is better) |
+|---|---:|---:|
+| Score and time | **0.0841** (95% CI: 0.0795–0.0886) | **0.2626** (0.2493–0.2759) |
+| Score, time and pre-game spread | 0.0842 (0.0797–0.0887) | 0.2628 (0.2497–0.2760) |
+
+The ESPN pre-game spread records which team was favored, and by how many points; it is positive when the home team is favored. It could help account for differences in team strength, but it does not improve predictions in this test. Both scores are marginally worse, with overlapping confidence intervals, so we retain the simpler score-and-time model.
+
+The Brier score measures squared probability error; log loss penalizes confident mistakes especially strongly. Confidence intervals are calculated across games, not by treating all 57 states from a game as independent.
+
+## Data and limitations
+
+The play-by-play data are published by ESPN and loaded with the R package [`hoopR`](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html). We cover regular-season and playoff games from 2002 through 2025. Each game contributes 57 sampled states: every 15 seconds, then every 5 seconds in the final minute. The clock comes from the displayed period clock because ESPN's absolute game clock has inconsistencies at some historical quarter transitions. The target is the final winner, including overtime.
+
+Of **29,785** games available in the filtered seasons, **29,679** were usable; **106** were excluded because of a tied final score in the source or incomplete fourth-quarter information. Older seasons have less complete coverage. This is a deliberately simple logistic model with natural splines for score margin and time and their interaction. We do not include possession because a reliable reconstruction rule across every season has not yet been established.
+
+Live NBA win-probability models already exist. [Inpredictable](https://www.inpredictable.com/2015/02/updated-nba-win-probability-calculator.html) describes a model using time, score margin, possession and pre-game odds; [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/nba-winprobs) published minute-by-minute win probabilities. Our goal is reproducible extraction and recent chronological testing, not claiming the idea is new.
+
+The [R code, tests and aggregated results](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) reproduce this analysis. Large raw data files are not versioned. Data source: [ESPN play-by-play via hoopR](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html).
