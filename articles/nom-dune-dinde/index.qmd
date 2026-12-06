@@ -1,0 +1,82 @@
+---
+title: "Nom d'une dinde"
+date: "2026-12-06"
+description: "De la Turquie aux Indes, les noms de la dinde nous racontent une géographie étonnante."
+categories: [langues, géographie, cartographie]
+---
+
+Une dinde peut-elle venir de Turquie, des Indes et de Calicut à la fois ? Dans les mots, oui. Dans la nature, non : le dindon sauvage *Meleagris gallopavo* est originaire d'Amérique du Nord et sa domestication est notamment liée au Mexique. Voici quelques noms qui racontent une tout autre géographie.
+
+## Quand les noms désignent ailleurs
+
+![Huit exemples de mots pour la dinde reliés à leur référence géographique : notamment français vers les Indes, anglais vers la Turquie, néerlandais vers Calicut et portugais vers le Pérou, ce dernier étant hypothétique.](renvois.png){.lightbox}
+
+À gauche, un pays choisi pour illustrer une langue et l'un de ses mots pour la dinde ; à droite, le lieu évoqué dans le nom. **Les flèches sont des renvois étymologiques**, pas des itinéraires d'oiseaux ou de marchands. Les mêmes langues sont parlées ailleurs et un territoire peut avoir plusieurs langues et plusieurs noms.
+
+- En français, [*dinde* vient de « poule d'Inde »](https://www.cnrtl.fr/etymologie/dinde/nom). Les « Indes » historiques ne désignaient pas toujours le pays actuel : les Indes occidentales renvoyaient aux Amériques.
+- En anglais, [*turkey* est lié à la Turquie](https://www.merriam-webster.com/dictionary/turkey), par un nom employé auparavant pour la pintade. En turc, [*hindi*](https://en.wiktionary.org/wiki/hindi#Turkish) renvoie à l'Inde.
+- En néerlandais, [*kalkoen* renvoie à Calicut](https://ivdnt.org/actueel/woorden-van-de-week/terug-in-de-taal/kalikoet/), aujourd'hui Kozhikode, en Inde. Des formes apparentées existent notamment en danois et en indonésien : ce n'est **pas** Calcutta.
+- En malais, [*ayam belanda*](https://en.wiktionary.org/wiki/ayam_belanda#Malay) signifie « poulet hollandais ».
+- En portugais, [*peru* vient **peut-être** du nom du Pérou](https://dicionario.priberam.org/peru). Pour le hindi [*pīrū* (पीरू)](https://en.wiktionary.org/wiki/पीरू), une origine portugaise est proposée, mais une autre origine persane est également envisagée. Le lien au Pérou est ici doublement incertain ; le hindi connaît aussi *ṭarkī*.
+
+Ces noms peuvent témoigner d'associations historiques, mais **ils ne suffisent pas à reconstituer les routes du commerce** ni à démontrer l'origine de l'oiseau.
+
+## Une carte, plusieurs réponses
+
+![Six cartes mondiales : territoires associés à au moins une langue de la sélection dont le mot évoque les Indes, la Turquie, Calicut, éventuellement le Pérou, les Pays-Bas, ou un autre motif. Le gris signifie qu'aucune correspondance n'a été trouvée dans la sélection.](carte-references.png){.lightbox}
+
+Nous avons choisi **21 langues et un mot par langue**, puis croisé leurs codes avec les langues recensées pour chaque territoire dans [mledoze/countries](https://github.com/mledoze/countries/tree/5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b). Un territoire est coloré dans un panneau si le référentiel lui associe au moins une langue de notre sélection correspondant à ce panneau. L'orange signale les hypothèses pour le Pérou ; le titre le précise aussi.
+
+Le Canada apparaît ainsi à la fois dans « Inde », pour le français, et dans « Turquie », pour l'anglais. L'Inde apparaît dans « Turquie » à cause de l'anglais recensé dans le référentiel, et dans « Pérou : hypothèse » pour le mot hindi *pīrū* ; cela ne signifie pas que tous les habitants emploient ces mots. La catégorie « Inde » regroupe également les « Indes » historiques. Le panneau « Autres références » rassemble des explications variées plutôt qu'un lieu unique.
+
+**Le gris ne signifie pas que le mot ou la langue est absent.** La liste des langues ne décrit ni la répartition des locuteurs ni tous les usages ; elle contient aussi des erreurs ou omissions. Par exemple, elle recense pour l'Autriche le bavarois mais pas l'allemand standard : notre croisement ne la colorie donc pas pour *Truthahn*. La forme mandarine est conservée dans le lexique mais exclue de la carte, car le code du référentiel désigne le chinois de façon générale. Les frontières n'épousent pas les langues.
+
+Sur 176 polygones du fond de carte, 173 correspondent à un code du référentiel : les trois autres restent gris. À l'inverse, 77 des 250 entrées du référentiel n'ont pas de polygone correspondant dans ce fond simplifié, notamment de petites îles. La [liste des cas](diagnostic-geo.csv) et le [croisement détaillé](pays-langues.csv) sont disponibles. Ce n'est pas une carte exhaustive des mots effectivement utilisés dans le monde.
+
+## Tous les noms ne pointent pas vers un pays
+
+En espagnol, [*pavo*](https://www.rae.es/drae2001/pavo) vient d'un mot latin désignant le paon. Au Mexique et ailleurs, [*guajolote*](https://www.rae.es/drae2001/guajolote), issu du nahuatl, est aussi employé. En italien, [*tacchino*](https://www.treccani.it/vocabolario/tacchino/) est expliqué par une imitation du cri. Le [*Truthahn* allemand](https://www.duden.de/rechtschreibung/Truthahn) renvoie plutôt à une ancienne racine associée à la menace et à la parade de l'oiseau.
+
+L'arabe [*dīk rūmī*](https://en.wiktionary.org/wiki/ديك_رومي) évoque quant à lui le Rûm, notion historique dont le sens varie selon les époques et les contextes : impossible de le traduire mécaniquement par un seul pays moderne. Il existe aussi d'autres noms arabes.
+
+## Données et sources
+
+Origine et domestication : [étude publiée par le Muséum national d'histoire naturelle](https://books.openedition.org/mnhn/17909). Fond : [Natural Earth](https://www.naturalearthdata.com/), domaine public. Référentiel pays/langues : [mledoze/countries](https://github.com/mledoze/countries/tree/5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b), sous [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) ; le tableau dérivé est distribué sous cette même licence.
+
+[Code R, données, sources de chaque mot et tests](https://github.com/AAudes/StockAStats/tree/main/nom-dune-dinde) · [Lexique](mots.csv) · [Pays et langues](pays-langues.csv) · [Diagnostic géographique](diagnostic-geo.csv).
+
+---
+
+# English version
+
+## What is in a turkey's name?
+
+In different languages, the name of the turkey can point towards Turkey, the Indies, Calicut or perhaps Peru. The bird itself tells another story: the wild *Meleagris gallopavo* is native to North America, and its domestication is notably associated with Mexico.
+
+![Examples of turkey names and the places they refer to, with the Portuguese and Hindi links to Peru marked as hypotheses. Labels are in French.](renvois.png){.lightbox}
+
+The arrows connect **words to geographical references**, not birds or traders to historical routes. The country on the left is just an example of a place where the language is used.
+
+French *dinde* comes from *poule d'Inde* (“hen of the Indies”); historical uses of “the Indies” did not always mean present-day India. English *turkey* is linked to Turkey through an earlier name for the guinea fowl; Turkish *hindi* refers to India. Dutch *kalkoen* refers to Calicut, now Kozhikode, India—not Calcutta. Malay *ayam belanda* means “Dutch chicken”.
+
+Portuguese *peru* **may** come from the name of Peru. Hindi *pīrū* (पीरू) has been linked to the Portuguese word, but an alternative Persian origin has also been proposed. Its connection to Peru is therefore doubly uncertain. Hindi also has *ṭarkī*. Sources are linked in the French section and in the [word list](mots.csv).
+
+## Mapping references, not speakers
+
+![Six world maps showing territories associated with at least one selected language whose word belongs to each reference category. Grey means no match in this selection. Labels are in French.](carte-references.png){.lightbox}
+
+We selected **21 languages and one word per language** and matched them to the languages listed for each territory in [mledoze/countries](https://github.com/mledoze/countries/tree/5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b). A territory is coloured when at least one listed language matches the panel; it can occur in several panels. Orange and the panel title mark the hypothetical Peru connection. “Inde” includes the historical Indies as well as India; “Autres références” groups varied explanations rather than one place.
+
+Canada appears under both India (French) and Turkey (English). India appears under Turkey because the reference lists English, and under the hypothetical Peru category for Hindi *pīrū*. This does not mean everyone there uses those words.
+
+**Grey does not mean that a language or word is absent.** The reference is not a survey of speakers and contains omissions and errors. For example, it lists Austro-Bavarian rather than standard German for Austria, so our match does not colour Austria for *Truthahn*. The Mandarin word remains in the lexicon but is excluded from the map: the reference's `zho` code covers Chinese more broadly. Languages do not follow national borders.
+
+Of the 176 map polygons, 173 match a reference code; the other three stay grey. Conversely, 77 of the reference's 250 entries have no matching polygon in this simplified map, including small islands. See the [geographical diagnostics](diagnostic-geo.csv) and [detailed matches](pays-langues.csv). This is not an exhaustive map of actual usage.
+
+## Other kinds of names
+
+Spanish *pavo* comes from a Latin word for peacock; *guajolote*, used in Mexico and elsewhere, comes from Nahuatl. Italian *tacchino* is explained as an imitation of the bird's call, while German *Truthahn* is linked to an old root associated with threatening display. Arabic *dīk rūmī* refers to the historical notion of Rûm, whose meaning varies by context and cannot be mechanically mapped to a single modern country; other Arabic names exist.
+
+Bird origin and domestication: [Muséum national d'histoire naturelle](https://books.openedition.org/mnhn/17909). Map: [Natural Earth](https://www.naturalearthdata.com/), public domain. The country/language reference is [mledoze/countries](https://github.com/mledoze/countries/tree/5d15c0ff8c87ef2f1f8e944093522d4b2de2dd5b), licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/); the derived country/language table is available under the same licence.
+
+[R code, data, word sources and tests](https://github.com/AAudes/StockAStats/tree/main/nom-dune-dinde) · [Word list](mots.csv) · [Country/language matches](pays-langues.csv) · [Geographical diagnostics](diagnostic-geo.csv).
