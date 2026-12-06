@@ -1,0 +1,120 @@
+---
+title: "Comment battre votre neveu à Qui-est-ce ?"
+date: "2026-12-06"
+description: "Quatre stratégies pour identifier un personnage parmi les 24 du plateau classique."
+categories: [jeux, probabilités, stratégie]
+lang: fr
+---
+
+Comment identifier au plus vite le personnage choisi par l'adversaire ? Dans
+mon [article de 2019](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html),
+j'avais comparé plusieurs stratégies sur le plateau classique de 24
+personnages. Voici une reprise reproductible à partir du tableau de
+caractéristiques publié à l'époque.
+
+## Un plateau, quinze attributs
+
+Chaque personnage est décrit par quinze questions binaires : cinq couleurs de
+cheveux, puis le genre, les yeux bleus, la moustache, la barbe, le chapeau, les
+lunettes, la calvitie, le gros nez, les grosses lèvres et les joues roses. Les
+caractéristiques et les noms sont ceux du tableau de l'article original.
+
+Le calcul ne reprend aucune image du jeu. Il modélise seulement la réduction
+du nombre de personnages encore possibles après chaque réponse.
+
+## Quatre façons de poser les questions
+
+**Méthode 0 — proposer les noms un par un.** Chaque proposition élimine un
+personnage si elle est incorrecte. Pour 24 personnages équiprobables, il faut
+en moyenne **12,5 propositions**, et jusqu'à 24.
+
+**Méthode 1 — choisir un attribut simple au hasard.** À chaque tour, on tire
+une question parmi les attributs encore disponibles. Une question qui ne
+sépare pas les candidats restants est écartée sans compter comme un tour.
+Sur **10 000 simulations**, la moyenne est de **5,68 questions** ; le maximum
+observé est 12.
+
+**Méthode 2 — choisir l'attribut simple le plus équilibré.** On pose la
+question qui partage le plus également les personnages encore possibles.
+Les égalités sont départagées au hasard. La moyenne simulée est de
+**5,29 questions**, avec un maximum observé de 10.
+
+![Distribution du nombre de questions nécessaires pour les quatre méthodes. Les méthodes 1 et 2 sont simulées 10 000 fois ; la méthode 3 est calculée pour chacun des 24 personnages.](distribution-questions.png){.lightbox}
+
+## Combiner des attributs avec un « ou »
+
+La troisième stratégie combine plusieurs attributs dans une seule question,
+avec un « ou » inclusif : « Ton personnage a-t-il les cheveux blonds **ou**
+une moustache ? » Pour choisir, le programme examine les **32 767 combinaisons**
+non vides des quinze attributs, puis retient celle qui partage le plus
+équitablement les candidats. En cas d'égalité, il privilégie la question
+comportant le moins d'attributs, puis applique un ordre fixe.
+
+Sur les 24 personnages du tableau, cette règle demande **4 questions pour
+8 personnages sur 24**, et **5 questions pour les 16 autres** : **4,67 en
+moyenne**. C'est une stratégie gloutonne qui optimise le partage à chaque
+étape ; elle ne constitue pas une preuve de l'arbre de questions optimal
+possible.
+
+En comparant le nombre de questions obtenu par cette méthode à celui des
+méthodes simples, avec deux personnages secrets tirés indépendamment, la
+méthode combinée en demande moins dans **54,9 %** des comparaisons face au
+hasard et **52,3 %** face à la stratégie équilibrée. Elle en demande davantage
+dans les autres cas, avec des égalités possibles.
+
+![Comparaison des nombres de questions de la méthode combinée et des deux méthodes simples ; moins de questions représente un avantage théorique dans ce modèle.](resultats-matchs.png){.lightbox}
+
+Ces proportions comparent uniquement le nombre de questions. Elles ne
+représentent pas la probabilité de gagner une vraie partie : celle-ci dépend
+aussi des règles exactes, de la façon de marquer les égalités, des décisions
+de l'adversaire et de l'ordre des tours. Le billet de 2019 avançait jusqu'à
+**90 %** de chances d'atteindre cinq points en premier, mais le calcul de
+match et le traitement des égalités n'y sont pas assez détaillés pour que je
+reprenne ce chiffre comme une probabilité vérifiée.
+
+## Une stratégie théorique, pas une recette universelle
+
+Les résultats reposent sur la version du plateau décrite dans le billet. Les
+éditions et les personnages peuvent différer. Les questions combinées peuvent
+aussi être longues ou maladroites à formuler ; dans une vraie partie, une
+question simple peut être plus naturelle. Enfin, la méthode 3 choisit un
+partage équilibré à chaque tour, sans rechercher exhaustivement l'arbre global
+de décision le plus court.
+
+Le [code R, les données transcrites et les résultats](https://github.com/AAudes/StockAStats/tree/main/qui-est-ce)
+permettent de reproduire les calculs. Le [tableau des personnages](personnages.csv),
+la [distribution des questions](distribution-questions.csv), les
+[indicateurs](indicateurs.csv) et les [comparaisons](matchs.csv) sont
+téléchargeables. Les deux méthodes simples utilisent 10 000 simulations avec
+une graine fixe ; la stratégie combinée parcourt les 24 personnages.
+
+---
+
+## English: how to ask better questions in Guess Who?
+
+This reanalysis uses the **24-character board** and the attribute table from
+my [2019 post](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html).
+It compares four approaches: guessing names one by one, asking a random
+yes/no attribute question, choosing the most balanced single attribute, and
+combining attributes with an inclusive “or.”
+
+The random and balanced single-attribute strategies were each simulated
+**10,000 times**. They required an average of **5.68** and **5.29 questions**,
+respectively. The combined strategy checks all **32,767 non-empty
+combinations** of 15 attributes and greedily chooses the most balanced split.
+Across the 24 possible secret characters, it needs **four questions for 8**
+and **five for 16**, an average of **4.67**.
+
+In comparisons with independently selected secret characters, the combined
+strategy uses fewer questions in **54.9%** of comparisons with random
+single-attribute questions and **52.3%** with the balanced strategy. This is
+only a comparison of question counts, not a measured probability of winning a
+real match. The original post's claim of up to **90%** for reaching five points
+first depends on match-scoring assumptions that were not documented well
+enough to verify.
+
+The model uses the historical board described in the original post, and its
+greedy strategy is not proven globally optimal. No game images are reused.
+[R code, transcribed data and results](https://github.com/AAudes/StockAStats/tree/main/qui-est-ce) ·
+[Character table](personnages.csv) · [Question counts](distribution-questions.csv) ·
+[Original 2019 post](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html).
