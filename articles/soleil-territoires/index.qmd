@@ -1,0 +1,110 @@
+---
+title: "Le soleil se couche-t-il vraiment sur un pays ?"
+date: "2026-12-06"
+description: "Une année de levers et couchers de soleil sur 36 lieux français, britanniques et américains."
+categories: [géographie, astronomie, cartographie]
+---
+
+On disait de certains empires que le soleil ne s'y couchait jamais : à toute heure, il faisait jour quelque part sur leurs terres. Mais qu'en est-il aujourd'hui si l'on regarde des lieux répartis sur plusieurs océans ?
+
+Nous avons choisi **36 points de référence** en France, au Royaume-Uni et aux États-Unis, puis calculé leur ensoleillement **chaque minute de 2025**. Ici, « éclairé » signifie que le soleil est au-dessus de l'horizon selon le calcul, pas que le ciel est dégagé.
+
+**En bref :** dans notre sélection, au moins **deux lieux français** et au moins **un lieu britannique**, en comptant Diego Garcia, sont éclairés à chaque minute testée. Les neuf points américains sont tous dans la nuit à certains moments. Sans Diego Garcia, il existe aussi chaque jour des minutes où aucun point britannique choisi n'est éclairé. Ce dernier résultat **ne prouve pas** que toutes les terres britanniques sont alors dans la nuit : d'autres lieux n'ont pas été testés.
+
+## Quels lieux comparer ?
+
+![Carte mondiale des 36 lieux étudiés : ronds bleus pour la France, triangles orange pour le Royaume-Uni et carrés violets pour les États-Unis. Certains points proches se superposent.](carte-lieux.png){.lightbox}
+
+Pour la France, nous retenons Paris et une localité dans chacun des 11 territoires d'outre-mer habités sélectionnés : par exemple Papeete, Nouméa, Cayenne, Saint-Denis et Mamoudzou. Pour le Royaume-Uni, nous retenons Londres et 14 autres lieux, dont Adamstown à Pitcairn, Jamestown à Sainte-Hélène et Diego Garcia dans l'archipel des Chagos.
+
+Pour les États-Unis, les **neuf points** comprennent quatre villes dans les États — New York, Los Angeles, Anchorage et Honolulu — et un lieu dans chacun des cinq territoires insulaires habités : Porto Rico, les îles Vierges américaines, Guam, les Mariannes du Nord et les Samoa américaines.
+
+Ce n'est pas un inventaire de toutes les terres : une ville représente un **point**, pas toute son île, et plusieurs points très proches se superposent sur la carte. Nous ne comptons notamment ni Clipperton, ni les terres australes et antarctiques françaises, ni les autres îles britanniques ou américaines non incluses dans la [liste des lieux](lieux.csv). Les pays du Commonwealth ne sont pas regroupés avec le Royaume-Uni.
+
+## Le soleil prend le relais
+
+![Quatre graphiques montrent, aux équinoxes et solstices, le nombre de lieux éclairés au fil de la journée UTC. Les lignes française, britannique et américaine ont chacune une couleur et un tracé distincts.](profils-saisonniers.png){.lightbox}
+
+Chaque courbe compte des **lieux**, pas des habitants ni une superficie. Sa hauteur dépend donc aussi du nombre de points sélectionnés : on ne peut pas en déduire qu'un pays reçoit « plus de soleil » qu'un autre.
+
+Le **1er janvier à 7 h 42 UTC**, seuls deux des points français retenus sont éclairés : **Mamoudzou à Mayotte et Saint-Denis à La Réunion**. Un peu plus tôt, le Pacifique assure une partie du relais ; plus tard, le jour progresse vers l'Europe puis l'Atlantique. La position du soleil et la durée du jour changent selon la saison.
+
+## Toute une année, minute par minute
+
+![Calendrier du minimum quotidien de points éclairés en 2025. La France conserve au moins deux points éclairés ; le Royaume-Uni au moins un si Diego Garcia est inclus. Sans les Chagos, ainsi que pour les points américains, le minimum est zéro chaque jour.](minimum-quotidien.png){.lightbox}
+
+Pour chaque date UTC, nous relevons le plus petit nombre de lieux éclairés simultanément :
+
+| Sélection | Minimum observé en 2025 | Jours avec au moins une minute à zéro |
+|---|---:|---:|
+| France : 12 points | **2** | 0 sur 365 |
+| Royaume-Uni : 15 points, dont Diego Garcia | **1** | 0 sur 365 |
+| Royaume-Uni : 14 points, sans Diego Garcia | **0** | 365 sur 365 |
+| États-Unis : 9 points | **0** | 365 sur 365 |
+
+Par exemple, le **1er janvier à 3 h 34 UTC**, Diego Garcia est le seul des 15 points britanniques étudiés qui soit éclairé. Si on le retire, le nombre tombe à zéro à cet instant. Pour les États-Unis, les neuf points étudiés sont tous dans la nuit le **1er janvier à 8 h 05 UTC**.
+
+Ces zéros signifient seulement qu'**aucun des points choisis** n'est éclairé. Les côtes, les îles et les autres villes peuvent l'être : nous ne démontrons donc pas que le soleil se couche partout sur les États-Unis ou sur les terres britanniques hors Chagos. À l'inverse, lorsqu'un des points est éclairé dans le modèle, cela donne un exemple de lieu éclairé pour l'instant considéré.
+
+## Pourquoi deux scénarios pour les Chagos ?
+
+La situation de l'archipel des Chagos est politiquement et juridiquement sensible. Le Royaume-Uni l'administre et Diego Garcia accueille une base militaire américano-britannique ; les Chagossiens ont été déplacés. Le [traité signé en 2025 avec Maurice](https://commonslibrary.parliament.uk/research-briefings/cbp-10512/) reconnaît la souveraineté mauricienne sur l'archipel, mais n'était pas encore entré en vigueur selon cette source.
+
+Nous montrons donc les résultats **avec et sans Diego Garcia**, sans prétendre trancher cette question. Le calcul met simplement en évidence que son inclusion change le résultat pour les points étudiés. Les îles Falkland / Malouines, également disputées, figurent parmi les points britanniques de cette expérience.
+
+## Comment calculer le jour ?
+
+Pour chaque lieu et chaque minute UTC, nous estimons la hauteur du centre du soleil à l'aide des [équations approchées de la NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). Le soleil est considéré levé lorsque cette hauteur dépasse **−0,833°** : ce seuil conventionnel tient approximativement compte de la réfraction atmosphérique et du rayon apparent du soleil. Nous ignorons les nuages, les montagnes et les variations réelles de réfraction.
+
+Le modèle donne des heures **approximatives**, non une mesure à la minute : nos tests comparent notamment Papeete et Londres à des tables de lever et coucher. Tester chaque minute ne garantit pas non plus de détecter une interruption plus courte. Le résultat concerne **2025 et les coordonnées arrondies retenues**, pas toutes les années ni l'ensemble des territoires.
+
+[Code R et tests](https://github.com/AAudes/StockAStats/tree/main/soleil-territoires) · [Lieux et coordonnées](lieux.csv) · [Minima quotidiens](minimum-quotidien.csv) · [Bilan](bilan.csv) · [Profils saisonniers](profils-saisonniers.csv). Le fond de carte est issu de [Natural Earth](https://www.naturalearthdata.com/), dans le domaine public ; son tracé ne constitue pas une prise de position sur les frontières.
+
+---
+
+# English version
+
+## Does the sun ever set on a country?
+
+The saying that the sun never sets on an empire means that somewhere on its lands it is always daytime. We test a more limited, reproducible question: what happens at **36 selected locations** associated with France, the United Kingdom and the United States, at every minute of **2025**?
+
+**In brief:** at least **two selected French locations** and at least **one selected UK location**, including Diego Garcia, are in daylight at every tested minute. All nine selected US locations are dark at some moments. Without Diego Garcia, all 14 remaining UK locations are dark at some point every day. These zeros **do not prove** that every part of the countries is dark: other locations and islands were not tested.
+
+## The selected locations
+
+![World map of the 36 selected locations, using blue circles for France, orange triangles for the UK and purple squares for the US; some nearby markers overlap.](carte-lieux.png){.lightbox}
+
+The 12 French points include Paris and one location in each of 11 selected inhabited overseas territories. The 15 UK points include London, Pitcairn, other overseas locations and Diego Garcia in the Chagos Archipelago. The nine US points include New York, Los Angeles, Anchorage, Honolulu and a location in each of the five inhabited insular territories.
+
+A point is a **city or base**, not an entire island or country. We exclude, among other places, Clipperton, the French Southern and Antarctic Lands, and other islands not listed in the [location data](lieux.csv). Commonwealth countries are not grouped with the UK.
+
+## Daylight over the year
+
+![Four panels show the number of selected locations in daylight through the UTC day at the 2025 equinoxes and solstices. Each group uses a different line style and colour.](profils-saisonniers.png){.lightbox}
+
+The curves count selected **locations**, not people or land area. The counts also depend on how many points were chosen for each group, so they cannot establish which country receives more sunshine.
+
+At **07:42 UTC on 1 January**, only two of our French points are in daylight: **Mamoudzou on Mayotte and Saint-Denis on Réunion**.
+
+![A calendar shows the daily minimum number of selected locations in daylight for each group during 2025, including a separate UK scenario without Chagos.](minimum-quotidien.png){.lightbox}
+
+| Selection | Lowest count in 2025 | UTC days with at least one zero minute |
+|---|---:|---:|
+| France: 12 points | **2** | 0 of 365 |
+| UK: 15 points, including Diego Garcia | **1** | 0 of 365 |
+| UK: 14 points, without Diego Garcia | **0** | 365 of 365 |
+| US: 9 points | **0** | 365 of 365 |
+
+For example, at **03:34 UTC on 1 January**, Diego Garcia is the only one of our selected UK points in daylight. At **08:05 UTC**, all nine selected US points are dark. Other parts of those territories may still be illuminated.
+
+## Why show Chagos separately?
+
+The Chagos Archipelago's status is contested. It is administered by the UK, and Diego Garcia hosts a joint UK–US military base; the Chagossians were displaced. The [2025 treaty with Mauritius](https://commonslibrary.parliament.uk/research-briefings/cbp-10512/) recognises Mauritian sovereignty over the archipelago but had not yet entered into force according to that source. We show results with and without Diego Garcia rather than taking a position on sovereignty. The disputed Falkland Islands are included among the UK points.
+
+## Method and limitations
+
+We compute the sun's geometric altitude at every UTC minute using approximate [NOAA solar-position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). Daylight starts when the centre of the sun is above **−0.833°**, a conventional approximation accounting for atmospheric refraction and the sun's apparent radius. Clouds, terrain and real variations in atmospheric refraction are not modelled.
+
+Times are approximate, not accurate to the minute. Sampling once a minute can also miss shorter gaps. Results apply to **2025 and these rounded coordinates**, not every year or the full extent of the territories.
+
+[R code and tests](https://github.com/AAudes/StockAStats/tree/main/soleil-territoires) · [Locations](lieux.csv) · [Daily minima](minimum-quotidien.csv) · [Summary](bilan.csv) · [Seasonal profiles](profils-saisonniers.csv). Map background: [Natural Earth](https://www.naturalearthdata.com/), public domain. Boundaries on the map do not imply a position on territorial claims.
