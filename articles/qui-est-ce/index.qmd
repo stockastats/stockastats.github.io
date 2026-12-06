@@ -22,6 +22,35 @@ caractéristiques et les noms sont ceux du tableau de l'article original.
 Le calcul ne reprend aucune image du jeu. Il modélise seulement la réduction
 du nombre de personnages encore possibles après chaque réponse.
 
+### Les questions simples coupent-elles le plateau en deux ?
+
+Au départ, aucune question simple ne partage les 24 personnages en deux
+groupes égaux. Selon la caractéristique, la réponse « oui » concerne 4 ou 5
+personnages : les partages sont donc **4 contre 20** ou **5 contre 19**. Le
+tableau recense les quinze questions et la taille de chaque groupe.
+
+| Question | Oui | Non |
+|---|---:|---:|
+| Cheveux blonds | 5 | 19 |
+| Cheveux blancs | 5 | 19 |
+| Cheveux noirs | 5 | 19 |
+| Cheveux roux | 5 | 19 |
+| Femme | 5 | 19 |
+| Yeux bleus | 5 | 19 |
+| Moustache | 5 | 19 |
+| Chapeau | 5 | 19 |
+| Lunettes | 5 | 19 |
+| Calvitie | 5 | 19 |
+| Gros nez | 5 | 19 |
+| Grosses lèvres | 5 | 19 |
+| Joues roses | 5 | 19 |
+| Barbe | 4 | 20 |
+| Cheveux marron | 4 | 20 |
+
+Les questions simples sont ainsi très loin d'un partage 12/12. La méthode 2
+choisit seulement la moins déséquilibrée parmi les questions simples
+disponibles ; la méthode 3 peut combiner plusieurs attributs.
+
 ## Quatre façons de poser les questions
 
 **Méthode 0 — proposer les noms un par un.** Chaque proposition élimine un
@@ -56,6 +85,12 @@ moyenne**. C'est une stratégie gloutonne qui optimise le partage à chaque
 étape ; elle ne constitue pas une preuve de l'arbre de questions optimal
 possible.
 
+L'arbre ci-dessous montre les trois premières questions choisies. Les
+questions suivantes dépendent des réponses précédentes ; les nombres sur les
+branches indiquent le nombre de candidats encore possibles.
+
+![Arbre des trois premières questions combinées : chaque nœud donne la question retenue et chaque branche oui/non le nombre de personnages restants.](arbre-premieres-questions.png){.lightbox}
+
 En comparant le nombre de questions obtenu par cette méthode à celui des
 méthodes simples, avec deux personnages secrets tirés indépendamment, la
 méthode combinée en demande moins dans **54,9 %** des comparaisons face au
@@ -84,9 +119,11 @@ de décision le plus court.
 Le [code R, les données transcrites et les résultats](https://github.com/AAudes/StockAStats/tree/main/qui-est-ce)
 permettent de reproduire les calculs. Le [tableau des personnages](personnages.csv),
 la [distribution des questions](distribution-questions.csv), les
-[indicateurs](indicateurs.csv) et les [comparaisons](matchs.csv) sont
-téléchargeables. Les deux méthodes simples utilisent 10 000 simulations avec
-une graine fixe ; la stratégie combinée parcourt les 24 personnages.
+[indicateurs](indicateurs.csv), les [questions simples et leurs partages](questions-simples.csv),
+l'[arbre des trois premiers tours](arbre-premieres-questions.csv) et les
+[comparaisons](matchs.csv) sont téléchargeables. Les deux méthodes simples
+utilisent 10 000 simulations avec une graine fixe ; la stratégie combinée
+parcourt les 24 personnages.
 
 ---
 
@@ -114,7 +151,10 @@ first depends on match-scoring assumptions that were not documented well
 enough to verify.
 
 The model uses the historical board described in the original post, and its
-greedy strategy is not proven globally optimal. No game images are reused.
+greedy strategy is not proven globally optimal. The article also includes a
+table of the 15 single-attribute splits and a decision tree showing the first
+three combined questions. No game images are reused.
 [R code, transcribed data and results](https://github.com/AAudes/StockAStats/tree/main/qui-est-ce) ·
-[Character table](personnages.csv) · [Question counts](distribution-questions.csv) ·
+[Character table](personnages.csv) · [Single-question splits](questions-simples.csv) ·
+[Three-question tree](arbre-premieres-questions.csv) ·
 [Original 2019 post](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html).
