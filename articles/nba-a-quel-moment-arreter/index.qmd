@@ -59,7 +59,7 @@ Les probabilités doivent être lues comme des repères moyens, pas comme des ce
 
 ## Code et sources
 
-Le [code R, les tests et les résultats agrégés](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) permettent de reproduire l'analyse. Le dépôt contient le protocole de validation, les scripts d'extraction et de modélisation, ainsi que les métriques et le graphique ; les fichiers bruts volumineux ne sont pas versionnés.
+Le [code R et les tests](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) permettent de reproduire l'analyse. Les [scores des modèles](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/evaluation-modeles.csv), la [couverture par saison](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/couverture-saisons.csv) et les [données de calibration](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/calibration.csv) sont aussi disponibles. Les fichiers bruts volumineux ne sont pas versionnés.
 
 Source des données : [play-by-play ESPN via hoopR](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html). Travaux antérieurs : [Inpredictable](https://www.inpredictable.com/2015/02/updated-nba-win-probability-calculator.html) et [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/nba-winprobs).
 
@@ -109,4 +109,4 @@ Of **29,785** games available in the filtered seasons, **29,679** were usable; *
 
 Live NBA win-probability models already exist. [Inpredictable](https://www.inpredictable.com/2015/02/updated-nba-win-probability-calculator.html) describes a model using time, score margin, possession and pre-game odds; [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/nba-winprobs) published minute-by-minute win probabilities. Our goal is reproducible extraction and recent chronological testing, not claiming the idea is new.
 
-The [R code, tests and aggregated results](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) reproduce this analysis. Large raw data files are not versioned. Data source: [ESPN play-by-play via hoopR](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html).
+The [R code and tests](https://github.com/AAudes/StockAStats/tree/main/nba-win-probability) reproduce this analysis. Download the [model scores](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/evaluation-modeles.csv), [season coverage](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/couverture-saisons.csv) and [calibration data](https://github.com/AAudes/StockAStats/blob/main/nba-win-probability/graphs/calibration.csv). Large raw data files are not versioned. Data source: [ESPN play-by-play via hoopR](https://hoopr.sportsdataverse.org/reference/load_nba_pbp.html).
