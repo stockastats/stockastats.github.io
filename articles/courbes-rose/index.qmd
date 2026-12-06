@@ -1,0 +1,50 @@
+---
+title: "Les courbes de Rose : des fleurs en équations"
+date: "2026-12-06"
+description: "Comment le rapport de deux entiers transforme une simple équation polaire en rosace ? 36 courbes tracées et animées avec R."
+categories: [mathématiques, visualisation, code R]
+---
+
+Une équation, deux coordonnées et des pétales à l'infini : les **courbes de Rose** sont de jolies figures mathématiques. Dans [l'article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html), nous avions fait varier le rapport de deux entiers. Reprenons l'idée avec une grille lisible et un tracé entièrement reproductible.
+
+## D'une équation à une fleur
+
+On définit d'abord un rayon qui oscille avec l'angle $\theta$ :
+
+$$
+r = \cos(k\theta).
+$$
+
+En coordonnées cartésiennes, la courbe devient :
+
+$$
+x = r\cos(\theta), \qquad y = r\sin(\theta).
+$$
+
+Nous écrivons le paramètre $k$ comme une fraction $n/d$, avec $n$ et $d$ entiers positifs. Quand $k=1$, on obtient un cercle. Pour les valeurs entières de $k$, la rosace a $k$ pétales si $k$ est impair et $2k$ si $k$ est pair : par exemple, quatre pétales pour $k=2$, mais cinq pour $k=5$.
+
+![Grille des courbes de Rose pour les numérateurs n et dénominateurs d de 1 à 6. Les mêmes rapports peuvent apparaître plusieurs fois.](grille-rose.png){.lightbox}
+
+## Pourquoi certaines fleurs se répètent-elles ?
+
+Chaque panneau montre $k=n/d$, pour les 36 combinaisons de $n$ et $d$ entre 1 et 6. Ainsi, $1/2$, $2/4$ et $3/6$ donnent le même rapport, donc la même forme géométrique. Le parcours du paramètre n'est toutefois pas identique : certaines versions de la courbe sont tracées plusieurs fois.
+
+Pour une fraction $n/d$, l'animation fait varier $\theta$ de 0 à $2\pi d$. À cet angle, le facteur tournant $\cos(\theta),\sin(\theta)$ a effectué $d$ tours, tandis que $\cos((n/d)\theta)$ revient à son état initial. On a ainsi une courbe fermée, même lorsque $k$ n'est pas entier.
+
+![Animation de 36 courbes de Rose qui se dessinent progressivement.](animation-rose.gif)
+
+## Comment la reproduire ?
+
+Le code calcule les coordonnées pour chaque couple $(n,d)$, puis utilise `ggplot2` pour les comparer dans une grille de panneaux identiques. Les fractions équivalentes ne sont pas dédoublonnées : leur présence rend visible la différence entre un rapport et la manière dont on parcourt la courbe. L'animation est assemblée avec `ffmpeg`.
+
+Les tests vérifient notamment que les coordonnées reviennent au point de départ à la fin de chaque intervalle et qu'aucune courbe ne dépasse le cercle unité. [Code R, tests et données](https://github.com/AAudes/StockAStats/tree/main/courbes-rose) · [Coordonnées calculées](courbes.csv).
+
+---
+
+## English: Rose curves
+
+Rose curves are defined in polar coordinates by $r=\cos(k\theta)$. Writing $k=n/d$ gives a family of closed curves with petals. This article recreates the 2019 experiment with all 36 numerator-denominator pairs from 1 to 6.
+
+Equivalent fractions produce the same geometric shape, sometimes traced multiple times. For each pair, the animation runs $\theta$ from 0 to $2\pi d$, which returns both the angular position and the cosine factor to their starting values.
+
+The [R code and tests](https://github.com/AAudes/StockAStats/tree/main/courbes-rose) generate the comparison grid, coordinates and animation. [2019 article](https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html) · [Coordinates](courbes.csv).

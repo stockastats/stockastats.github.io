@@ -1,0 +1,50 @@
+---
+title: "Les courbes de Lissajous : quand deux oscillations se rencontrent"
+date: "2026-12-06"
+description: "49 trajectoires de Lissajous pour observer comment les fréquences horizontale et verticale dessinent des boucles."
+categories: [mathématiques, visualisation, code R]
+---
+
+Que dessine un point qui oscille simultanément à l'horizontale et à la verticale ? Selon le rapport entre ses deux fréquences, il trace une boucle, un huit ou une figure bien plus complexe : une **courbe de Lissajous**. Nous reprenons [l'article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html) et ses 49 couples de fréquences, avec des tracés modernes et reproductibles.
+
+## Deux mouvements sinusoïdaux
+
+On décrit la position du point en fonction du temps $t$ :
+
+$$
+x = \cos(at), \qquad y = \sin(bt),
+$$
+
+où $a$ et $b$ déterminent les fréquences horizontale et verticale. Les deux amplitudes valent 1 ; le cosinus et le sinus correspondent à un déphasage de $\pi/2$. L'article d'origine utilisait les mêmes composantes, écrites avec un autre paramètre de temps.
+
+![Grille de 49 courbes de Lissajous : les colonnes indiquent a, la fréquence horizontale ; les lignes indiquent b, la fréquence verticale.](grille-lissajous.png){.lightbox}
+
+## Lire les motifs
+
+Chaque panneau montre un couple $(a,b)$ entre 1 et 7. Quand $a=b$, l'équation $\cos^2(at)+\sin^2(at)=1$ donne un cercle. Quand les fréquences diffèrent, le point croise son propre chemin et forme des boucles.
+
+Les proportions comptent autant que les nombres eux-mêmes. Par exemple, $(a,b)=(2,1)$ et $(4,2)$ décrivent la même forme : dans le second cas, le point la parcourt deux fois plus vite pendant le même intervalle de temps. La grille conserve volontairement ces répétitions pour rendre le phénomène visible.
+
+Comme les fréquences choisies sont entières, toutes les trajectoires reviennent à leur point de départ lorsque $t$ atteint $2\pi$. L'animation parcourt cet intervalle et montre les courbes se dessiner en parallèle.
+
+![Animation des 49 courbes de Lissajous, qui se dessinent progressivement.](animation-lissajous.gif)
+
+## Calcul et reproduction
+
+Le script évalue les coordonnées pour 49 couples de fréquences, vérifie la fermeture des trajectoires et produit la grille et l'animation. Les figures sont réalisées avec `ggplot2` ; `ffmpeg` assemble les images en GIF.
+
+[Code R, tests et données](https://github.com/AAudes/StockAStats/tree/main/lissajous) · [Coordonnées calculées](courbes.csv) · [Article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html).
+
+---
+
+## English: Lissajous curves
+
+What path does a point draw when it oscillates horizontally and vertically at the same time? With unit amplitudes and a quarter-cycle phase difference, we use
+
+$$
+x = \cos(at), \qquad y = \sin(bt).
+$$
+
+The 49 frequency pairs from 1 to 7 produce circles, loops and more intricate patterns. Proportional pairs such as $(2,1)$ and $(4,2)$ trace the same shape, but the latter completes twice as many cycles over the same time interval. Since all frequencies here are integers, each path closes at $t=2\pi$.
+
+The [R code, tests and data](https://github.com/AAudes/StockAStats/tree/main/lissajous) generate the plot grid and animation. [2019 article](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html) · [Coordinates](courbes.csv).
