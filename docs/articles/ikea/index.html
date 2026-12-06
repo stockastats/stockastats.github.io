@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-06">
+<meta name="description" content="À quelle distance et à combien de temps d’un magasin IKEA se trouve le centre de votre commune ?">
+
+<title>Tous chez IKEA – StockaStats</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-0c993683fdd6a26c1aa2f976085b22ef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">StockaStats</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../articles/index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#quels-magasins" id="toc-quels-magasins" class="nav-link active" data-scroll-target="#quels-magasins">Quels magasins ?</a></li>
+  <li><a href="#à-vol-doiseau-une-france-en-cercles" id="toc-à-vol-doiseau-une-france-en-cercles" class="nav-link" data-scroll-target="#à-vol-doiseau-une-france-en-cercles">À vol d’oiseau : une France en cercles</a></li>
+  <li><a href="#en-voiture-les-routes-changent-la-carte" id="toc-en-voiture-les-routes-changent-la-carte" class="nav-link" data-scroll-target="#en-voiture-les-routes-changent-la-carte">En voiture : les routes changent la carte</a></li>
+  <li><a href="#qui-a-le-plus-grand-bassin" id="toc-qui-a-le-plus-grand-bassin" class="nav-link" data-scroll-target="#qui-a-le-plus-grand-bassin">Qui a le plus grand bassin ?</a></li>
+  <li><a href="#données-et-limites" id="toc-données-et-limites" class="nav-link" data-scroll-target="#données-et-limites">Données et limites</a></li>
+  <li><a href="#english-version" id="toc-english-version" class="nav-link" data-scroll-target="#english-version">English version</a>
+  <ul class="collapse">
+  <li><a href="#everybody-to-ikea" id="toc-everybody-to-ikea" class="nav-link" data-scroll-target="#everybody-to-ikea">Everybody to IKEA</a></li>
+  <li><a href="#the-stores-and-straight-line-distances" id="toc-the-stores-and-straight-line-distances" class="nav-link" data-scroll-target="#the-stores-and-straight-line-distances">The stores and straight-line distances</a></li>
+  <li><a href="#driving-access" id="toc-driving-access" class="nav-link" data-scroll-target="#driving-access">Driving access</a></li>
+  <li><a href="#theoretical-catchments" id="toc-theoretical-catchments" class="nav-link" data-scroll-target="#theoretical-catchments">Theoretical catchments</a></li>
+  <li><a href="#data-and-limitations" id="toc-data-and-limitations" class="nav-link" data-scroll-target="#data-and-limitations">Data and limitations</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tous chez IKEA</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">géographie</div>
+    <div class="quarto-category">cartographie</div>
+    <div class="quarto-category">population</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    À quelle distance et à combien de temps d’un magasin IKEA se trouve le centre de votre commune ?
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Une bibliothèque BILLY, ça ne rentre pas toujours dans un sac à dos. Encore faut-il savoir jusqu’où aller pour la trouver ! Nous avons mesuré la distance entre le centre de chaque commune et le magasin IKEA français le plus proche, puis estimé les zones accessibles en voiture.</p>
+<p><strong>En bref :</strong> dans ce modèle, la moitié de la population métropolitaine est attribuée à un centre communal situé à <strong>26 km ou moins à vol d’oiseau</strong> d’un magasin. Sur le continent, environ <strong>71 %</strong> de la population est attribuée à un centre situé dans une zone estimée à <strong>60 minutes de voiture ou moins</strong>. Ce dernier chiffre est indicatif : les zones routières sont approximatives et tous les habitants ne vivent pas au centre de leur commune.</p>
+<section id="quels-magasins" class="level2">
+<h2 class="anchored" data-anchor-id="quels-magasins">Quels magasins ?</h2>
+<p>Nous retenons les <strong>36 magasins</strong> de la <a href="https://www.ikea.com/fr/fr/stores/">liste IKEA France</a> et les <strong>trois formats compacts</strong> d’Angers, du Mans et de Limoges, ouverts lors de notre relevé du 6 décembre 2026. Les ateliers de conception et commande ne sont pas inclus : ils ne proposent pas la même expérience qu’un magasin. Les magasins à l’étranger et la livraison à domicile ne sont pas pris en compte.</p>
+<p>Les formats compacts offrent un assortiment plus réduit à emporter immédiatement ; la présence d’un magasin ne garantit donc pas que la BILLY recherchée soit disponible. La <a href="magasins.csv">liste et les coordonnées</a> viennent des pages IKEA.</p>
+</section>
+<section id="à-vol-doiseau-une-france-en-cercles" class="level2">
+<h2 class="anchored" data-anchor-id="à-vol-doiseau-une-france-en-cercles">À vol d’oiseau : une France en cercles</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="distance-communes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Carte de France métropolitaine. Chaque commune est colorée selon la distance à vol d’oiseau de son centre au magasin IKEA français le plus proche, de moins de 25 km à plus de 100 km. Les magasins sont représentés par des cercles."><img src="distance-communes.png" class="img-fluid figure-img" alt="Carte de France métropolitaine. Chaque commune est colorée selon la distance à vol d’oiseau de son centre au magasin IKEA français le plus proche, de moins de 25 km à plus de 100 km. Les magasins sont représentés par des cercles."></a></p>
+<figcaption>Carte de France métropolitaine. Chaque commune est colorée selon la distance à vol d’oiseau de son centre au magasin IKEA français le plus proche, de moins de 25 km à plus de 100 km. Les magasins sont représentés par des cercles.</figcaption>
+</figure>
+</div>
+<p>Pour chaque commune, nous calculons la distance géographique entre son centre et chacun des 39 magasins, puis retenons la plus petite. Les cercles visibles sur la carte reflètent cette géométrie : <strong>aucune route n’entre dans ce premier calcul</strong>.</p>
+<p>La Corse est incluse sur cette carte, mais la ligne droite traverse la mer. Au sud de l’île, le centre de <strong>Bonifacio</strong> est à environ <strong>302 km</strong> du magasin français retenu le plus proche, à Nice. Sur le continent, le centre de <strong>Coustouges</strong>, dans les Pyrénées-Orientales, est à environ <strong>164 km</strong> du magasin français retenu le plus proche, à Toulouse. Un magasin situé dans un pays voisin pourrait être plus proche : il n’est pas dans notre liste.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="courbe-distance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Courbe cumulative de la part de la population métropolitaine selon la distance à vol d’oiseau du centre communal au magasin français le plus proche."><img src="courbe-distance.png" class="img-fluid figure-img" alt="Courbe cumulative de la part de la population métropolitaine selon la distance à vol d’oiseau du centre communal au magasin français le plus proche."></a></p>
+<figcaption>Courbe cumulative de la part de la population métropolitaine selon la distance à vol d’oiseau du centre communal au magasin français le plus proche.</figcaption>
+</figure>
+</div>
+<p>En attribuant à chaque habitant la distance du centre de sa commune, on obtient environ <strong>49 % à 25 km ou moins</strong>, <strong>67 % à 50 km ou moins</strong> et <strong>93 % à 100 km ou moins</strong>. Ce n’est pas la distance réelle depuis chaque domicile : Paris, par exemple, est représenté par un seul point pour toute sa population.</p>
+</section>
+<section id="en-voiture-les-routes-changent-la-carte" class="level2">
+<h2 class="anchored" data-anchor-id="en-voiture-les-routes-changent-la-carte">En voiture : les routes changent la carte</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="acces-routier.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Carte des communes continentales : centres dans une zone d’accès à un IKEA en 30 minutes ou moins, entre 30 et 60 minutes, entre 60 et 90 minutes, ou hors des zones à 90 minutes. La Corse est grisée car exclue du calcul routier."><img src="acces-routier.png" class="img-fluid figure-img" alt="Carte des communes continentales : centres dans une zone d’accès à un IKEA en 30 minutes ou moins, entre 30 et 60 minutes, entre 60 et 90 minutes, ou hors des zones à 90 minutes. La Corse est grisée car exclue du calcul routier."></a></p>
+<figcaption>Carte des communes continentales : centres dans une zone d’accès à un IKEA en 30 minutes ou moins, entre 30 et 60 minutes, entre 60 et 90 minutes, ou hors des zones à 90 minutes. La Corse est grisée car exclue du calcul routier.</figcaption>
+</figure>
+</div>
+<p>L’IGN fournit des <a href="https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-isochrone-isodistance/">isochrones</a> : des zones estimées depuis lesquelles on peut <strong>arriver au magasin</strong> en 30, 60 ou 90 minutes en voiture. Nous vérifions si le centre de chaque commune appartient à au moins une de ces zones, puis colorions toute la commune selon son centre. Le modèle utilise le réseau BD TOPO® et des vitesses estimées, sans trafic en temps réel.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Centres des communes continentales</th>
+<th style="text-align: right;">Magasins hors formats compacts</th>
+<th style="text-align: right;">Magasins et formats compacts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dans une zone de 30 minutes</td>
+<td style="text-align: right;">40,7 % de la population</td>
+<td style="text-align: right;"><strong>42,0 %</strong></td>
+</tr>
+<tr class="even">
+<td>Dans une zone de 60 minutes</td>
+<td style="text-align: right;">68,3 % de la population</td>
+<td style="text-align: right;"><strong>70,8 %</strong></td>
+</tr>
+<tr class="odd">
+<td>Dans une zone de 90 minutes</td>
+<td style="text-align: right;">88,5 % de la population</td>
+<td style="text-align: right;"><strong>90,2 %</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Le dénominateur est la population des communes métropolitaines <strong>hors Corse</strong>. Nous excluons la Corse du calcul routier : le passage maritime n’est pas modélisé ici. Les territoires ultramarins sont hors du périmètre de l’étude. La différence entre colonnes est un <strong>scénario avec ou sans formats compacts</strong>, pas une mesure de fréquentation ni un effet causal.</p>
+<p>Les polygones de 60 et 90 minutes ne s’emboîtent pas parfaitement : le centre de Fréterive, en Savoie, est couvert à 60 minutes mais pas dans les zones brutes à 90 minutes. Pour garder des seuils cumulatifs, nous l’incluons à 90 minutes également ; les données brutes restent disponibles dans le fichier communal.</p>
+<p>Ces zones ne sont pas des chronomètres : sur 20 centres tirés au hasard dans une zone de 60 minutes mais hors de toutes celles de 30 minutes, <strong>trois trajets IGN vers un magasin couvrant le centre dépassent une heure</strong> : environ 61, 61 et 78 minutes. Pour 20 autres centres tirés hors des zones à 60 minutes, les trajets vers leur magasin le plus proche à vol d’oiseau dépassent tous une heure ; un autre magasin pourrait néanmoins être plus rapide. Ce contrôle restreint ne permet pas de mesurer un taux d’erreur national. Les raccordements au réseau et le dessin des polygones peuvent provoquer des écarts, particulièrement près des limites.</p>
+<p>Au seuil de 90 minutes, quatre trajets vers un magasin couvrant le centre dépassent 90 minutes sur 20 centres tirés dans les zones 90 mais hors des zones 60. Pour 20 centres hors des zones 90, les trajets vers le magasin le plus proche à vol d’oiseau dépassent tous 90 minutes. Là encore, un autre magasin pourrait être plus rapide ; Fréterive est exclu du tirage car les zones brutes s’y contredisent.</p>
+</section>
+<section id="qui-a-le-plus-grand-bassin" class="level2">
+<h2 class="anchored" data-anchor-id="qui-a-le-plus-grand-bassin">Qui a le plus grand bassin ?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bassins.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Classement des dix magasins ayant les plus grands bassins théoriques, mesurés en millions d’habitants des communes dont le centre est le plus proche à vol d’oiseau."><img src="bassins.png" class="img-fluid figure-img" alt="Classement des dix magasins ayant les plus grands bassins théoriques, mesurés en millions d’habitants des communes dont le centre est le plus proche à vol d’oiseau."></a></p>
+<figcaption>Classement des dix magasins ayant les plus grands bassins théoriques, mesurés en millions d’habitants des communes dont le centre est le plus proche à vol d’oiseau.</figcaption>
+</figure>
+</div>
+<p>Attribuons chaque commune au magasin français le plus proche <strong>à vol d’oiseau</strong>, puis additionnons ses habitants. Lyon Grand Parilly et Toulouse dépassent chacun <strong>3,3 millions d’habitants</strong> dans ce partage théorique. Il ne s’agit pas de clients : on peut préférer un autre magasin, commander en ligne ou ne pas acheter de meubles du tout. Ce classement n’est pas non plus un classement par trajet le plus rapide.</p>
+</section>
+<section id="données-et-limites" class="level2">
+<h2 class="anchored" data-anchor-id="données-et-limites">Données et limites</h2>
+<p>Les distances utilisent la formule de Haversine et les centres communaux et populations 2023 fournis par l’<a href="https://geo.api.gouv.fr/decoupage-administratif/communes">API Géo</a>, avec les <a href="https://www.data.gouv.fr/datasets/contours-administratifs/">contours communaux 2026</a>. Les 117 isochrones IGN ont été enregistrées le 6 décembre 2026 ; leurs versions du réseau ne sont pas toutes identiques.</p>
+<p>Un seul point et une seule valeur sont attribués à chaque commune entière. Cette approximation est particulièrement importante dans les grandes communes ; elle ne décrit ni la répartition des logements ni la variabilité des trajets. Les isochrones ne constituent pas une matrice de temps exacts et ne prennent pas en compte le trafic réel, le stationnement ou la disponibilité des articles.</p>
+<p><a href="https://github.com/AAudes/StockAStats/tree/main/ikea">Code R, données et tests</a> · <a href="magasins.csv">Magasins</a> · <a href="communes-resultats.csv">Résultats par commune</a> · <a href="couverture-routiere.csv">Couverture routière</a> · <a href="bassins.csv">Bassins</a> · <a href="validation-itineraires.csv">Contrôle à 60 minutes</a> · <a href="validation-itineraires-90.csv">Contrôle à 90 minutes</a>.</p>
+<hr>
+</section>
+<section id="english-version" class="level1">
+<h1>English version</h1>
+<section id="everybody-to-ikea" class="level2">
+<h2 class="anchored" data-anchor-id="everybody-to-ikea">Everybody to IKEA</h2>
+<p>How far is the nearest IKEA if you need a bookcase? We measure distances from the centre of every municipality in metropolitan France to the nearest French IKEA, then use estimated driving-access areas.</p>
+<p><strong>In brief:</strong> half the population is assigned to a municipal centre within <strong>26 km as the crow flies</strong> of a store. On the mainland, approximately <strong>71%</strong> is assigned to a centre inside an estimated <strong>60-minute driving zone</strong>. The driving figure is indicative: these zones are approximate and residents do not all live at their municipal centre.</p>
+</section>
+<section id="the-stores-and-straight-line-distances" class="level2">
+<h2 class="anchored" data-anchor-id="the-stores-and-straight-line-distances">The stores and straight-line distances</h2>
+<p>We include the <strong>36 stores</strong> listed by <a href="https://www.ikea.com/fr/fr/stores/">IKEA France</a> and the <strong>three compact stores</strong> in Angers, Le Mans and Limoges, open when the list was collected on 6 December 2026. Planning studios, foreign stores and home delivery are excluded. Compact stores carry a smaller immediate-takeaway range, and none of these calculations guarantees stock availability.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="distance-communes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Map of metropolitan France, with municipalities coloured by straight-line distance from their centre to the nearest included French IKEA. Circles indicate stores."><img src="distance-communes.png" class="img-fluid figure-img" alt="Map of metropolitan France, with municipalities coloured by straight-line distance from their centre to the nearest included French IKEA. Circles indicate stores."></a></p>
+<figcaption>Map of metropolitan France, with municipalities coloured by straight-line distance from their centre to the nearest included French IKEA. Circles indicate stores.</figcaption>
+</figure>
+</div>
+<p>Distances are calculated to all 39 stores, and the smallest is retained. Corsica is shown, but straight-line distances can cross the sea. The centre of Bonifacio is approximately <strong>302 km</strong> from its nearest included French store, Nice. On the mainland, Coustouges is about <strong>164 km</strong> from Toulouse. A store across a national border could be closer.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="courbe-distance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Cumulative share of the metropolitan population by straight-line distance from the municipal centre to the nearest included French IKEA."><img src="courbe-distance.png" class="img-fluid figure-img" alt="Cumulative share of the metropolitan population by straight-line distance from the municipal centre to the nearest included French IKEA."></a></p>
+<figcaption>Cumulative share of the metropolitan population by straight-line distance from the municipal centre to the nearest included French IKEA.</figcaption>
+</figure>
+</div>
+<p>Assigning the entire population of each municipality to its centre gives approximately <strong>49% within 25 km</strong>, <strong>67% within 50 km</strong>, and <strong>93% within 100 km</strong>. This does not measure distances from individual homes.</p>
+</section>
+<section id="driving-access" class="level2">
+<h2 class="anchored" data-anchor-id="driving-access">Driving access</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="acces-routier.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Map of estimated 30-, 60- and 90-minute driving-access categories from municipal centres; Corsica is excluded and shown in grey."><img src="acces-routier.png" class="img-fluid figure-img" alt="Map of estimated 30-, 60- and 90-minute driving-access categories from municipal centres; Corsica is excluded and shown in grey."></a></p>
+<figcaption>Map of estimated 30-, 60- and 90-minute driving-access categories from municipal centres; Corsica is excluded and shown in grey.</figcaption>
+</figure>
+</div>
+<p><a href="https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-isochrone-isodistance/">IGN isochrones</a> estimate areas from which a store can be <strong>reached</strong> in 30, 60 or 90 minutes by car. We test each municipal centre against all included zones. They use the BD TOPO® road network and modelled speeds, not live traffic.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mainland municipal centres</th>
+<th style="text-align: right;">Standard stores only</th>
+<th style="text-align: right;">Stores including compact formats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inside a 30-minute zone</td>
+<td style="text-align: right;">40.7% of the population</td>
+<td style="text-align: right;"><strong>42.0%</strong></td>
+</tr>
+<tr class="even">
+<td>Inside a 60-minute zone</td>
+<td style="text-align: right;">68.3% of the population</td>
+<td style="text-align: right;"><strong>70.8%</strong></td>
+</tr>
+<tr class="odd">
+<td>Inside a 90-minute zone</td>
+<td style="text-align: right;">88.5% of the population</td>
+<td style="text-align: right;"><strong>90.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The denominator excludes Corsica because sea crossings are not modelled. Overseas territories are outside the study. The comparison is a change in which store formats are counted, not a causal estimate or a measure of customer visits.</p>
+<p>The 60- and 90-minute polygons are not perfectly nested: the centre of Fréterive lies in a 60-minute area but not in the raw 90-minute areas. To keep the thresholds cumulative, we include it at 90 minutes as well; the raw classifications remain available in the municipal data.</p>
+<p>These are approximate polygons, not exact journey times. In a check of 20 randomly sampled centres inside a 60-minute zone but outside every 30-minute zone, <strong>three IGN routes to a store covering the centre took over an hour</strong>, approximately 61, 61 and 78 minutes. For 20 centres sampled outside all 60-minute zones, routes to the closest store by straight line all took over an hour; another store might be quicker. This small check cannot estimate a national error rate.</p>
+<p>At the 90-minute threshold, four routes to a covering store exceeded 90 minutes among 20 centres sampled inside the 90-minute zones but outside the 60-minute zones. For 20 centres outside the 90-minute zones, routes to the closest store by straight line all exceeded 90 minutes. Another store may be quicker; Fréterive was excluded from this sample because the raw polygons disagree there.</p>
+</section>
+<section id="theoretical-catchments" class="level2">
+<h2 class="anchored" data-anchor-id="theoretical-catchments">Theoretical catchments</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bassins.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Top ten stores ranked by the population of municipalities assigned to them by straight-line distance."><img src="bassins.png" class="img-fluid figure-img" alt="Top ten stores ranked by the population of municipalities assigned to them by straight-line distance."></a></p>
+<figcaption>Top ten stores ranked by the population of municipalities assigned to them by straight-line distance.</figcaption>
+</figure>
+</div>
+<p>Assign each municipality to its closest French store <strong>as the crow flies</strong> and add its population: Lyon Grand Parilly and Toulouse each have over <strong>3.3 million people</strong> in their theoretical catchments. These are not observed customers, and the geographically closest store is not necessarily the fastest to reach.</p>
+</section>
+<section id="data-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-limitations">Data and limitations</h2>
+<p>We use the Haversine formula, municipal centres and 2023 populations from <a href="https://geo.api.gouv.fr/decoupage-administratif/communes">API Géo</a>, and <a href="https://www.data.gouv.fr/datasets/contours-administratifs/">2026 municipal boundaries</a>. The 117 IGN isochrones were saved on 6 December 2026; their network versions are not all identical.</p>
+<p>Assigning an entire municipality’s population and area to one point is especially coarse for large cities. The isochrones are not an exact route matrix and do not account for live traffic, parking or product availability.</p>
+<p><a href="https://github.com/AAudes/StockAStats/tree/main/ikea">R code, data and tests</a> · <a href="magasins.csv">Stores</a> · <a href="communes-resultats.csv">Municipal results</a> · <a href="couverture-routiere.csv">Driving coverage</a> · <a href="bassins.csv">Catchments</a> · <a href="validation-itineraires.csv">60-minute route check</a> · <a href="validation-itineraires-90.csv">90-minute route check</a>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/stockastats\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

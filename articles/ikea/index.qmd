@@ -1,0 +1,118 @@
+---
+title: "Tous chez IKEA"
+date: "2026-12-06"
+description: "À quelle distance et à combien de temps d'un magasin IKEA se trouve le centre de votre commune ?"
+categories: [géographie, cartographie, population]
+---
+
+Une bibliothèque BILLY, ça ne rentre pas toujours dans un sac à dos. Encore faut-il savoir jusqu'où aller pour la trouver ! Nous avons mesuré la distance entre le centre de chaque commune et le magasin IKEA français le plus proche, puis estimé les zones accessibles en voiture.
+
+**En bref :** dans ce modèle, la moitié de la population métropolitaine est attribuée à un centre communal situé à **26 km ou moins à vol d'oiseau** d'un magasin. Sur le continent, environ **71 %** de la population est attribuée à un centre situé dans une zone estimée à **60 minutes de voiture ou moins**. Ce dernier chiffre est indicatif : les zones routières sont approximatives et tous les habitants ne vivent pas au centre de leur commune.
+
+## Quels magasins ?
+
+Nous retenons les **36 magasins** de la [liste IKEA France](https://www.ikea.com/fr/fr/stores/) et les **trois formats compacts** d'Angers, du Mans et de Limoges, ouverts lors de notre relevé du 6 décembre 2026. Les ateliers de conception et commande ne sont pas inclus : ils ne proposent pas la même expérience qu'un magasin. Les magasins à l'étranger et la livraison à domicile ne sont pas pris en compte.
+
+Les formats compacts offrent un assortiment plus réduit à emporter immédiatement ; la présence d'un magasin ne garantit donc pas que la BILLY recherchée soit disponible. La [liste et les coordonnées](magasins.csv) viennent des pages IKEA.
+
+## À vol d'oiseau : une France en cercles
+
+![Carte de France métropolitaine. Chaque commune est colorée selon la distance à vol d'oiseau de son centre au magasin IKEA français le plus proche, de moins de 25 km à plus de 100 km. Les magasins sont représentés par des cercles.](distance-communes.png){.lightbox}
+
+Pour chaque commune, nous calculons la distance géographique entre son centre et chacun des 39 magasins, puis retenons la plus petite. Les cercles visibles sur la carte reflètent cette géométrie : **aucune route n'entre dans ce premier calcul**.
+
+La Corse est incluse sur cette carte, mais la ligne droite traverse la mer. Au sud de l'île, le centre de **Bonifacio** est à environ **302 km** du magasin français retenu le plus proche, à Nice. Sur le continent, le centre de **Coustouges**, dans les Pyrénées-Orientales, est à environ **164 km** du magasin français retenu le plus proche, à Toulouse. Un magasin situé dans un pays voisin pourrait être plus proche : il n'est pas dans notre liste.
+
+![Courbe cumulative de la part de la population métropolitaine selon la distance à vol d'oiseau du centre communal au magasin français le plus proche.](courbe-distance.png){.lightbox}
+
+En attribuant à chaque habitant la distance du centre de sa commune, on obtient environ **49 % à 25 km ou moins**, **67 % à 50 km ou moins** et **93 % à 100 km ou moins**. Ce n'est pas la distance réelle depuis chaque domicile : Paris, par exemple, est représenté par un seul point pour toute sa population.
+
+## En voiture : les routes changent la carte
+
+![Carte des communes continentales : centres dans une zone d'accès à un IKEA en 30 minutes ou moins, entre 30 et 60 minutes, entre 60 et 90 minutes, ou hors des zones à 90 minutes. La Corse est grisée car exclue du calcul routier.](acces-routier.png){.lightbox}
+
+L'IGN fournit des [isochrones](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-isochrone-isodistance/) : des zones estimées depuis lesquelles on peut **arriver au magasin** en 30, 60 ou 90 minutes en voiture. Nous vérifions si le centre de chaque commune appartient à au moins une de ces zones, puis colorions toute la commune selon son centre. Le modèle utilise le réseau BD TOPO® et des vitesses estimées, sans trafic en temps réel.
+
+| Centres des communes continentales | Magasins hors formats compacts | Magasins et formats compacts |
+|---|---:|---:|
+| Dans une zone de 30 minutes | 40,7 % de la population | **42,0 %** |
+| Dans une zone de 60 minutes | 68,3 % de la population | **70,8 %** |
+| Dans une zone de 90 minutes | 88,5 % de la population | **90,2 %** |
+
+Le dénominateur est la population des communes métropolitaines **hors Corse**. Nous excluons la Corse du calcul routier : le passage maritime n'est pas modélisé ici. Les territoires ultramarins sont hors du périmètre de l'étude. La différence entre colonnes est un **scénario avec ou sans formats compacts**, pas une mesure de fréquentation ni un effet causal.
+
+Les polygones de 60 et 90 minutes ne s'emboîtent pas parfaitement : le centre de Fréterive, en Savoie, est couvert à 60 minutes mais pas dans les zones brutes à 90 minutes. Pour garder des seuils cumulatifs, nous l'incluons à 90 minutes également ; les données brutes restent disponibles dans le fichier communal.
+
+Ces zones ne sont pas des chronomètres : sur 20 centres tirés au hasard dans une zone de 60 minutes mais hors de toutes celles de 30 minutes, **trois trajets IGN vers un magasin couvrant le centre dépassent une heure** : environ 61, 61 et 78 minutes. Pour 20 autres centres tirés hors des zones à 60 minutes, les trajets vers leur magasin le plus proche à vol d'oiseau dépassent tous une heure ; un autre magasin pourrait néanmoins être plus rapide. Ce contrôle restreint ne permet pas de mesurer un taux d'erreur national. Les raccordements au réseau et le dessin des polygones peuvent provoquer des écarts, particulièrement près des limites.
+
+Au seuil de 90 minutes, quatre trajets vers un magasin couvrant le centre dépassent 90 minutes sur 20 centres tirés dans les zones 90 mais hors des zones 60. Pour 20 centres hors des zones 90, les trajets vers le magasin le plus proche à vol d'oiseau dépassent tous 90 minutes. Là encore, un autre magasin pourrait être plus rapide ; Fréterive est exclu du tirage car les zones brutes s'y contredisent.
+
+## Qui a le plus grand bassin ?
+
+![Classement des dix magasins ayant les plus grands bassins théoriques, mesurés en millions d'habitants des communes dont le centre est le plus proche à vol d'oiseau.](bassins.png){.lightbox}
+
+Attribuons chaque commune au magasin français le plus proche **à vol d'oiseau**, puis additionnons ses habitants. Lyon Grand Parilly et Toulouse dépassent chacun **3,3 millions d'habitants** dans ce partage théorique. Il ne s'agit pas de clients : on peut préférer un autre magasin, commander en ligne ou ne pas acheter de meubles du tout. Ce classement n'est pas non plus un classement par trajet le plus rapide.
+
+## Données et limites
+
+Les distances utilisent la formule de Haversine et les centres communaux et populations 2023 fournis par l'[API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes), avec les [contours communaux 2026](https://www.data.gouv.fr/datasets/contours-administratifs/). Les 117 isochrones IGN ont été enregistrées le 6 décembre 2026 ; leurs versions du réseau ne sont pas toutes identiques.
+
+Un seul point et une seule valeur sont attribués à chaque commune entière. Cette approximation est particulièrement importante dans les grandes communes ; elle ne décrit ni la répartition des logements ni la variabilité des trajets. Les isochrones ne constituent pas une matrice de temps exacts et ne prennent pas en compte le trafic réel, le stationnement ou la disponibilité des articles.
+
+[Code R, données et tests](https://github.com/AAudes/StockAStats/tree/main/ikea) · [Magasins](magasins.csv) · [Résultats par commune](communes-resultats.csv) · [Couverture routière](couverture-routiere.csv) · [Bassins](bassins.csv) · [Contrôle à 60 minutes](validation-itineraires.csv) · [Contrôle à 90 minutes](validation-itineraires-90.csv).
+
+---
+
+# English version
+
+## Everybody to IKEA
+
+How far is the nearest IKEA if you need a bookcase? We measure distances from the centre of every municipality in metropolitan France to the nearest French IKEA, then use estimated driving-access areas.
+
+**In brief:** half the population is assigned to a municipal centre within **26 km as the crow flies** of a store. On the mainland, approximately **71%** is assigned to a centre inside an estimated **60-minute driving zone**. The driving figure is indicative: these zones are approximate and residents do not all live at their municipal centre.
+
+## The stores and straight-line distances
+
+We include the **36 stores** listed by [IKEA France](https://www.ikea.com/fr/fr/stores/) and the **three compact stores** in Angers, Le Mans and Limoges, open when the list was collected on 6 December 2026. Planning studios, foreign stores and home delivery are excluded. Compact stores carry a smaller immediate-takeaway range, and none of these calculations guarantees stock availability.
+
+![Map of metropolitan France, with municipalities coloured by straight-line distance from their centre to the nearest included French IKEA. Circles indicate stores.](distance-communes.png){.lightbox}
+
+Distances are calculated to all 39 stores, and the smallest is retained. Corsica is shown, but straight-line distances can cross the sea. The centre of Bonifacio is approximately **302 km** from its nearest included French store, Nice. On the mainland, Coustouges is about **164 km** from Toulouse. A store across a national border could be closer.
+
+![Cumulative share of the metropolitan population by straight-line distance from the municipal centre to the nearest included French IKEA.](courbe-distance.png){.lightbox}
+
+Assigning the entire population of each municipality to its centre gives approximately **49% within 25 km**, **67% within 50 km**, and **93% within 100 km**. This does not measure distances from individual homes.
+
+## Driving access
+
+![Map of estimated 30-, 60- and 90-minute driving-access categories from municipal centres; Corsica is excluded and shown in grey.](acces-routier.png){.lightbox}
+
+[IGN isochrones](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-isochrone-isodistance/) estimate areas from which a store can be **reached** in 30, 60 or 90 minutes by car. We test each municipal centre against all included zones. They use the BD TOPO® road network and modelled speeds, not live traffic.
+
+| Mainland municipal centres | Standard stores only | Stores including compact formats |
+|---|---:|---:|
+| Inside a 30-minute zone | 40.7% of the population | **42.0%** |
+| Inside a 60-minute zone | 68.3% of the population | **70.8%** |
+| Inside a 90-minute zone | 88.5% of the population | **90.2%** |
+
+The denominator excludes Corsica because sea crossings are not modelled. Overseas territories are outside the study. The comparison is a change in which store formats are counted, not a causal estimate or a measure of customer visits.
+
+The 60- and 90-minute polygons are not perfectly nested: the centre of Fréterive lies in a 60-minute area but not in the raw 90-minute areas. To keep the thresholds cumulative, we include it at 90 minutes as well; the raw classifications remain available in the municipal data.
+
+These are approximate polygons, not exact journey times. In a check of 20 randomly sampled centres inside a 60-minute zone but outside every 30-minute zone, **three IGN routes to a store covering the centre took over an hour**, approximately 61, 61 and 78 minutes. For 20 centres sampled outside all 60-minute zones, routes to the closest store by straight line all took over an hour; another store might be quicker. This small check cannot estimate a national error rate.
+
+At the 90-minute threshold, four routes to a covering store exceeded 90 minutes among 20 centres sampled inside the 90-minute zones but outside the 60-minute zones. For 20 centres outside the 90-minute zones, routes to the closest store by straight line all exceeded 90 minutes. Another store may be quicker; Fréterive was excluded from this sample because the raw polygons disagree there.
+
+## Theoretical catchments
+
+![Top ten stores ranked by the population of municipalities assigned to them by straight-line distance.](bassins.png){.lightbox}
+
+Assign each municipality to its closest French store **as the crow flies** and add its population: Lyon Grand Parilly and Toulouse each have over **3.3 million people** in their theoretical catchments. These are not observed customers, and the geographically closest store is not necessarily the fastest to reach.
+
+## Data and limitations
+
+We use the Haversine formula, municipal centres and 2023 populations from [API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes), and [2026 municipal boundaries](https://www.data.gouv.fr/datasets/contours-administratifs/). The 117 IGN isochrones were saved on 6 December 2026; their network versions are not all identical.
+
+Assigning an entire municipality's population and area to one point is especially coarse for large cities. The isochrones are not an exact route matrix and do not account for live traffic, parking or product availability.
+
+[R code, data and tests](https://github.com/AAudes/StockAStats/tree/main/ikea) · [Stores](magasins.csv) · [Municipal results](communes-resultats.csv) · [Driving coverage](couverture-routiere.csv) · [Catchments](bassins.csv) · [60-minute route check](validation-itineraires.csv) · [90-minute route check](validation-itineraires-90.csv).
