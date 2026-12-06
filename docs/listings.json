@@ -2,6 +2,7 @@
   {
     "listing": "/articles/index.html",
     "items": [
+      "/articles/conduite-clignotant/index.html",
       "/articles/courbes-lissajous/index.html",
       "/articles/courbes-rose/index.html",
       "/articles/friends/index.html",
@@ -28,6 +29,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/articles/conduite-clignotant/index.html",
       "/articles/courbes-lissajous/index.html",
       "/articles/courbes-rose/index.html",
       "/articles/friends/index.html",
