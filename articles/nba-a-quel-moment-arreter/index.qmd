@@ -7,13 +7,13 @@ categories: [basket, probabilités, modélisation]
 
 Un match est-il encore vraiment jouable quand une équipe a plusieurs points de retard dans la dernière minute ? Pour répondre, nous reconstruisons les situations du quatrième quart-temps à partir du play-by-play ESPN, puis estimons la probabilité de victoire de l'équipe à domicile selon le score et le temps restant.
 
-**En bref :** dans notre modèle, une équipe à domicile menée de 5 points à une minute de la fin gagne environ **4 %** du temps ; menée de 7 points, moins de **1 %**. À l'inverse, une avance de 5 points à une minute de la fin correspond à environ **96 %** de chances de gagner. Ce sont des estimations, pas une règle universelle : si 4 % de chances de retournement suffisent à vous garder devant l'écran, le match n'est pas fini.
+**En bref :** dans notre modèle, une équipe à domicile menée de 5 points à une minute de la fin gagne environ **4 %** du temps ; menée de 7 points, moins de **1 %**. À l'inverse, une avance de 5 points à une minute de la fin correspond à environ **97 %** de chances de gagner. Ce sont des estimations, pas une règle universelle : si 4 % de chances de retournement suffisent à vous garder devant l'écran, le match n'est pas fini.
 
 ## Score et temps : deux ingrédients essentiels
 
-Le graphique montre la probabilité estimée de victoire à domicile selon l'écart de points et le temps restant. Le modèle prend en compte l'avantage du terrain, mais pas le niveau pré-match des équipes.
+Le graphique montre la probabilité estimée de victoire à domicile selon l'écart de points et le temps restant. Les couleurs orange et bleues, choisies pour faciliter la lecture en cas de daltonisme, correspondent aux tranches de la légende. Chaque ligne relie les situations avec une même probabilité : **5 %, 25 %, 50 %, 75 % ou 95 %**. Les nombres à 4 et 1 minute donnent des exemples de probabilités arrondies. Le modèle prend en compte l'avantage du terrain, mais pas le niveau pré-match des équipes.
 
-![Probabilité estimée de victoire à domicile selon l'écart et le temps restant au quatrième quart-temps. Les couleurs passent du rouge pour les faibles probabilités au vert pour les fortes probabilités.](probabilites-victoire.png){.lightbox}
+![Probabilité estimée de victoire à domicile selon l'écart et le temps restant au quatrième quart-temps. Des courbes relient les situations à 5, 25, 50, 75 et 95 % ; des probabilités arrondies sont indiquées à 4 et 1 minute.](probabilites-victoire.png){.lightbox}
 
 Quelques situations donnent un repère concret :
 
@@ -21,7 +21,7 @@ Quelques situations donnent un repère concret :
 |---:|---:|---:|
 | −7 points | moins de 1 % | moins de 1 % |
 | −5 points | environ 4 % | environ 2 % |
-| +5 points | environ 96 % | environ 98 % |
+| +5 points | environ 97 % | environ 98 % |
 | +7 points | environ 99 % | plus de 99 % |
 
 Ces nombres viennent du modèle score-temps, sans spread pré-match. Ils résument une situation moyenne sur les matchs étudiés : ils ne tiennent pas compte de la possession, des temps morts, des fautes, des blessures ou de la qualité particulière des équipes. Un match à égalité peut aussi se prolonger ; le vainqueur final, après prolongation, est bien la cible prédite.
@@ -71,17 +71,19 @@ Source des données : [play-by-play ESPN via hoopR](https://hoopr.sportsdatavers
 
 Can a team still come back when it is several points down in the final minute? We reconstruct fourth-quarter game states from ESPN play-by-play and estimate the home team's chance of winning from the score margin and time remaining.
 
-**In short:** in our model, a home team trailing by 5 points with one minute left wins about **4%** of the time; trailing by 7 points, it wins less than **1%**. A 5-point lead with one minute remaining corresponds to about a **96%** chance of winning. These are estimates, not a universal rule: if a 4% comeback chance is enough to keep you watching, the game is not over.
+**In short:** in our model, a home team trailing by 5 points with one minute left wins about **4%** of the time; trailing by 7 points, it wins less than **1%**. A 5-point lead with one minute remaining corresponds to about a **97%** chance of winning. These are estimates, not a universal rule: if a 4% comeback chance is enough to keep you watching, the game is not over.
 
 ## Score and time
 
-![Estimated home win probability by score margin and time remaining in the fourth quarter. Red indicates lower probabilities and green higher probabilities.](probabilites-victoire.png){.lightbox}
+The orange and blue colour bands, chosen to make the chart easier to read with colour vision deficiencies, correspond to the ranges in the legend. Each line connects situations with the same probability: **5%, 25%, 50%, 75% or 95%**. The numbers at 4 and 1 minute are rounded examples of estimated probabilities.
+
+![Estimated home win probability by score margin and time remaining in the fourth quarter. Lines connect situations at 5, 25, 50, 75 and 95%; rounded probabilities are shown at 4 and 1 minute.](probabilites-victoire.png){.lightbox}
 
 | Home margin | 1 minute left | 30 seconds left |
 |---:|---:|---:|
 | −7 points | less than 1% | less than 1% |
 | −5 points | about 4% | about 2% |
-| +5 points | about 96% | about 98% |
+| +5 points | about 97% | about 98% |
 | +7 points | about 99% | over 99% |
 
 These estimates come from the score-and-time model, without a pre-game spread. They describe an average across the games studied and do not account for possession, timeouts, fouls, injuries or team quality. A tie at the end of regulation can go to overtime; the predicted outcome is the final winner, including overtime.
