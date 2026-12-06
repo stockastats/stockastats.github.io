@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#une-carte-dessinée-par-les-arbres" id="toc-une-carte-dessinée-par-les-arbres" class="nav-link active" data-scroll-target="#une-carte-dessinée-par-les-arbres">Une carte dessinée par les arbres</a></li>
   <li><a href="#combien-darbres-par-arrondissement" id="toc-combien-darbres-par-arrondissement" class="nav-link" data-scroll-target="#combien-darbres-par-arrondissement">Combien d’arbres par arrondissement ?</a></li>
@@ -156,23 +156,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une avenue bordée de platanes, un square, une cour d’école : où se trouvent les arbres recensés par la Ville de Paris ? Dans cette reprise de <a href="https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html">l’article de 2020</a>, nous actualisons la carte et ajoutons une comparaison des arrondissements et des genres botaniques.</p>
+<p>Une avenue bordée de platanes, un square, une cour d’école : où se trouvent les arbres recensés par la Ville de Paris ? Nous cartographions leur répartition, comparons les densités par arrondissement et identifions les genres botaniques les plus fréquents.</p>
 <section id="une-carte-dessinée-par-les-arbres" class="level2">
 <h2 class="anchored" data-anchor-id="une-carte-dessinée-par-les-arbres">Une carte dessinée par les arbres</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -360,20 +360,19 @@ ul.task-list li input[type="checkbox"] {
 <section id="méthode-et-sources" class="level2">
 <h2 class="anchored" data-anchor-id="méthode-et-sources">Méthode et sources</h2>
 <p>Nous projetons les coordonnées en <strong>Lambert-93</strong>, puis attribuons les arbres aux arrondissements selon leur position géographique. Les <strong>26 175 arbres hors Paris</strong> sont exclus, ainsi que les <strong>11 431 arbres</strong> situés dans les périmètres des deux bois à l’intérieur de Paris. La surface utilisée est celle des polygones administratifs après retrait de ces mêmes périmètres.</p>
-<p>Sources : <a href="https://opendata.paris.fr/explore/dataset/les-arbres/">Arbres</a>, <a href="https://opendata.paris.fr/explore/dataset/arrondissements/">Arrondissements</a> et <a href="https://opendata.paris.fr/explore/dataset/espaces_verts/">Espaces verts et assimilés</a>, Ville de Paris / Paris Data, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Les exports ont été téléchargés le 5 décembre 2026 ; le portail indiquait une mise à jour du fichier des arbres le 4 décembre.</p>
-<p>L’article de 2020 indiquait environ <strong>164 000 arbres</strong>, mais les résultats ne sont pas directement comparables : les données, les périmètres et la méthode peuvent différer. Une variation du nombre enregistré ne mesure pas à elle seule des plantations ou des abattages.</p>
+<p>Sources : <a href="https://opendata.paris.fr/explore/dataset/les-arbres/">Arbres</a>, <a href="https://opendata.paris.fr/explore/dataset/arrondissements/">Arrondissements</a> et <a href="https://opendata.paris.fr/explore/dataset/espaces_verts/">Espaces verts et assimilés</a>, Ville de Paris / Paris Data, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Les exports ont été téléchargés le 5 décembre 2026.</p>
 <p><a href="https://github.com/AAudes/StockAStats/tree/main/arbres-paris">Code et données figées sur GitHub</a> · <a href="arrondissements.csv">Densités par arrondissement</a> · <a href="genres.csv">Genres</a> · <a href="domaines.csv">Catégories de lieu</a> · <a href="indicateurs.csv">Indicateurs</a>.</p>
 <hr>
 </section>
 <section id="english-where-are-pariss-recorded-trees" class="level2">
 <h2 class="anchored" data-anchor-id="english-where-are-pariss-recorded-trees">English: where are Paris’s recorded trees?</h2>
-<p>This update to the <a href="https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html">2020 article</a> maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.</p>
+<p>This article maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.</p>
 <p>On the map, colours distinguish eight common genera; other or unknown genera are shown in grey. Points may overlap.</p>
 <p>The export downloaded on <strong>5 December 2026</strong> contains <strong>220,299</strong> records, including trees outside the city. Spatially selecting Paris and excluding the mapped footprints of the Bois de Boulogne and Bois de Vincennes leaves <strong>182,693</strong> trees; about <strong>55%</strong> are in the dataset’s street-alignment category.</p>
 <p>On this basis, the <strong>20th arrondissement</strong> has around <strong>2,799 recorded trees per km²</strong>, followed by the <strong>13th</strong> (2,573) and <strong>12th</strong> (2,515). The <strong>2nd</strong> has around <strong>593</strong>. These are counts of recorded trees, not total tree density or canopy coverage.</p>
 <p>For the two woods, we remove both their mapped areas and the recorded points inside those same polygons. Some separately mapped enclaves remain included. Keeping the woods would lower the calculated figures for the 12th and 16th to about <strong>1,535</strong> and <strong>1,452</strong> per km², but the missing forest trees would still not be counted.</p>
 <p>The most common genus is <strong>Platanus</strong> (plane trees), with <strong>37,697</strong>, or <strong>20.6%</strong> of the selected records; it is followed by <strong>Aesculus</strong>, <strong>Tilia</strong> and <strong>Acer</strong>. A genus can include several species. Among the <strong>173,196</strong> strictly positive recorded heights, the median is <strong>9 metres</strong>; zero or missing heights are excluded, and the measurements were not independently checked.</p>
-<p>Sources: City of Paris / Paris Data, <a href="https://opendata.paris.fr/explore/dataset/les-arbres/">Trees</a>, <a href="https://opendata.paris.fr/explore/dataset/arrondissements/">Arrondissements</a> and <a href="https://opendata.paris.fr/explore/dataset/espaces_verts/">Green spaces</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Areas and spatial selections use Lambert-93. Differences from the 2020 article cannot be interpreted as net planting or removal because coverage and methods may differ.</p>
+<p>Sources: City of Paris / Paris Data, <a href="https://opendata.paris.fr/explore/dataset/les-arbres/">Trees</a>, <a href="https://opendata.paris.fr/explore/dataset/arrondissements/">Arrondissements</a> and <a href="https://opendata.paris.fr/explore/dataset/espaces_verts/">Green spaces</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Areas and spatial selections use Lambert-93.</p>
 <p><a href="https://github.com/AAudes/StockAStats/tree/main/arbres-paris">Code and frozen data</a> · <a href="arrondissements.csv">Arrondissement results</a> · <a href="genres.csv">Genera</a> · <a href="domaines.csv">Land categories</a> · <a href="indicateurs.csv">Summary</a>.</p>
 
 
@@ -391,7 +390,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -411,11 +410,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -492,7 +491,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -567,7 +566,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -595,7 +594,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -619,7 +618,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -659,7 +658,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -799,18 +798,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -130,13 +130,13 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -151,7 +151,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#deux-mouvements-sinusoïdaux" id="toc-deux-mouvements-sinusoïdaux" class="nav-link active" data-scroll-target="#deux-mouvements-sinusoïdaux">Deux mouvements sinusoïdaux</a></li>
   <li><a href="#lire-les-motifs" id="toc-lire-les-motifs" class="nav-link" data-scroll-target="#lire-les-motifs">Lire les motifs</a></li>
@@ -182,30 +182,30 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 6, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Que dessine un point qui oscille simultanément à l’horizontale et à la verticale ? Selon le rapport entre ses deux fréquences, il trace une boucle, un huit ou une figure bien plus complexe : une <strong>courbe de Lissajous</strong>. Nous reprenons <a href="https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html">l’article de 2019</a> et ses 49 couples de fréquences, avec des tracés modernes et reproductibles.</p>
+<p>Que dessine un point qui oscille simultanément à l’horizontale et à la verticale ? Selon le rapport entre ses deux fréquences, il trace une boucle, un huit ou une figure bien plus complexe : une <strong>courbe de Lissajous</strong>. Nous comparons 49 couples de fréquences avec des tracés reproductibles.</p>
 <section id="deux-mouvements-sinusoïdaux" class="level2">
 <h2 class="anchored" data-anchor-id="deux-mouvements-sinusoïdaux">Deux mouvements sinusoïdaux</h2>
 <p>On décrit la position du point en fonction du temps <span class="math inline">\(t\)</span> :</p>
 <p><span class="math display">\[
 x = \cos(at), \qquad y = \sin(bt),
 \]</span></p>
-<p>où <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> déterminent les fréquences horizontale et verticale. Les deux amplitudes valent 1 ; le cosinus et le sinus correspondent à un déphasage de <span class="math inline">\(\pi/2\)</span>. L’article d’origine utilisait les mêmes composantes, écrites avec un autre paramètre de temps.</p>
+<p>où <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> déterminent les fréquences horizontale et verticale. Les deux amplitudes valent 1 ; le cosinus et le sinus correspondent à un déphasage de <span class="math inline">\(\pi/2\)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="grille-lissajous.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Grille de 49 courbes de Lissajous : les colonnes indiquent a, la fréquence horizontale ; les lignes indiquent b, la fréquence verticale."><img src="grille-lissajous.png" class="img-fluid figure-img" alt="Grille de 49 courbes de Lissajous : les colonnes indiquent a, la fréquence horizontale ; les lignes indiquent b, la fréquence verticale."></a></p>
@@ -228,7 +228,7 @@ x = \cos(at), \qquad y = \sin(bt),
 <section id="calcul-et-reproduction" class="level2">
 <h2 class="anchored" data-anchor-id="calcul-et-reproduction">Calcul et reproduction</h2>
 <p>Le script évalue les coordonnées pour 49 couples de fréquences, vérifie la fermeture des trajectoires et produit la grille et l’animation. Les figures sont réalisées avec <code>ggplot2</code> ; <code>ffmpeg</code> assemble les images en GIF.</p>
-<p><a href="https://github.com/AAudes/StockAStats/tree/main/lissajous">Code R, tests et données</a> · <a href="courbes.csv">Coordonnées calculées</a> · <a href="https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html">Article de 2019</a>.</p>
+<p><a href="https://github.com/AAudes/StockAStats/tree/main/lissajous">Code R, tests et données</a> · <a href="courbes.csv">Coordonnées calculées</a>.</p>
 <hr>
 </section>
 <section id="english-lissajous-curves" class="level2">
@@ -238,7 +238,7 @@ x = \cos(at), \qquad y = \sin(bt),
 x = \cos(at), \qquad y = \sin(bt).
 \]</span></p>
 <p>The 49 frequency pairs from 1 to 7 produce circles, loops and more intricate patterns. Proportional pairs such as <span class="math inline">\((2,1)\)</span> and <span class="math inline">\((4,2)\)</span> trace the same shape, but the latter completes twice as many cycles over the same time interval. Since all frequencies here are integers, each path closes at <span class="math inline">\(t=2\pi\)</span>.</p>
-<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/lissajous">R code, tests and data</a> generate the plot grid and animation. <a href="https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html">2019 article</a> · <a href="courbes.csv">Coordinates</a>.</p>
+<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/lissajous">R code, tests and data</a> generate the plot grid and animation. <a href="courbes.csv">Coordinates</a>.</p>
 
 
 </section>
@@ -255,7 +255,7 @@ x = \cos(at), \qquad y = \sin(bt).
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -275,11 +275,11 @@ x = \cos(at), \qquad y = \sin(bt).
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -356,7 +356,7 @@ x = \cos(at), \qquad y = \sin(bt).
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -431,7 +431,7 @@ x = \cos(at), \qquad y = \sin(bt).
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -459,7 +459,7 @@ x = \cos(at), \qquad y = \sin(bt).
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -483,7 +483,7 @@ x = \cos(at), \qquad y = \sin(bt).
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -523,7 +523,7 @@ x = \cos(at), \qquad y = \sin(bt).
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -663,18 +663,18 @@ x = \cos(at), \qquad y = \sin(bt).
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

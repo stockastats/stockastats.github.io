@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -130,13 +130,13 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -151,13 +151,13 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#comment-compter-une-scène-partagée" id="toc-comment-compter-une-scène-partagée" class="nav-link active" data-scroll-target="#comment-compter-une-scène-partagée">Comment compter une scène partagée ?</a></li>
   <li><a href="#une-comparaison-normalisée" id="toc-une-comparaison-normalisée" class="nav-link" data-scroll-target="#une-comparaison-normalisée">Une comparaison normalisée</a></li>
   <li><a href="#les-scènes-à-deux" id="toc-les-scènes-à-deux" class="nav-link" data-scroll-target="#les-scènes-à-deux">Les scènes à deux</a></li>
   <li><a href="#et-quand-ils-sont-trois" id="toc-et-quand-ils-sont-trois" class="nav-link" data-scroll-target="#et-quand-ils-sont-trois">Et quand ils sont trois ?</a></li>
-  <li><a href="#pourquoi-les-chiffres-diffèrent-ils-de-larticle-précédent" id="toc-pourquoi-les-chiffres-diffèrent-ils-de-larticle-précédent" class="nav-link" data-scroll-target="#pourquoi-les-chiffres-diffèrent-ils-de-larticle-précédent">Pourquoi les chiffres diffèrent-ils de l’article précédent ?</a></li>
+  <li><a href="#corpus-sources-et-limites" id="toc-corpus-sources-et-limites" class="nav-link" data-scroll-target="#corpus-sources-et-limites">Corpus, sources et limites</a></li>
   <li><a href="#english-who-shares-scenes-in-friends" id="toc-english-who-shares-scenes-in-friends" class="nav-link" data-scroll-target="#english-who-shares-scenes-in-friends">English: who shares scenes in Friends?</a></li>
   </ul>
 </nav>
@@ -184,23 +184,23 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 6, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Ross et Phoebe sont-ils vraiment les deux personnages qui partagent le moins de scènes dans <em>Friends</em> ? Dans <a href="https://stockastats.blogspot.com/2020/05/friends.html">l’article de 2020</a>, nous avions compté les scènes où les personnages prennent la parole. Reprenons l’analyse avec un corpus mieux documenté, des graphiques <code>ggplot2</code> et une mesure qui tient compte du nombre de scènes de chaque personnage.</p>
+<p>Ross et Phoebe sont-ils vraiment les deux personnages qui partagent le moins de scènes dans <em>Friends</em> ? Nous analysons les scènes où les personnages prennent la parole à partir d’un corpus détaillé, avec des graphiques <code>ggplot2</code> et une mesure qui tient compte du nombre de scènes de chaque personnage.</p>
 <section id="comment-compter-une-scène-partagée" class="level2">
 <h2 class="anchored" data-anchor-id="comment-compter-une-scène-partagée">Comment compter une scène partagée ?</h2>
 <p>Le corpus utilisé dans cet article recense les répliques par saison, épisode, scène et locuteur. Il contient <strong>67 373 répliques dans 3 107 scènes</strong>. Nous retenons les six personnages principaux : Rachel, Monica, Phoebe, Joey, Chandler et Ross. Une scène est comptée une seule fois par personnage, même si celui-ci y parle plusieurs fois.</p>
@@ -252,9 +252,8 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
 </div>
 <p>Le trio <strong>Joey-Chandler-Ross</strong> est le plus fréquent, avec <strong>72 scènes</strong>. <strong>Rachel-Monica-Phoebe</strong> suit avec <strong>67</strong>, puis <strong>Monica-Joey-Chandler</strong> avec <strong>63</strong>. Le trio <strong>Monica-Joey-Ross</strong> n’apparaît que <strong>5 fois</strong> dans cette configuration.</p>
 </section>
-<section id="pourquoi-les-chiffres-diffèrent-ils-de-larticle-précédent" class="level2">
-<h2 class="anchored" data-anchor-id="pourquoi-les-chiffres-diffèrent-ils-de-larticle-précédent">Pourquoi les chiffres diffèrent-ils de l’article précédent ?</h2>
-<p>L’article de 2020 comptait <strong>2 857 scènes</strong> et utilisait un jeu de données préparé à partir d’une autre source. Le corpus repris ici, distribué par le package R <a href="https://cran.r-project.org/package=friends"><code>friends</code></a>, compte <strong>3 107 scènes</strong>. Les périmètres et les découpages n’étant pas identiques, les valeurs ne se comparent pas directement. Par exemple, la paire Phoebe-Ross passe de 602 scènes dans l’ancien article à 671 dans ce corpus.</p>
+<section id="corpus-sources-et-limites" class="level2">
+<h2 class="anchored" data-anchor-id="corpus-sources-et-limites">Corpus, sources et limites</h2>
 <p>Le corpus est décrit par <a href="https://github.com/emorynlp/character-mining">Emory NLP / Character Mining</a> et le package R par <a href="https://github.com/EmilHvitfeldt/friends">Emil Hvitfeldt</a>. Les scripts de la série sont protégés par le droit d’auteur : le dépôt de cette analyse ne contient ni répliques ni transcription. Le programme utilise uniquement les métadonnées saison-épisode-scène et le nom du locuteur, puis publie des comptes agrégés.</p>
 <p>Les scènes communes indiquent que deux personnages parlent dans une même unité du script. Elles ne disent pas s’ils sont présents ensemble à l’écran pendant toute la scène, ni si leur lien est amical, familial ou amoureux. Elles ne tiennent pas non plus compte de la durée des scènes.</p>
 <p><a href="https://github.com/AAudes/StockAStats/tree/main/friends">Code R, tests et résultats agrégés</a> · <a href="paires.csv">Paires</a> · <a href="personnages.csv">Personnages</a> · <a href="trios.csv">Trios</a> · <a href="indicateurs.csv">Indicateurs</a>.</p>
@@ -262,11 +261,11 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
 </section>
 <section id="english-who-shares-scenes-in-friends" class="level2">
 <h2 class="anchored" data-anchor-id="english-who-shares-scenes-in-friends">English: who shares scenes in Friends?</h2>
-<p>This update counts scenes in which the six main characters have spoken lines, using a corpus of <strong>67,373 utterances across 3,107 scenes</strong>. A scene counts once per character, regardless of how many lines they have. This measures co-occurrence in the script, not time on screen or friendship.</p>
+<p>This analysis counts scenes in which the six main characters have spoken lines, using a corpus of <strong>67,373 utterances across 3,107 scenes</strong>. A scene counts once per character, regardless of how many lines they have. This measures co-occurrence in the script, not time on screen or friendship.</p>
 <p>Monica and Chandler share the most scenes (<strong>974</strong>), followed by Joey and Chandler (<strong>920</strong>) and Rachel and Ross (<strong>861</strong>). Phoebe and Ross share <strong>671</strong>, among the lowest raw counts. But raw counts depend on how often each character speaks.</p>
 <p>Using the Jaccard index—the number of shared scenes divided by the number of scenes in which either character speaks—Monica and Chandler still rank highest (<strong>49.3%</strong>). Rachel and Chandler rank lowest (<strong>30.0%</strong>), while Ross and Phoebe are at <strong>32.2%</strong>. The ranking therefore changes when we normalize for each character’s scene count.</p>
 <p>In scenes where exactly two of the six main characters speak, Rachel and Ross lead with <strong>181</strong>, then Monica and Chandler (<strong>164</strong>) and Joey and Chandler (<strong>131</strong>). The most frequent trio is Joey, Chandler and Ross (<strong>72 scenes</strong>); Monica, Joey and Ross appear together in this configuration only <strong>5 times</strong>.</p>
-<p>The original 2020 post used a different dataset with 2,857 scenes, so the counts are not directly comparable. This repository includes only aggregated counts and figures, not dialogue or transcripts. <a href="https://github.com/AAudes/StockAStats/tree/main/friends">R code, tests and aggregated data</a> · <a href="https://stockastats.blogspot.com/2020/05/friends.html">2019/2020 article</a>.</p>
+<p>This repository includes only aggregated counts and figures, not dialogue or transcripts. <a href="https://github.com/AAudes/StockAStats/tree/main/friends">R code, tests and aggregated data</a>.</p>
 
 
 </section>
@@ -283,7 +282,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -303,11 +302,11 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -384,7 +383,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -459,7 +458,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -487,7 +486,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -511,7 +510,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -551,7 +550,7 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -691,18 +690,18 @@ J(A,B) = \frac{\text{scènes où A et B parlent}}
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

@@ -5,7 +5,7 @@ description: "Quelle longueur de corde donne accès à la moitié d'un champ car
 categories: [mathématiques, géométrie, visualisation]
 ---
 
-Une chèvre, un champ carré, une corde : quelle longueur choisir pour rendre accessible exactement la moitié du champ ? Dans [l'article de 2019](https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html), nous avions placé le piquet dans un coin, puis le long d'un côté. Reprenons le problème et autorisons cette fois le piquet à se promener partout dans le carré.
+Une chèvre, un champ carré, une corde : quelle longueur choisir pour rendre accessible exactement la moitié du champ ? Nous cherchons la longueur nécessaire selon la position du piquet, du coin jusqu'à l'intérieur du carré.
 
 Il s'agit d'une **expérience géométrique** : le champ est plat, carré et sans obstacle ; la corde forme un disque autour du piquet, limité par les bords. Ce modèle n'est pas une recommandation pour attacher un animal.
 
@@ -38,7 +38,7 @@ On cherche numériquement $A(r)=1/2$ et l'on obtient **$r \approx 0{,}5828$**. L
 
 ![Courbe symétrique de la longueur de corde selon la position sur un côté : environ 0,798 aux coins et 0,583 au milieu.](bord.png){.lightbox}
 
-La courbe descend depuis le coin, atteint son minimum au milieu du côté, puis remonte par symétrie. L'animation reprend l'idée de l'article de 2019 : à gauche, la longueur nécessaire ; à droite, la partie accessible, toujours égale à la moitié du champ dans notre modèle.
+La courbe descend depuis le coin, atteint son minimum au milieu du côté, puis remonte par symétrie. L'animation montre à gauche la longueur nécessaire et à droite la partie accessible, toujours égale à la moitié du champ dans notre modèle.
 
 ![Animation : le piquet parcourt un côté et la corde s'adapte pour conserver une zone accessible de moitié du carré.](animation.gif)
 
@@ -68,4 +68,4 @@ To reach half the field, the rope needs to be approximately **0.7979 times the s
 
 The center reaches the global minimum: no disk of smaller radius can have an area as large as half the field. In fact, every point in the dashed central square is optimal, because a disk of radius $c\sqrt{1/(2\pi)}$ fits entirely inside the field there.
 
-The [R code](https://github.com/AAudes/StockAStats/tree/main/chevre) computes intersection areas analytically and solves for the radius numerically; tests compare the results with independent numerical integration. [2019 article](https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html) · [Data](positions.csv).
+The [R code](https://github.com/AAudes/StockAStats/tree/main/chevre) computes intersection areas analytically and solves for the radius numerically; tests compare the results with independent numerical integration. [Data](positions.csv).

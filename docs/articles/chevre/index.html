@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -130,13 +130,13 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -151,7 +151,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#dans-un-coin" id="toc-dans-un-coin" class="nav-link active" data-scroll-target="#dans-un-coin">Dans un coin</a></li>
   <li><a href="#au-milieu-dun-côté" id="toc-au-milieu-dun-côté" class="nav-link" data-scroll-target="#au-milieu-dun-côté">Au milieu d’un côté</a></li>
@@ -184,23 +184,23 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une chèvre, un champ carré, une corde : quelle longueur choisir pour rendre accessible exactement la moitié du champ ? Dans <a href="https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html">l’article de 2019</a>, nous avions placé le piquet dans un coin, puis le long d’un côté. Reprenons le problème et autorisons cette fois le piquet à se promener partout dans le carré.</p>
+<p>Une chèvre, un champ carré, une corde : quelle longueur choisir pour rendre accessible exactement la moitié du champ ? Nous cherchons la longueur nécessaire selon la position du piquet, du coin jusqu’à l’intérieur du carré.</p>
 <p>Il s’agit d’une <strong>expérience géométrique</strong> : le champ est plat, carré et sans obstacle ; la corde forme un disque autour du piquet, limité par les bords. Ce modèle n’est pas une recommandation pour attacher un animal.</p>
 <section id="dans-un-coin" class="level2">
 <h2 class="anchored" data-anchor-id="dans-un-coin">Dans un coin</h2>
@@ -235,7 +235,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
 <figcaption>Courbe symétrique de la longueur de corde selon la position sur un côté : environ 0,798 aux coins et 0,583 au milieu.</figcaption>
 </figure>
 </div>
-<p>La courbe descend depuis le coin, atteint son minimum au milieu du côté, puis remonte par symétrie. L’animation reprend l’idée de l’article de 2019 : à gauche, la longueur nécessaire ; à droite, la partie accessible, toujours égale à la moitié du champ dans notre modèle.</p>
+<p>La courbe descend depuis le coin, atteint son minimum au milieu du côté, puis remonte par symétrie. L’animation montre à gauche la longueur nécessaire et à droite la partie accessible, toujours égale à la moitié du champ dans notre modèle.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="animation.gif" class="img-fluid figure-img"></p>
@@ -266,7 +266,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
 <p>In this geometric thought experiment, the accessible region is the intersection of a square field and a disk centered at the tether point. There are no obstacles; this is not advice for tethering an animal.</p>
 <p>To reach half the field, the rope needs to be approximately <strong>0.7979 times the side length</strong> at a corner, <strong>0.5828</strong> at the midpoint of a side, and <strong>0.3989</strong> at the center. For a 10-meter side, these correspond to approximately 7.98, 5.83 and 3.99 meters.</p>
 <p>The center reaches the global minimum: no disk of smaller radius can have an area as large as half the field. In fact, every point in the dashed central square is optimal, because a disk of radius <span class="math inline">\(c\sqrt{1/(2\pi)}\)</span> fits entirely inside the field there.</p>
-<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/chevre">R code</a> computes intersection areas analytically and solves for the radius numerically; tests compare the results with independent numerical integration. <a href="https://stockastats.blogspot.com/2019/05/que-faire-de-votre-chevre.html">2019 article</a> · <a href="positions.csv">Data</a>.</p>
+<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/chevre">R code</a> computes intersection areas analytically and solves for the radius numerically; tests compare the results with independent numerical integration. <a href="positions.csv">Data</a>.</p>
 
 
 </section>
@@ -283,7 +283,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -303,11 +303,11 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -384,7 +384,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -459,7 +459,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -487,7 +487,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -511,7 +511,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -551,7 +551,7 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -691,18 +691,18 @@ A(r) = \frac{1}{2}\sqrt{r^2-\frac{1}{4}}
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

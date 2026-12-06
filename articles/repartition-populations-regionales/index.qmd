@@ -5,7 +5,7 @@ description: "Deux zones, environ un quart de la population régionale chacune :
 categories: [cartographie, population, régions]
 ---
 
-Une petite zone autour d'une grande ville peut accueillir autant d'habitants qu'une vaste partie rurale de la même région. Pour le visualiser, reprenons [l'article de 2019](https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html) avec des cartes recalculées.
+Une petite zone autour d'une grande ville peut accueillir autant d'habitants qu'une vaste partie rurale de la même région. Ces cartes comparent la superficie de zones compactes ou étendues qui rassemblent chacune au moins un quart de la population régionale.
 
 Pour chacune des **13 régions métropolitaines**, nous cherchons deux ensembles de communes contenant **au moins un quart** de la population régionale : l'un aussi compact que possible dans notre recherche, l'autre aussi étendu que possible. Ils n'ont pas exactement la même population : les communes sont prises entières, ce qui peut faire dépasser le seuil.
 
@@ -66,14 +66,13 @@ Pour chaque commune ou arrondissement d'une région :
 
 Les résultats sont **optimaux seulement parmi ces ensembles centrés sur un centroïde communal** : ils ne prétendent pas trouver la meilleure forme possible. Les polygones sélectionnés suivent les limites des communes plutôt qu'un cercle parfait ; leurs centres peuvent se trouver hors d'un polygone. Les contours sont simplifiés et les superficies calculées à partir de ceux-ci sont approximatives.
 
-L'article de 2019 excluait dans son code la commune franchissant le seuil ; ici, nous l'incluons pour respecter l'objectif « au moins 25 % ». Le changement de données, de contours et de traitement de Paris, Lyon et Marseille empêche une comparaison directe des valeurs avec les cartes originales. Ces cartes décrivent des contrastes démographiques, pas les décisions politiques ou les services accessibles aux habitants.
+Ces cartes décrivent des contrastes démographiques, pas les décisions politiques ou les services accessibles aux habitants.
 
 ## Sources et code
 
 - [Populations légales INSEE 2020](https://www.insee.fr/fr/statistiques/6683035).
 - [Contours administratifs data.gouv.fr](https://www.data.gouv.fr/datasets/contours-administratifs), issus notamment d'IGN Admin Express, licence [ODbL](https://opendatacommons.org/licenses/odbl/).
 - [Code R, données et résultats](https://github.com/AAudes/Repartition_Region).
-- [Article original de 2019](https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html).
 
 ---
 
@@ -91,6 +90,6 @@ We use INSEE's **2020 municipal populations**, expressed in the administrative b
 
 For every municipality or arrondissement in a region, we sort all units by straight-line distance between their polygon centroids in Lambert-93. We add the nearest units until the cumulative population reaches **at least 25%**, including the unit that crosses the threshold. Of the candidate sets, we select the ones with the smallest and largest sums of polygon area.
 
-The results are optimal **only among the candidate centres and this proximity rule**, not among all possible shapes. Coloured boundaries follow municipalities rather than perfect circles; simplified contours give approximate areas. The original 2019 code excluded the unit crossing the threshold, whereas this version includes it. Changes in data, boundaries and treatment of the three cities also prevent a direct comparison with the original figures.
+The results are optimal **only among the candidate centres and this proximity rule**, not among all possible shapes. Coloured boundaries follow municipalities rather than perfect circles; simplified contours give approximate areas.
 
 The [R code, input data and results](https://github.com/AAudes/Repartition_Region) are available for reproduction. Sources: [INSEE](https://www.insee.fr/fr/statistiques/6683035) and [data.gouv.fr / IGN administrative contours](https://www.data.gouv.fr/datasets/contours-administratifs), licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/).

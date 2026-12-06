@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -130,13 +130,13 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -151,7 +151,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#dune-équation-à-une-fleur" id="toc-dune-équation-à-une-fleur" class="nav-link active" data-scroll-target="#dune-équation-à-une-fleur">D’une équation à une fleur</a></li>
   <li><a href="#pourquoi-certaines-fleurs-se-répètent-elles" id="toc-pourquoi-certaines-fleurs-se-répètent-elles" class="nav-link" data-scroll-target="#pourquoi-certaines-fleurs-se-répètent-elles">Pourquoi certaines fleurs se répètent-elles ?</a></li>
@@ -182,23 +182,23 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 6, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une équation, deux coordonnées et des pétales à l’infini : les <strong>courbes de Rose</strong> sont de jolies figures mathématiques. Dans <a href="https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html">l’article de 2019</a>, nous avions fait varier le rapport de deux entiers. Reprenons l’idée avec une grille lisible et un tracé entièrement reproductible.</p>
+<p>Une équation, deux coordonnées et des pétales à l’infini : les <strong>courbes de Rose</strong> sont de jolies figures mathématiques. Nous faisons varier le rapport de deux entiers dans une grille de tracés entièrement reproductibles.</p>
 <section id="dune-équation-à-une-fleur" class="level2">
 <h2 class="anchored" data-anchor-id="dune-équation-à-une-fleur">D’une équation à une fleur</h2>
 <p>On définit d’abord un rayon qui oscille avec l’angle <span class="math inline">\(\theta\)</span> :</p>
@@ -236,9 +236,9 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
 </section>
 <section id="english-rose-curves" class="level2">
 <h2 class="anchored" data-anchor-id="english-rose-curves">English: Rose curves</h2>
-<p>Rose curves are defined in polar coordinates by <span class="math inline">\(r=\cos(k\theta)\)</span>. Writing <span class="math inline">\(k=n/d\)</span> gives a family of closed curves with petals. This article recreates the 2019 experiment with all 36 numerator-denominator pairs from 1 to 6.</p>
+<p>Rose curves are defined in polar coordinates by <span class="math inline">\(r=\cos(k\theta)\)</span>. Writing <span class="math inline">\(k=n/d\)</span> gives a family of closed curves with petals. We compare all 36 numerator-denominator pairs from 1 to 6.</p>
 <p>Equivalent fractions produce the same geometric shape, sometimes traced multiple times. For each pair, the animation runs <span class="math inline">\(\theta\)</span> from 0 to <span class="math inline">\(2\pi d\)</span>, which returns both the angular position and the cosine factor to their starting values.</p>
-<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/courbes-rose">R code and tests</a> generate the comparison grid, coordinates and animation. <a href="https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html">2019 article</a> · <a href="courbes.csv">Coordinates</a>.</p>
+<p>The <a href="https://github.com/AAudes/StockAStats/tree/main/courbes-rose">R code and tests</a> generate the comparison grid, coordinates and animation. <a href="courbes.csv">Coordinates</a>.</p>
 
 
 </section>
@@ -255,7 +255,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -275,11 +275,11 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -356,7 +356,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -431,7 +431,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -459,7 +459,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -483,7 +483,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -523,7 +523,7 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -663,18 +663,18 @@ x = r\cos(\theta), \qquad y = r\sin(\theta).
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

@@ -5,7 +5,7 @@ description: "49 trajectoires de Lissajous pour observer comment les fréquences
 categories: [mathématiques, visualisation, code R]
 ---
 
-Que dessine un point qui oscille simultanément à l'horizontale et à la verticale ? Selon le rapport entre ses deux fréquences, il trace une boucle, un huit ou une figure bien plus complexe : une **courbe de Lissajous**. Nous reprenons [l'article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html) et ses 49 couples de fréquences, avec des tracés modernes et reproductibles.
+Que dessine un point qui oscille simultanément à l'horizontale et à la verticale ? Selon le rapport entre ses deux fréquences, il trace une boucle, un huit ou une figure bien plus complexe : une **courbe de Lissajous**. Nous comparons 49 couples de fréquences avec des tracés reproductibles.
 
 ## Deux mouvements sinusoïdaux
 
@@ -15,7 +15,7 @@ $$
 x = \cos(at), \qquad y = \sin(bt),
 $$
 
-où $a$ et $b$ déterminent les fréquences horizontale et verticale. Les deux amplitudes valent 1 ; le cosinus et le sinus correspondent à un déphasage de $\pi/2$. L'article d'origine utilisait les mêmes composantes, écrites avec un autre paramètre de temps.
+où $a$ et $b$ déterminent les fréquences horizontale et verticale. Les deux amplitudes valent 1 ; le cosinus et le sinus correspondent à un déphasage de $\pi/2$.
 
 ![Grille de 49 courbes de Lissajous : les colonnes indiquent a, la fréquence horizontale ; les lignes indiquent b, la fréquence verticale.](grille-lissajous.png){.lightbox}
 
@@ -33,7 +33,7 @@ Comme les fréquences choisies sont entières, toutes les trajectoires reviennen
 
 Le script évalue les coordonnées pour 49 couples de fréquences, vérifie la fermeture des trajectoires et produit la grille et l'animation. Les figures sont réalisées avec `ggplot2` ; `ffmpeg` assemble les images en GIF.
 
-[Code R, tests et données](https://github.com/AAudes/StockAStats/tree/main/lissajous) · [Coordonnées calculées](courbes.csv) · [Article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html).
+[Code R, tests et données](https://github.com/AAudes/StockAStats/tree/main/lissajous) · [Coordonnées calculées](courbes.csv).
 
 ---
 
@@ -47,4 +47,4 @@ $$
 
 The 49 frequency pairs from 1 to 7 produce circles, loops and more intricate patterns. Proportional pairs such as $(2,1)$ and $(4,2)$ trace the same shape, but the latter completes twice as many cycles over the same time interval. Since all frequencies here are integers, each path closes at $t=2\pi$.
 
-The [R code, tests and data](https://github.com/AAudes/StockAStats/tree/main/lissajous) generate the plot grid and animation. [2019 article](https://stockastats.blogspot.com/2019/02/les-courbes-de-lissajous.html) · [Coordinates](courbes.csv).
+The [R code, tests and data](https://github.com/AAudes/StockAStats/tree/main/lissajous) generate the plot grid and animation. [Coordinates](courbes.csv).

@@ -5,7 +5,7 @@ description: "Quatorze villes comparées entre le fac-similé de la table de Peu
 categories: [cartographie, histoire, visualisation]
 ---
 
-Paris, Lyon ou Bordeaux sont reconnaissables sur la table de Peutinger, mais leur disposition a de quoi surprendre. Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/07/la-carte-de-peutinger.html), nous retrouvons **14 lieux en Gaule**, puis comparons leur disposition à une carte actuelle.
+Paris, Lyon ou Bordeaux sont reconnaissables sur la table de Peutinger, mais leur disposition a de quoi surprendre. Nous étudions **14 lieux en Gaule** et comparons leur disposition à une carte actuelle.
 
 ## Une carte en forme de bande
 

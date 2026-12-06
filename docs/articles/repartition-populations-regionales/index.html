@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#comment-lire-les-cartes" id="toc-comment-lire-les-cartes" class="nav-link active" data-scroll-target="#comment-lire-les-cartes">Comment lire les cartes ?</a></li>
   <li><a href="#quelques-contrastes" id="toc-quelques-contrastes" class="nav-link" data-scroll-target="#quelques-contrastes">Quelques contrastes</a></li>
@@ -159,23 +159,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une petite zone autour d’une grande ville peut accueillir autant d’habitants qu’une vaste partie rurale de la même région. Pour le visualiser, reprenons <a href="https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html">l’article de 2019</a> avec des cartes recalculées.</p>
+<p>Une petite zone autour d’une grande ville peut accueillir autant d’habitants qu’une vaste partie rurale de la même région. Ces cartes comparent la superficie de zones compactes ou étendues qui rassemblent chacune au moins un quart de la population régionale.</p>
 <p>Pour chacune des <strong>13 régions métropolitaines</strong>, nous cherchons deux ensembles de communes contenant <strong>au moins un quart</strong> de la population régionale : l’un aussi compact que possible dans notre recherche, l’autre aussi étendu que possible. Ils n’ont pas exactement la même population : les communes sont prises entières, ce qui peut faire dépasser le seuil.</p>
 <section id="comment-lire-les-cartes" class="level2">
 <h2 class="anchored" data-anchor-id="comment-lire-les-cartes">Comment lire les cartes ?</h2>
@@ -284,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
 <li>On additionne les superficies des communes ainsi sélectionnées. Parmi tous les centres testés, on garde les deux ensembles de superficie minimale et maximale.</li>
 </ol>
 <p>Les résultats sont <strong>optimaux seulement parmi ces ensembles centrés sur un centroïde communal</strong> : ils ne prétendent pas trouver la meilleure forme possible. Les polygones sélectionnés suivent les limites des communes plutôt qu’un cercle parfait ; leurs centres peuvent se trouver hors d’un polygone. Les contours sont simplifiés et les superficies calculées à partir de ceux-ci sont approximatives.</p>
-<p>L’article de 2019 excluait dans son code la commune franchissant le seuil ; ici, nous l’incluons pour respecter l’objectif « au moins 25 % ». Le changement de données, de contours et de traitement de Paris, Lyon et Marseille empêche une comparaison directe des valeurs avec les cartes originales. Ces cartes décrivent des contrastes démographiques, pas les décisions politiques ou les services accessibles aux habitants.</p>
+<p>Ces cartes décrivent des contrastes démographiques, pas les décisions politiques ou les services accessibles aux habitants.</p>
 </section>
 <section id="sources-et-code" class="level2">
 <h2 class="anchored" data-anchor-id="sources-et-code">Sources et code</h2>
@@ -292,7 +292,6 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://www.insee.fr/fr/statistiques/6683035">Populations légales INSEE 2020</a>.</li>
 <li><a href="https://www.data.gouv.fr/datasets/contours-administratifs">Contours administratifs data.gouv.fr</a>, issus notamment d’IGN Admin Express, licence <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</li>
 <li><a href="https://github.com/AAudes/Repartition_Region">Code R, données et résultats</a>.</li>
-<li><a href="https://stockastats.blogspot.com/2019/05/repartition-des-populations-regionales.html">Article original de 2019</a>.</li>
 </ul>
 <hr>
 </section>
@@ -307,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="method-and-limitations">Method and limitations</h2>
 <p>We use INSEE’s <strong>2020 municipal populations</strong>, expressed in the administrative boundaries of <strong>1 January 2022</strong>, and 2022 administrative contours generalized to 100 metres. Paris, Lyon and Marseille are represented by their municipal arrondissements, as in the population file. Overseas regions are excluded.</p>
 <p>For every municipality or arrondissement in a region, we sort all units by straight-line distance between their polygon centroids in Lambert-93. We add the nearest units until the cumulative population reaches <strong>at least 25%</strong>, including the unit that crosses the threshold. Of the candidate sets, we select the ones with the smallest and largest sums of polygon area.</p>
-<p>The results are optimal <strong>only among the candidate centres and this proximity rule</strong>, not among all possible shapes. Coloured boundaries follow municipalities rather than perfect circles; simplified contours give approximate areas. The original 2019 code excluded the unit crossing the threshold, whereas this version includes it. Changes in data, boundaries and treatment of the three cities also prevent a direct comparison with the original figures.</p>
+<p>The results are optimal <strong>only among the candidate centres and this proximity rule</strong>, not among all possible shapes. Coloured boundaries follow municipalities rather than perfect circles; simplified contours give approximate areas.</p>
 <p>The <a href="https://github.com/AAudes/Repartition_Region">R code, input data and results</a> are available for reproduction. Sources: <a href="https://www.insee.fr/fr/statistiques/6683035">INSEE</a> and <a href="https://www.data.gouv.fr/datasets/contours-administratifs">data.gouv.fr / IGN administrative contours</a>, licensed under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</p>
 
 
@@ -326,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -346,11 +345,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -427,7 +426,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -502,7 +501,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -530,7 +529,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -554,7 +553,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -594,7 +593,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -734,18 +733,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

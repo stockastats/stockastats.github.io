@@ -7,7 +7,7 @@ categories: [cartographie, géographie, visualisation]
 
 Depuis Paris, quel pays étranger est le plus proche à vol d'oiseau ? Et depuis Brest ou Marseille ? La réponse ne dépend pas seulement des frontières terrestres : on peut aussi traverser la mer.
 
-Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html), nous découpons la France métropolitaine, l'Allemagne, l'Italie et la péninsule Ibérique selon le pays étranger le plus proche. Cette question est différente de celle de [Vue à 360°](../vue-360/) : ici, nous cherchons la **plus courte distance**, quelle que soit la direction.
+Nous découpons la France métropolitaine, l'Allemagne, l'Italie et la péninsule Ibérique selon le pays étranger le plus proche. Cette question est différente de celle de [Vue à 360°](../vue-360/) : ici, nous cherchons la **plus courte distance**, quelle que soit la direction.
 
 ## Comment lire les cartes ?
 
@@ -49,7 +49,7 @@ L'emprise inclut les Baléares, Ceuta et Melilla, mais pas les Canaries, Madère
 
 Nous utilisons les contours [Natural Earth « Admin 0 Countries » à l'échelle 1:10 millions](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/). Pour chaque pays étudié, nous plaçons une **grille de 2 km** dans une projection équivalente, puis recherchons pour chaque centre situé sur son territoire le polygone étranger le plus proche, à l'aide du moteur sphérique `s2`. La part des centres attribués à chaque pays donne une **estimation de part de surface**, pas de population.
 
-Les résultats dépendent de la grille, des contours généralisés et des pays retenus : les limites entre couleurs restent approximatives, et de très petites îles peuvent ne contenir aucun centre. Les pourcentages ne sont pas directement comparables à ceux de l'article de 2020, qui utilisait d'autres données et une autre grille.
+Les résultats dépendent de la grille, des contours généralisés et des pays retenus : les limites entre couleurs restent approximatives, et de très petites îles peuvent ne contenir aucun centre.
 
 Pour définir les pays candidats, nous retenons les entités que Natural Earth associe à une souveraineté de même nom. Les micro-États comme Andorre, Monaco, Saint-Marin et le Vatican sont inclus. En revanche, les dépendances distinctes comme **Jersey, Guernesey et Gibraltar** sont exclues, sans être réattribuées à leur État de rattachement. Les résultats près de ces territoires seraient différents si on les incluait. Cette classification et ces contours ne sont pas une référence juridique.
 
@@ -61,7 +61,7 @@ Les limites départementales sont issues des [contours administratifs Etalab 202
 
 ## English: which foreign country is closest?
 
-These maps revisit the [2020 article](https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html). For each location in metropolitan France, Germany, Italy and the mapped part of the Iberian Peninsula, the colour identifies the **nearest foreign country**, measured over the Earth's surface, including across water. It does not indicate which country owns the coloured land, nor a road distance.
+For each location in metropolitan France, Germany, Italy and the mapped part of the Iberian Peninsula, the colour identifies the **nearest foreign country**, measured over the Earth's surface, including across water. It does not indicate which country owns the coloured land, nor a road distance.
 
 In France, Spain is closest for approximately **26.2%** of the mapped area, Switzerland for **22.6%**, the United Kingdom for **16.8%** and Belgium for **16.6%**. In Germany, Czechia leads with **24.3%**. In Italy, France leads with **17.8%**, followed by Switzerland (**16.5%**), Vatican City (**15.2%**) and San Marino (**14.2%**).
 

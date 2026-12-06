@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#pourquoi-la-république-dominicaine" id="toc-pourquoi-la-république-dominicaine" class="nav-link active" data-scroll-target="#pourquoi-la-république-dominicaine">Pourquoi la République dominicaine ?</a></li>
   <li><a href="#tourner-sur-soi-même-à-paris" id="toc-tourner-sur-soi-même-à-paris" class="nav-link" data-scroll-target="#tourner-sur-soi-même-à-paris">Tourner sur soi-même à Paris</a></li>
@@ -154,24 +154,24 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
 <p>Depuis la tour Eiffel, on regarde <strong>plein ouest</strong>. Si notre regard pouvait suivre la surface de la Terre par-delà l’horizon, quel pays rencontrerait-il en premier, une fois la France ignorée ? Le Canada ? Les États-Unis ?</p>
-<p>Dans cette reprise de <a href="https://stockastats.blogspot.com/2020/06/vue-360.html">l’article de 2020</a>, la réponse est toujours surprenante : <strong>la République dominicaine</strong>, à environ <strong>7 100 km</strong> de la tour Eiffel le long de la trajectoire.</p>
+<p>Une trajectoire qui part <strong>plein ouest</strong> depuis la tour Eiffel puis suit un grand cercle rencontre d’abord <strong>la République dominicaine</strong>, à environ <strong>7 100 km</strong>.</p>
 <p>Il ne s’agit pas d’une véritable ligne de visée : impossible de voir si loin à cause de la courbure terrestre, sans même parler du relief ou de l’atmosphère. Nous imaginons une trajectoire qui <strong>suit la surface du globe</strong>.</p>
 <section id="pourquoi-la-république-dominicaine" class="level2">
 <h2 class="anchored" data-anchor-id="pourquoi-la-république-dominicaine">Pourquoi la République dominicaine ?</h2>
@@ -233,7 +233,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Depuis <strong>Ajaccio</strong>, l’Italie arrive en tête dans <strong>230 directions</strong>, soit environ <strong>64 %</strong>.</p>
-<p>Ces nombres comptent des directions échantillonnées tous les degrés : ils ne sont pas des mesures exactes de l’ouverture angulaire. Les coordonnées des villes ont été revues, notamment celles de la tour Eiffel ; les résultats peuvent donc différer de l’article de 2020, qui utilisait aussi des contours moins détaillés.</p>
+<p>Ces nombres comptent des directions échantillonnées tous les degrés : ils ne sont pas des mesures exactes de l’ouverture angulaire. Les coordonnées des villes, notamment celle de la tour Eiffel, sont des approximations ; les contours généralisés limitent aussi la précision.</p>
 </section>
 <section id="comment-est-fait-le-calcul" class="level2">
 <h2 class="anchored" data-anchor-id="comment-est-fait-le-calcul">Comment est fait le calcul ?</h2>
@@ -266,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -286,11 +286,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -367,7 +367,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -442,7 +442,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -470,7 +470,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -494,7 +494,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -534,7 +534,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -674,18 +674,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

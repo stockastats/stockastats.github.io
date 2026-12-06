@@ -1,16 +1,14 @@
 ---
 title: "Réchauffement climatique : du globe aux stations françaises"
 date: "2026-12-06"
-description: "Une mise à jour des températures mondiales et françaises avec NASA GISTEMP et les séries homogénéisées de Météo-France."
+description: "Tendances mondiales et françaises des températures : NASA GISTEMP et séries homogénéisées de Météo-France."
 categories: [climat, données, visualisation]
 lang: fr
 ---
 
 La température varie d'une année à l'autre, mais la question est celle de la
-tendance sur plusieurs décennies. Nous reprenons l'[article de 2019](
-https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html) avec
-des données actualisées, et séparons désormais clairement le résultat mondial
-de l'indicateur construit à partir des stations françaises.
+tendance sur plusieurs décennies. Nous comparons la série mondiale de la NASA
+à un indicateur exploratoire construit à partir des stations françaises.
 
 ## Une tendance mondiale mesurée par la NASA
 
@@ -78,16 +76,15 @@ les prolongements non homogénéisés marqués `Q_HOM = 0` sont exclus.
 
 Sources : [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/) ;
 [Météo-France, Longues Séries Homogénéisées](https://www.data.gouv.fr/datasets/donnees-changement-climatique-lsh-longues-series-homogeneisees),
-publiées sous [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). La version consultée du jeu de données a été mise à jour le 9 juillet 2026.
+publiées sous [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
 
-[Code R, tests et résultats agrégés](https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique) · [Données mondiales](monde-annuel.csv) · [Indice des stations françaises](france-annuel.csv) · [Article original de 2019](https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html).
+[Code R, tests et résultats agrégés](https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique) · [Données mondiales](monde-annuel.csv) · [Indice des stations françaises](france-annuel.csv).
 
 ---
 
 ## English: global warming and French weather stations
 
-This update to the [2019 article](https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html)
-compares NASA's global land-ocean temperature anomalies with an exploratory
+This analysis compares NASA's global land-ocean temperature anomalies with an exploratory
 index built from Météo-France's homogenized station series. Both are centred on
 the 1991-2020 average; the red curve is an 11-year centred moving average.
 The global anomaly averages +0.40 °C for 2016-2025, relative to 1991-2020.

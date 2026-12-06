@@ -7,7 +7,7 @@ categories: [cartographie, géographie, visualisation]
 
 Depuis la tour Eiffel, on regarde **plein ouest**. Si notre regard pouvait suivre la surface de la Terre par-delà l'horizon, quel pays rencontrerait-il en premier, une fois la France ignorée ? Le Canada ? Les États-Unis ?
 
-Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/06/vue-360.html), la réponse est toujours surprenante : **la République dominicaine**, à environ **7 100 km** de la tour Eiffel le long de la trajectoire.
+Une trajectoire qui part **plein ouest** depuis la tour Eiffel puis suit un grand cercle rencontre d'abord **la République dominicaine**, à environ **7 100 km**.
 
 Il ne s'agit pas d'une véritable ligne de visée : impossible de voir si loin à cause de la courbure terrestre, sans même parler du relief ou de l'atmosphère. Nous imaginons une trajectoire qui **suit la surface du globe**.
 
@@ -51,7 +51,7 @@ Depuis **Strasbourg**, l'Allemagne est première dans **241 directions**, soit e
 
 Depuis **Ajaccio**, l'Italie arrive en tête dans **230 directions**, soit environ **64 %**.
 
-Ces nombres comptent des directions échantillonnées tous les degrés : ils ne sont pas des mesures exactes de l'ouverture angulaire. Les coordonnées des villes ont été revues, notamment celles de la tour Eiffel ; les résultats peuvent donc différer de l'article de 2020, qui utilisait aussi des contours moins détaillés.
+Ces nombres comptent des directions échantillonnées tous les degrés : ils ne sont pas des mesures exactes de l'ouverture angulaire. Les coordonnées des villes, notamment celle de la tour Eiffel, sont des approximations ; les contours généralisés limitent aussi la précision.
 
 ## Comment est fait le calcul ?
 

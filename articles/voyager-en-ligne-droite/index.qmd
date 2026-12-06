@@ -7,7 +7,7 @@ categories: [cartographie, géographie, visualisation]
 
 Imaginons un tour du monde sans routes, sans bateaux et sans obstacles : combien de pays pourrait-on rencontrer en suivant une ligne ? La question semble simple, jusqu'à ce qu'on se rappelle que la Terre est ronde et qu'une ligne droite sur une carte n'est pas forcément un trajet « droit » sur le globe.
 
-Cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html) utilise des contours actualisés et compare **parallèles, méridiens et grands cercles**.
+Nous comparons trois trajectoires à la surface du globe : **parallèles, méridiens et grands cercles**.
 
 ## D'abord, que compte-t-on ?
 
@@ -20,8 +20,6 @@ Il ne s'agit donc pas d'un classement des seuls États souverains. Par exemple, 
 ![Carte du monde avec le parallèle de 11 degrés nord et les 27 pays et territoires qu'il rencontre.](parallele.png){.lightbox}
 
 Un parallèle relie les points de même latitude. Nous testons les latitudes tous les **0,1°** : parmi elles, le **11e parallèle nord** rencontre le plus d'entités, soit **27**. Il passe notamment par l'Amérique centrale, l'Afrique de l'Ouest et l'Asie du Sud-Est.
-
-L'article de 2020 trouvait déjà 11° nord, mais dénombrait 26 pays. Les contours, la résolution et les choix de périmètre peuvent changer le nombre : nos résultats ne sont pas directement comparables sans connaître exactement les données utilisées à l'époque.
 
 À 11° nord, le tour complet mesure environ **39 300 km** sur une sphère de rayon 6 371 km. Plus on se rapproche d'un pôle, plus les parallèles raccourcissent. À l'exception de l'équateur, ils ne sont pas des grands cercles.
 
@@ -51,7 +49,7 @@ Parmi les trajectoires que nous avons testées, celle-ci rencontre **36 pays et 
 
 Une ligne droite tracée à la règle dépend de la **projection** choisie. Sur une carte de Mercator, une trajectoire à cap constant — une *loxodromie* — apparaît droite, mais elle n'est généralement pas un grand cercle. À l'inverse, les grands cercles apparaissent droits sur une projection gnomonique, dans la zone qu'elle peut représenter.
 
-Une précision par rapport à l'article de 2020 : la projection gnomonique **ne conserve pas les distances**, même si elle représente les grands cercles par des droites ([Esri](https://desktop.arcgis.com/en/arcmap/latest/map/projections/gnomonic.htm)). Et sur le globe, la ligne reste une courbe à la surface, pas une droite passant à travers la Terre.
+La projection gnomonique **ne conserve pas les distances**, même si elle représente les grands cercles par des droites ([Esri](https://desktop.arcgis.com/en/arcmap/latest/map/projections/gnomonic.htm)). Et sur le globe, la ligne reste une courbe à la surface, pas une droite passant à travers la Terre.
 
 ## Sensibilité et méthode
 
@@ -72,7 +70,7 @@ Les contours proviennent de **Natural Earth 5.1.1**, domaine public ; la carte u
 
 ## English: how many countries can a straight route cross?
 
-This update to the [2020 article](https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html) compares latitude circles, meridians and great circles using [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 1:10m boundaries. The map counts distinct geographic **entities**, including territories and disputed areas, not just sovereign states. Antarctica is excluded.
+This article compares latitude circles, meridians and great circles using [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 1:10m boundaries. The map counts distinct geographic **entities**, including territories and disputed areas, not just sovereign states. Antarctica is excluded.
 
 Among parallels tested at 0.1° intervals, **11° north** meets 27 entities. The best complete meridian combines **22.5° east and 157.5° west**, meeting 28. Each entity is counted once even if the route crosses it more than once.
 

@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#des-bandes-de-population-comparable" id="toc-des-bandes-de-population-comparable" class="nav-link active" data-scroll-target="#des-bandes-de-population-comparable">Des bandes de population comparable</a></li>
   <li><a href="#toutes-les-régions-métropolitaines" id="toc-toutes-les-régions-métropolitaines" class="nav-link" data-scroll-target="#toutes-les-régions-métropolitaines">Toutes les régions métropolitaines</a></li>
@@ -159,23 +159,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Comment partager une région en plusieurs zones qui accueillent chacune à peu près le même nombre d’habitants ? Après avoir exploré la <a href="../repartition-populations-regionales/">concentration de la population régionale</a>, reprenons <a href="https://stockastats.blogspot.com/2019/05/decoupage-des-regions.html">l’expérience de 2019</a> : nous allons tester des découpages en bandes, puis quelques formes plus fantaisistes.</p>
+<p>Comment partager une région en plusieurs zones qui accueillent chacune à peu près le même nombre d’habitants ? Nous testons des découpages en bandes, puis quelques formes plus fantaisistes, à partir des populations communales.</p>
 <p>Ce sont des <strong>expériences géométriques</strong>, pas des propositions de circonscriptions électorales.</p>
 <section id="des-bandes-de-population-comparable" class="level2">
 <h2 class="anchored" data-anchor-id="des-bandes-de-population-comparable">Des bandes de population comparable</h2>
@@ -290,12 +290,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="données-et-code" class="level2">
 <h2 class="anchored" data-anchor-id="données-et-code">Données et code</h2>
-<p>Les cartes utilisent les <strong>populations municipales INSEE de 2020</strong>, dans les limites administratives du <strong>1er janvier 2022</strong>, et des contours 2022 généralisés à 100 mètres. Paris, Lyon et Marseille sont représentés par leurs arrondissements municipaux. Les distances sont calculées en Lambert-93 ; les régions ultramarines ne sont pas incluses. Le changement de données et de méthode empêche une comparaison directe avec les cartes de 2019.</p>
+<p>Les cartes utilisent les <strong>populations municipales INSEE de 2020</strong>, dans les limites administratives du <strong>1er janvier 2022</strong>, et des contours 2022 généralisés à 100 mètres. Paris, Lyon et Marseille sont représentés par leurs arrondissements municipaux. Les distances sont calculées en Lambert-93 ; les régions ultramarines ne sont pas incluses.</p>
 <ul>
 <li><a href="https://www.insee.fr/fr/statistiques/6683035">Populations légales INSEE 2020</a>.</li>
 <li><a href="https://www.data.gouv.fr/datasets/contours-administratifs">Contours administratifs data.gouv.fr</a>, issus notamment d’IGN Admin Express, licence <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</li>
 <li><a href="https://github.com/AAudes/Repartition_Region">Code R, données, résultats et cartes</a>.</li>
-<li><a href="https://stockastats.blogspot.com/2019/05/decoupage-des-regions.html">Article original de 2019</a>.</li>
 </ul>
 <hr>
 </section>
@@ -329,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -349,11 +348,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -430,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -505,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -533,7 +532,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -557,7 +556,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -597,7 +596,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -737,18 +736,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

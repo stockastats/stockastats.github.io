@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#équipements-retenus" id="toc-équipements-retenus" class="nav-link active" data-scroll-target="#équipements-retenus">573 équipements retenus</a></li>
   <li><a href="#les-arrondissements-les-mieux-dotés" id="toc-les-arrondissements-les-mieux-dotés" class="nav-link" data-scroll-target="#les-arrondissements-les-mieux-dotés">Les arrondissements les mieux dotés ?</a></li>
@@ -131,7 +131,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#les-bois-et-le-centre" id="toc-les-bois-et-le-centre" class="nav-link" data-scroll-target="#les-bois-et-le-centre">Les bois et le centre</a></li>
   </ul></li>
   <li><a href="#peut-on-se-fier-à-ces-temps" id="toc-peut-on-se-fier-à-ces-temps" class="nav-link" data-scroll-target="#peut-on-se-fier-à-ces-temps">Peut-on se fier à ces temps ?</a></li>
-  <li><a href="#et-par-rapport-à-2020" id="toc-et-par-rapport-à-2020" class="nav-link" data-scroll-target="#et-par-rapport-à-2020">Et par rapport à 2020 ?</a></li>
   <li><a href="#english-finding-public-toilets-in-paris" id="toc-english-finding-public-toilets-in-paris" class="nav-link" data-scroll-target="#english-finding-public-toilets-in-paris">English: finding public toilets in Paris</a></li>
   </ul>
 </nav>
@@ -158,23 +157,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une envie pressante ne prévient pas toujours. Dans <a href="https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html">l’article de 2020</a>, nous cartographiions déjà les toilettes parisiennes et tentions d’estimer le temps nécessaire pour les rejoindre. Reprenons l’exercice avec les données actuelles et un réseau de rues et de chemins issu d’OpenStreetMap.</p>
+<p>Une envie pressante ne prévient pas toujours. Nous cartographions les toilettes publiques recensées à Paris et estimons le temps nécessaire pour rejoindre l’équipement retenu le plus proche, à partir d’un réseau de rues et de chemins issu d’OpenStreetMap.</p>
 <p><strong>Attention : cette carte est une estimation statistique, pas un service d’itinéraires en temps réel.</strong> Les horaires, fermetures temporaires, obstacles et temps d’attente ne sont pas pris en compte.</p>
 <section id="équipements-retenus" class="level2">
 <h2 class="anchored" data-anchor-id="équipements-retenus">573 équipements retenus</h2>
@@ -220,22 +219,18 @@ ul.task-list li input[type="checkbox"] {
 <p>Pour vérifier l’effet de la taille des mailles, nous avons recommencé avec une grille de <strong>125 mètres</strong>. La part de surface estimée à moins de cinq minutes passe de <strong>48,4 % à 49,7 %</strong>. Ce test montre l’effet de l’échantillonnage ; il ne vérifie ni la qualité du réseau ni la disponibilité des toilettes.</p>
 <p>Le réseau est construit à partir des voies OpenStreetMap, en excluant notamment les autoroutes et certaines voies explicitement interdites ou privées. Il est <strong>simplifié</strong> : toutes les restrictions ne sont pas interprétées, et les voies retenues sont supposées praticables dans les deux sens. Les points sont raccordés au sommet de réseau le plus proche par une ligne droite, qui peut traverser un obstacle. Les équipements hors de Paris sont ignorés, même près des limites de la ville.</p>
 <p>Surtout, nous ne modélisons pas les horaires des parcs et des toilettes, les fermetures temporaires, les travaux, les escaliers, les files d’attente ou les vitesses de marche individuelles. Le fichier signale <strong>485 des 573 équipements retenus comme accessibles aux personnes à mobilité réduite</strong>, mais nous n’avons pas vérifié ce renseignement et notre réseau ne calcule pas d’itinéraires accessibles en fauteuil.</p>
-</section>
-<section id="et-par-rapport-à-2020" class="level2">
-<h2 class="anchored" data-anchor-id="et-par-rapport-à-2020">Et par rapport à 2020 ?</h2>
-<p>L’article d’origine utilisait <strong>644 points</strong> et une autre méthode de calcul des trajets. Les <strong>611 enregistrements</strong> du fichier actuel et notre sélection de <strong>573 équipements</strong> ne forment pas une comparaison à périmètre constant : les données, les catégories retenues et les méthodes diffèrent. On ne peut donc pas en déduire le nombre d’ouvertures ou de fermetures depuis 2020.</p>
 <p>Sources : <a href="https://opendata.paris.fr/explore/dataset/sanisettesparis/">Toilettes publiques</a> et <a href="https://opendata.paris.fr/explore/dataset/arrondissements/">arrondissements</a>, Ville de Paris / Paris Data ; réseau © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>, extrait <a href="https://download.bbbike.org/osm/bbbike/Paris/">BBBike Paris</a> du 28 novembre 2026. Données sous <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>.</p>
 <p><a href="https://github.com/AAudes/StockAStats/tree/main/toilettes-paris">Code et données figées</a> · <a href="arrondissements.csv">Densités par arrondissement</a> · <a href="repartition.csv">Répartition des surfaces</a> · <a href="sensibilite.csv">Sensibilité des grilles</a> · <a href="indicateurs.csv">Indicateurs</a>.</p>
 <hr>
 </section>
 <section id="english-finding-public-toilets-in-paris" class="level2">
 <h2 class="anchored" data-anchor-id="english-finding-public-toilets-in-paris">English: finding public toilets in Paris</h2>
-<p>This update to the <a href="https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html">2020 article</a> maps public toilets listed by the City of Paris and estimates walking times using a simplified OpenStreetMap network. It is <strong>not a real-time routing service</strong>.</p>
+<p>This article maps public toilets listed by the City of Paris and estimates walking times using a simplified OpenStreetMap network. It is <strong>not a real-time routing service</strong>.</p>
 <p>The city export downloaded on <strong>5 December 2026</strong> contains <strong>611 records</strong>. We retain <strong>573</strong> facilities listed as in service within Paris: 423 automated toilets, 144 WCs and six paid facilities. The ten urinals and 28 WCs listed as out of service are excluded. The city dataset does not necessarily include every publicly accessible toilet.</p>
 <p>The <strong>4th arrondissement</strong> has around <strong>13.1 facilities per km²</strong>, and the <strong>10th</strong> has <strong>12.8</strong>. The <strong>16th</strong> has <strong>1.8</strong> and the <strong>12th</strong> has <strong>2.6</strong>; the administrative areas include the large Bois de Boulogne and Bois de Vincennes.</p>
 <p>We route from one point in each fragment of a <strong>250-metre grid</strong> to the nearest selected facility, using an approximate street and path network and a walking speed of <strong>4 km/h</strong>. About <strong>48.4% of Paris’s area</strong> falls in fragments estimated at under five minutes; this is not a population-weighted proportion. About <strong>4.0%</strong> is not connected to a facility in our graph, which does not establish that no real path exists. Repeating the calculation with 125-metre cells gives <strong>49.7%</strong> under five minutes.</p>
 <p>The network simplifies pedestrian access and uses straight-line connections to nearby vertices. Opening hours, temporary closures, barriers, stairs, waiting times and accessible routes are not modelled. Facilities outside Paris are excluded. The city labels <strong>485 of the 573</strong> facilities as accessible to people with reduced mobility; we did not verify those labels.</p>
-<p>The original article counted 644 points using different data and methods, so the numbers cannot be interpreted as openings or closures over time. Sources: <a href="https://opendata.paris.fr/explore/dataset/sanisettesparis/">City of Paris</a> and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via <a href="https://download.bbbike.org/osm/bbbike/Paris/">BBBike</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. <a href="https://github.com/AAudes/StockAStats/tree/main/toilettes-paris">Code and frozen data</a> · <a href="repartition.csv">Results</a> · <a href="sensibilite.csv">Grid sensitivity</a>.</p>
+<p>Sources: <a href="https://opendata.paris.fr/explore/dataset/sanisettesparis/">City of Paris</a> and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via <a href="https://download.bbbike.org/osm/bbbike/Paris/">BBBike</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. <a href="https://github.com/AAudes/StockAStats/tree/main/toilettes-paris">Code and frozen data</a> · <a href="repartition.csv">Results</a> · <a href="sensibilite.csv">Grid sensitivity</a>.</p>
 
 
 </section>
@@ -252,7 +247,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -272,11 +267,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -353,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -428,7 +423,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -456,7 +451,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -480,7 +475,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -520,7 +515,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -660,18 +655,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

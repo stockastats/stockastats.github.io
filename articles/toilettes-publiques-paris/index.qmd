@@ -5,7 +5,7 @@ description: "Carte des toilettes publiques parisiennes et estimation des temps 
 categories: [cartographie, Paris, visualisation]
 ---
 
-Une envie pressante ne prévient pas toujours. Dans [l'article de 2020](https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html), nous cartographiions déjà les toilettes parisiennes et tentions d'estimer le temps nécessaire pour les rejoindre. Reprenons l'exercice avec les données actuelles et un réseau de rues et de chemins issu d'OpenStreetMap.
+Une envie pressante ne prévient pas toujours. Nous cartographions les toilettes publiques recensées à Paris et estimons le temps nécessaire pour rejoindre l'équipement retenu le plus proche, à partir d'un réseau de rues et de chemins issu d'OpenStreetMap.
 
 **Attention : cette carte est une estimation statistique, pas un service d'itinéraires en temps réel.** Les horaires, fermetures temporaires, obstacles et temps d'attente ne sont pas pris en compte.
 
@@ -49,10 +49,6 @@ Le réseau est construit à partir des voies OpenStreetMap, en excluant notammen
 
 Surtout, nous ne modélisons pas les horaires des parcs et des toilettes, les fermetures temporaires, les travaux, les escaliers, les files d'attente ou les vitesses de marche individuelles. Le fichier signale **485 des 573 équipements retenus comme accessibles aux personnes à mobilité réduite**, mais nous n'avons pas vérifié ce renseignement et notre réseau ne calcule pas d'itinéraires accessibles en fauteuil.
 
-## Et par rapport à 2020 ?
-
-L'article d'origine utilisait **644 points** et une autre méthode de calcul des trajets. Les **611 enregistrements** du fichier actuel et notre sélection de **573 équipements** ne forment pas une comparaison à périmètre constant : les données, les catégories retenues et les méthodes diffèrent. On ne peut donc pas en déduire le nombre d'ouvertures ou de fermetures depuis 2020.
-
 Sources : [Toilettes publiques](https://opendata.paris.fr/explore/dataset/sanisettesparis/) et [arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/), Ville de Paris / Paris Data ; réseau © [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright), extrait [BBBike Paris](https://download.bbbike.org/osm/bbbike/Paris/) du 28 novembre 2026. Données sous [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 [Code et données figées](https://github.com/AAudes/StockAStats/tree/main/toilettes-paris) · [Densités par arrondissement](arrondissements.csv) · [Répartition des surfaces](repartition.csv) · [Sensibilité des grilles](sensibilite.csv) · [Indicateurs](indicateurs.csv).
@@ -61,7 +57,7 @@ Sources : [Toilettes publiques](https://opendata.paris.fr/explore/dataset/sanise
 
 ## English: finding public toilets in Paris
 
-This update to the [2020 article](https://stockastats.blogspot.com/2020/04/carte-des-toilettes-publiques-de-paris.html) maps public toilets listed by the City of Paris and estimates walking times using a simplified OpenStreetMap network. It is **not a real-time routing service**.
+This article maps public toilets listed by the City of Paris and estimates walking times using a simplified OpenStreetMap network. It is **not a real-time routing service**.
 
 The city export downloaded on **5 December 2026** contains **611 records**. We retain **573** facilities listed as in service within Paris: 423 automated toilets, 144 WCs and six paid facilities. The ten urinals and 28 WCs listed as out of service are excluded. The city dataset does not necessarily include every publicly accessible toilet.
 
@@ -71,4 +67,4 @@ We route from one point in each fragment of a **250-metre grid** to the nearest 
 
 The network simplifies pedestrian access and uses straight-line connections to nearby vertices. Opening hours, temporary closures, barriers, stairs, waiting times and accessible routes are not modelled. Facilities outside Paris are excluded. The city labels **485 of the 573** facilities as accessible to people with reduced mobility; we did not verify those labels.
 
-The original article counted 644 points using different data and methods, so the numbers cannot be interpreted as openings or closures over time. Sources: [City of Paris](https://opendata.paris.fr/explore/dataset/sanisettesparis/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/Paris/), [ODbL](https://opendatacommons.org/licenses/odbl/). [Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/toilettes-paris) · [Results](repartition.csv) · [Grid sensitivity](sensibilite.csv).
+Sources: [City of Paris](https://opendata.paris.fr/explore/dataset/sanisettesparis/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike](https://download.bbbike.org/osm/bbbike/Paris/), [ODbL](https://opendatacommons.org/licenses/odbl/). [Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/toilettes-paris) · [Results](repartition.csv) · [Grid sensitivity](sensibilite.csv).

@@ -5,7 +5,7 @@ description: "Un million de grilles de Boggle simulées : scores théoriques, mo
 categories: [probabilités, jeux, simulation]
 ---
 
-Une grille de Boggle est parfois une mine de mots et parfois un désert de consonnes. Dans [l'article de 2020](https://stockastats.blogspot.com/2020/09/boggle.html), nous avions simulé un million de grilles pour explorer ces différences. Reprenons l'expérience avec un solveur retrouvé… ou plutôt reconstruit, et un lexique librement réutilisable.
+Une grille de Boggle est parfois une mine de mots et parfois un désert de consonnes. Nous simulons un million de grilles pour étudier les scores théoriques, avec un solveur R et un lexique librement réutilisable.
 
 **Le score présenté ici est théorique** : l'ordinateur trouve tous les mots de son lexique, sans limite de temps et sans adversaire. Dans une vraie partie, on dispose généralement de trois minutes et les mots trouvés par plusieurs joueurs sont éliminés.
 
@@ -21,7 +21,7 @@ Nous avons simulé **1 000 000 de grilles**. Il ne s'agit pas de tirer uniformé
 
 Nous utilisons **Lexique 3.83**, base lexicale du français de Boris New, Christophe Pallier et contributeurs. Nous ne conservons que les graphies constituées de lettres, puis retirons les accents et dédoublonnons les écritures. Il reste **115 331 graphies** de 3 à 17 lettres.
 
-Ce lexique contient notamment des formes fléchies ; ce n'est **pas l'Officiel du Scrabble** et il ne garantit pas qu'un mot serait accepté dans une partie donnée. L'article de 2020 utilisait l'ODS 5 ; le lexique et peut-être les dés ou la règle de la case Q diffèrent. Les résultats des deux articles ne sont donc **pas directement comparables**.
+Ce lexique contient notamment des formes fléchies ; ce n'est **pas l'Officiel du Scrabble** et il ne garantit pas qu'un mot serait accepté dans une partie donnée.
 
 ## Combien de points peut rapporter une grille ?
 
@@ -69,7 +69,7 @@ Source lexicale : [Lexique 3.83](https://www.lexique.org/databases/Lexique383/Le
 
 We simulated **one million 4×4 boards** using the international dice described on [Wikipedia](https://fr.wikipedia.org/wiki/Boggle). A word follows adjacent cells without reusing a cell; the **QU** face occupies one cell but counts as two letters. Each distinct word is scored once.
 
-Our word list contains **115,331 normalized spellings** from **Lexique 3.83**. It is not the official Scrabble dictionary used in the [2020 article](https://stockastats.blogspot.com/2020/09/boggle.html), and the dice or Q rule may also differ, so the results are not directly comparable. These are **theoretical scores**: the solver finds every listed word, with no time limit or competing players.
+Our word list contains **115,331 normalized spellings** from **Lexique 3.83**. It is not the official Scrabble dictionary. These are **theoretical scores**: the solver finds every listed word, with no time limit or competing players.
 
 The median score is **111 points**; the 10th and 90th percentiles are **41 and 260**. In **57.9%** of boards, the longest recognized word has seven or eight letters. There are **107 boards** with no recognized word. The best board in this sample scores **1,489**, with **511 distinct words**; it is not a proven global maximum.
 

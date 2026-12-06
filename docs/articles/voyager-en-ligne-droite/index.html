@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#dabord-que-compte-t-on" id="toc-dabord-que-compte-t-on" class="nav-link active" data-scroll-target="#dabord-que-compte-t-on">D’abord, que compte-t-on ?</a></li>
   <li><a href="#en-suivant-un-parallèle" id="toc-en-suivant-un-parallèle" class="nav-link" data-scroll-target="#en-suivant-un-parallèle">1. En suivant un parallèle</a></li>
@@ -156,24 +156,24 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
 <p>Imaginons un tour du monde sans routes, sans bateaux et sans obstacles : combien de pays pourrait-on rencontrer en suivant une ligne ? La question semble simple, jusqu’à ce qu’on se rappelle que la Terre est ronde et qu’une ligne droite sur une carte n’est pas forcément un trajet « droit » sur le globe.</p>
-<p>Cette reprise de <a href="https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html">l’article de 2020</a> utilise des contours actualisés et compare <strong>parallèles, méridiens et grands cercles</strong>.</p>
+<p>Nous comparons trois trajectoires à la surface du globe : <strong>parallèles, méridiens et grands cercles</strong>.</p>
 <section id="dabord-que-compte-t-on" class="level2">
 <h2 class="anchored" data-anchor-id="dabord-que-compte-t-on">D’abord, que compte-t-on ?</h2>
 <p>Nous utilisons les contours <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/">Natural Earth</a> à l’échelle 1:10 millions. Le jeu distingue des <strong>pays, territoires et entités disputées</strong> : chacun est compté séparément, une seule fois par trajet, même s’il est rencontré plusieurs fois. L’Antarctique est exclu du décompte.</p>
@@ -188,7 +188,6 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Un parallèle relie les points de même latitude. Nous testons les latitudes tous les <strong>0,1°</strong> : parmi elles, le <strong>11e parallèle nord</strong> rencontre le plus d’entités, soit <strong>27</strong>. Il passe notamment par l’Amérique centrale, l’Afrique de l’Ouest et l’Asie du Sud-Est.</p>
-<p>L’article de 2020 trouvait déjà 11° nord, mais dénombrait 26 pays. Les contours, la résolution et les choix de périmètre peuvent changer le nombre : nos résultats ne sont pas directement comparables sans connaître exactement les données utilisées à l’époque.</p>
 <p>À 11° nord, le tour complet mesure environ <strong>39 300 km</strong> sur une sphère de rayon 6 371 km. Plus on se rapproche d’un pôle, plus les parallèles raccourcissent. À l’exception de l’équateur, ils ne sont pas des grands cercles.</p>
 </section>
 <section id="en-passant-par-les-pôles" class="level2">
@@ -224,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="tout-droit-dépend-de-la-carte" class="level2">
 <h2 class="anchored" data-anchor-id="tout-droit-dépend-de-la-carte">« Tout droit » dépend de la carte</h2>
 <p>Une ligne droite tracée à la règle dépend de la <strong>projection</strong> choisie. Sur une carte de Mercator, une trajectoire à cap constant — une <em>loxodromie</em> — apparaît droite, mais elle n’est généralement pas un grand cercle. À l’inverse, les grands cercles apparaissent droits sur une projection gnomonique, dans la zone qu’elle peut représenter.</p>
-<p>Une précision par rapport à l’article de 2020 : la projection gnomonique <strong>ne conserve pas les distances</strong>, même si elle représente les grands cercles par des droites (<a href="https://desktop.arcgis.com/en/arcmap/latest/map/projections/gnomonic.htm">Esri</a>). Et sur le globe, la ligne reste une courbe à la surface, pas une droite passant à travers la Terre.</p>
+<p>La projection gnomonique <strong>ne conserve pas les distances</strong>, même si elle représente les grands cercles par des droites (<a href="https://desktop.arcgis.com/en/arcmap/latest/map/projections/gnomonic.htm">Esri</a>). Et sur le globe, la ligne reste une courbe à la surface, pas une droite passant à travers la Terre.</p>
 </section>
 <section id="sensibilité-et-méthode" class="level2">
 <h2 class="anchored" data-anchor-id="sensibilité-et-méthode">Sensibilité et méthode</h2>
@@ -260,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="english-how-many-countries-can-a-straight-route-cross" class="level2">
 <h2 class="anchored" data-anchor-id="english-how-many-countries-can-a-straight-route-cross">English: how many countries can a straight route cross?</h2>
-<p>This update to the <a href="https://stockastats.blogspot.com/2020/02/voyager-en-ligne-droite.html">2020 article</a> compares latitude circles, meridians and great circles using <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/">Natural Earth</a> 1:10m boundaries. The map counts distinct geographic <strong>entities</strong>, including territories and disputed areas, not just sovereign states. Antarctica is excluded.</p>
+<p>This article compares latitude circles, meridians and great circles using <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/">Natural Earth</a> 1:10m boundaries. The map counts distinct geographic <strong>entities</strong>, including territories and disputed areas, not just sovereign states. Antarctica is excluded.</p>
 <p>Among parallels tested at 0.1° intervals, <strong>11° north</strong> meets 27 entities. The best complete meridian combines <strong>22.5° east and 157.5° west</strong>, meeting 28. Each entity is counted once even if the route crosses it more than once.</p>
 <p>The diagonal great-circle example meets <strong>36 entities</strong>. Its equatorial crossing is 61° west and its initial bearing is 44° clockwise from north. This is the best result from a local refinement around the best point in a 5° grid, <strong>not a proven global maximum</strong>.</p>
 <p>On a spherical Earth, great circles are geodesics; except for the equator, parallels are not. A constant-bearing rhumb line appears straight on a Mercator map, while a great circle appears straight in a gnomonic projection. A gnomonic projection does <strong>not</strong> preserve distances.</p>
@@ -282,7 +281,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -302,11 +301,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -383,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -458,7 +457,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -486,7 +485,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -510,7 +509,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -550,7 +549,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -690,18 +689,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

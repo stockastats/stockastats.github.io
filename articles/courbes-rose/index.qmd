@@ -5,7 +5,7 @@ description: "Comment le rapport de deux entiers transforme une simple équation
 categories: [mathématiques, visualisation, code R]
 ---
 
-Une équation, deux coordonnées et des pétales à l'infini : les **courbes de Rose** sont de jolies figures mathématiques. Dans [l'article de 2019](https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html), nous avions fait varier le rapport de deux entiers. Reprenons l'idée avec une grille lisible et un tracé entièrement reproductible.
+Une équation, deux coordonnées et des pétales à l'infini : les **courbes de Rose** sont de jolies figures mathématiques. Nous faisons varier le rapport de deux entiers dans une grille de tracés entièrement reproductibles.
 
 ## D'une équation à une fleur
 
@@ -43,8 +43,8 @@ Les tests vérifient notamment que les coordonnées reviennent au point de dépa
 
 ## English: Rose curves
 
-Rose curves are defined in polar coordinates by $r=\cos(k\theta)$. Writing $k=n/d$ gives a family of closed curves with petals. This article recreates the 2019 experiment with all 36 numerator-denominator pairs from 1 to 6.
+Rose curves are defined in polar coordinates by $r=\cos(k\theta)$. Writing $k=n/d$ gives a family of closed curves with petals. We compare all 36 numerator-denominator pairs from 1 to 6.
 
 Equivalent fractions produce the same geometric shape, sometimes traced multiple times. For each pair, the animation runs $\theta$ from 0 to $2\pi d$, which returns both the angular position and the cosine factor to their starting values.
 
-The [R code and tests](https://github.com/AAudes/StockAStats/tree/main/courbes-rose) generate the comparison grid, coordinates and animation. [2019 article](https://stockastats.blogspot.com/2019/02/les-courbes-de-rose.html) · [Coordinates](courbes.csv).
+The [R code and tests](https://github.com/AAudes/StockAStats/tree/main/courbes-rose) generate the comparison grid, coordinates and animation. [Coordinates](courbes.csv).

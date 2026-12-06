@@ -210,7 +210,7 @@ window.Quarto = {
 </header>
 
 
-<p>Une chance sur 19 millions ou sur 140 millions ? Le Loto et l’EuroMillions proposent des jackpots très différents, mais aussi des chances de gagner très différentes. Reprenons <a href="https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html">l’article publié en 2021</a> avec un graphique reproductible et quelques précautions supplémentaires.</p>
+<p>Une chance sur 19 millions ou sur 140 millions ? Le Loto et l’EuroMillions proposent des jackpots très différents, mais aussi des chances de gagner très différentes. Nous comparons les probabilités des rangs et leurs gains observés, avec des précautions sur l’interprétation.</p>
 <p><strong>En bref :</strong> rapportés au coût moyen nécessaire pour atteindre leur rang, les petits gains et les jackpots remportés ressortent davantage que les gains intermédiaires. Dans cet échantillon historique, les points dessinent globalement un U irrégulier. Il ne s’agit pas d’une garantie pour les futurs tirages.</p>
 <section id="deux-grilles-deux-jeux" class="level2">
 <h2 class="anchored" data-anchor-id="deux-grilles-deux-jeux">Deux grilles, deux jeux</h2>
@@ -298,7 +298,6 @@ window.Quarto = {
 <p>Chaque point représente un rang de gain : plus il est à droite, plus le rang est rare ; plus il est haut, plus le gain médian est élevé. Les deux axes sont logarithmiques.</p>
 <p>Ce second graphique utilise les mêmes archives historiques, mais montre les <strong>médianes</strong> plutôt que les moyennes et exclut le jackpot. Les médianes sont conditionnées aux rapports positifs disponibles ; les rangs les plus rares disposent de moins d’observations.</p>
 <p>Dans cet échantillon, quatre numéros sans numéro Chance au Loto correspondent à environ <strong>1 chance sur 9 631</strong>, pour un gain médian brut de <strong>465 €</strong>. À l’EuroMillions, trois numéros et deux étoiles correspondent à environ <strong>1 chance sur 14 125</strong>, pour <strong>61,50 €</strong> de gain médian. Ces rangs ne sont pas exactement aussi rares et leurs gains varient selon le tirage : c’est une comparaison illustrative, pas une promesse de gain.</p>
-<p>L’article de 2021 omettait par ailleurs le 13e rang EuroMillions : <strong>2 numéros sans étoile</strong>, environ une chance sur 22. Il est inclus ici.</p>
 </section>
 <section id="comment-calculer-les-probabilités" class="level2">
 <h2 class="anchored" data-anchor-id="comment-calculer-les-probabilités">Comment calculer les probabilités ?</h2>
@@ -323,7 +322,6 @@ P(k)=\frac{\binom{m}{k}\binom{N-m}{m-k}}{\binom{N}{m}}.
 <section id="sources-et-code" class="level2">
 <h2 class="anchored" data-anchor-id="sources-et-code">Sources et code</h2>
 <ul>
-<li><a href="https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html">Article original, 5 juin 2021</a>.</li>
 <li>Archives de tirages FDJ : <a href="https://www.fdj.fr/jeux-de-tirage/loto/historique">Loto</a> et <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique">EuroMillions</a>, incluses dans le <a href="https://github.com/AAudes/Loto_Euromillions">dépôt de code</a> ; voir <code>comparaison_2021.R</code> et <code>comparaison_periodes.R</code>.</li>
 <li><a href="https://www.touslesresultats.com/euromillions/histoire-de-leuromillions-20-ans-devolution-depuis-2004-5891.html">Historique des changements de l’EuroMillions</a> et <a href="https://www.touslesresultats.com/loto/histoire-du-loto-francais-50-ans-devolution-depuis-1976-5875.html">historique du Loto</a>.</li>
 <li>Présentation FDJ des chances au <a href="https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-loto-120326">Loto</a> et à l’<a href="https://www.fdj.fr/mag/questions/article-quelles-les-chances-de-gagner-euromillions-020326">EuroMillions</a>.</li>
@@ -334,7 +332,7 @@ P(k)=\frac{\binom{m}{k}\binom{N-m}{m-k}}{\binom{N}{m}}.
 <h1>English version</h1>
 <section id="loto-or-euromillions-odds-and-payouts" class="level2">
 <h2 class="anchored" data-anchor-id="loto-or-euromillions-odds-and-payouts">Loto or EuroMillions: odds and payouts</h2>
-<p>How does a prize compare with the average cost of reaching its tier? In this historical sample, frequent small prizes and won jackpots stand out relative to intermediate prizes, forming an approximately U-shaped pattern. This revisits the <a href="https://stockastats.blogspot.com/2021/06/il-est-plus-rentable-de-jouer-au-loto.html">2021 article</a>; it is not a prediction of future returns.</p>
+<p>How does a prize compare with the average cost of reaching its tier? In this historical sample, frequent small prizes and won jackpots stand out relative to intermediate prizes, forming an approximately U-shaped pattern. This is not a prediction of future returns.</p>
 <p>Loto uses 5 numbers from 49 and one Chance number from 10; EuroMillions uses 5 numbers from 50 and two stars from 12. The French Loto jackpot is about <strong>7.3 times more likely per ticket</strong>: 1 in 19,068,840 versus 1 in 139,838,160. Standard French tickets cost €2.20 and €2.50 respectively. Promotional codes and optional games are excluded. The probability of any prize on the main draw is roughly <strong>1 in 6</strong> for Loto and <strong>1 in 13</strong> for EuroMillions; a gross prize may be no greater than the ticket price.</p>
 </section>
 <section id="payout-relative-to-the-expected-cost" class="level2">
@@ -384,7 +382,7 @@ P(k)=\frac{\binom{m}{k}\binom{N-m}{m-k}}{\binom{N}{m}}.
 </figure>
 </div>
 <p>Each dot is a prize tier. Both axes are logarithmic. The sample comprises 209 Loto draws from 5 February 2020 to 5 June 2021 and 140 EuroMillions draws from 4 February 2020 to 4 June 2021; these are historical, not current, payouts.</p>
-<p>This second chart uses medians rather than means and excludes the jackpot. Summaries are conditional on positive reported payouts and rare tiers have fewer observations. In this sample, four numbers without the Chance number at Loto had odds of approximately <strong>1 in 9,631</strong> and a median gross payout of <strong>€465</strong>. Three numbers and two stars at EuroMillions had odds of <strong>1 in 14,125</strong> and a median of <strong>€61.50</strong>. The odds are not identical and payouts vary. The original article omitted EuroMillions’ 13th tier, two numbers without a star; it is included here.</p>
+<p>This second chart uses medians rather than means and excludes the jackpot. Summaries are conditional on positive reported payouts and rare tiers have fewer observations. In this sample, four numbers without the Chance number at Loto had odds of approximately <strong>1 in 9,631</strong> and a median gross payout of <strong>€465</strong>. Three numbers and two stars at EuroMillions had odds of <strong>1 in 14,125</strong> and a median of <strong>€61.50</strong>. The odds are not identical and payouts vary.</p>
 </section>
 <section id="the-calculation" class="level2">
 <h2 class="anchored" data-anchor-id="the-calculation">The calculation</h2>
@@ -830,18 +828,18 @@ P(k)=\frac{\binom{m}{k}\binom{N-m}{m-k}}{\binom{N}{m}}.
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

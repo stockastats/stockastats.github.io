@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Une mise à jour des températures mondiales et françaises avec NASA GISTEMP et les séries homogénéisées de Météo-France.">
+<meta name="description" content="Tendances mondiales et françaises des températures : NASA GISTEMP et séries homogénéisées de Météo-France.">
 
 <title>Réchauffement climatique : du globe aux stations françaises – StockaStats</title>
 <style>
@@ -146,7 +146,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Une mise à jour des températures mondiales et françaises avec NASA GISTEMP et les séries homogénéisées de Météo-France.
+    Tendances mondiales et françaises des températures : NASA GISTEMP et séries homogénéisées de Météo-France.
   </div>
 </div>
 
@@ -169,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>La température varie d’une année à l’autre, mais la question est celle de la tendance sur plusieurs décennies. Nous reprenons l’<a href="https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html">article de 2019</a> avec des données actualisées, et séparons désormais clairement le résultat mondial de l’indicateur construit à partir des stations françaises.</p>
+<p>La température varie d’une année à l’autre, mais la question est celle de la tendance sur plusieurs décennies. Nous comparons la série mondiale de la NASA à un indicateur exploratoire construit à partir des stations françaises.</p>
 <section id="une-tendance-mondiale-mesurée-par-la-nasa" class="level2">
 <h2 class="anchored" data-anchor-id="une-tendance-mondiale-mesurée-par-la-nasa">Une tendance mondiale mesurée par la NASA</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -200,13 +200,13 @@ ul.task-list li input[type="checkbox"] {
 <section id="méthode-et-sources" class="level2">
 <h2 class="anchored" data-anchor-id="méthode-et-sources">Méthode et sources</h2>
 <p>Les températures mensuelles minimales et maximales sont appariées par station. Nous gardons les lignes marquées <code>Q_HOM = 1</code>, écartons les années ayant moins de dix mois appariés, calculons une normale 1991-2020 pour chaque station, puis agrégeons les anomalies par mailles de 1°. Une maille reçoit un poids proportionnel au cosinus de sa latitude. Le graphique mondial reprend les moyennes mensuelles GISTEMP ; les deux séries sont recentrées sur 1991-2020. Dans les fichiers de station, <code>Q_HOM = 1</code> marque la période homogénéisée ; les prolongements non homogénéisés marqués <code>Q_HOM = 0</code> sont exclus.</p>
-<p>Sources : <a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP v4</a> ; <a href="https://www.data.gouv.fr/datasets/donnees-changement-climatique-lsh-longues-series-homogeneisees">Météo-France, Longues Séries Homogénéisées</a>, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte / Open Licence 2.0</a>. La version consultée du jeu de données a été mise à jour le 9 juillet 2026.</p>
-<p><a href="https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique">Code R, tests et résultats agrégés</a> · <a href="monde-annuel.csv">Données mondiales</a> · <a href="france-annuel.csv">Indice des stations françaises</a> · <a href="https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html">Article original de 2019</a>.</p>
+<p>Sources : <a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP v4</a> ; <a href="https://www.data.gouv.fr/datasets/donnees-changement-climatique-lsh-longues-series-homogeneisees">Météo-France, Longues Séries Homogénéisées</a>, publiées sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte / Open Licence 2.0</a>.</p>
+<p><a href="https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique">Code R, tests et résultats agrégés</a> · <a href="monde-annuel.csv">Données mondiales</a> · <a href="france-annuel.csv">Indice des stations françaises</a>.</p>
 <hr>
 </section>
 <section id="english-global-warming-and-french-weather-stations" class="level2">
 <h2 class="anchored" data-anchor-id="english-global-warming-and-french-weather-stations">English: global warming and French weather stations</h2>
-<p>This update to the <a href="https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html">2019 article</a> compares NASA’s global land-ocean temperature anomalies with an exploratory index built from Météo-France’s homogenized station series. Both are centred on the 1991-2020 average; the red curve is an 11-year centred moving average. The global anomaly averages +0.40 °C for 2016-2025, relative to 1991-2020.</p>
+<p>This analysis compares NASA’s global land-ocean temperature anomalies with an exploratory index built from Météo-France’s homogenized station series. Both are centred on the 1991-2020 average; the red curve is an 11-year centred moving average. The global anomaly averages +0.40 °C for 2016-2025, relative to 1991-2020.</p>
 <p>For metropolitan France, we pair monthly minimum and maximum temperatures, keep observations marked <code>Q_HOM = 1</code>, require at least ten paired months per year, and calculate each station’s anomaly against its own 1991-2020 normal. We average station anomalies within 1-degree cells, apply an approximate area-weight based on latitude, and omit years with less than 75% cell coverage. This is an exploratory station-network index, not France’s official national temperature indicator. The retained LSH data in this analysis run through 2022. Its mean anomaly increases from −1.27 °C in 1965-1974 to +0.58 °C in 2013-2022 (+1.85 °C between those periods), relative to 1991-2020. In its <a href="https://meteofrance.com/changement-climatique/comment-le-climat-de-la-france-a-t-il-evolue-depuis-1900">December 3, 2026 summary</a>, Météo-France estimates that France has warmed by about 2.2 °C since 1900, including 1.9 °C attributable to climate change; this uses a separate national series and methodology.</p>
 <p>NASA GISTEMP v4 provides the global land-ocean series from 1880 onward; only complete calendar years are included. Temperature observations describe the trend; attributing its causes requires separate analysis.</p>
 <p><a href="https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique">R code, tests and aggregated results</a> · <a href="monde-annuel.csv">Global data</a> · <a href="france-annuel.csv">French station index</a>.</p>

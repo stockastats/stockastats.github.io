@@ -9,26 +9,23 @@ lang: fr
 Un clignotant peut-il inciter le conducteur qui suit à signaler lui aussi son
 changement de direction ? En 2020, j'ai tenté de le mesurer à un carrefour que
 je fréquentais chaque matin. Les observations étaient les miennes ; il ne
-reste aujourd'hui que le tableau récapitulatif publié à l'époque.
+reste aujourd'hui que des effectifs agrégés, avec 100 observations dans
+chacune des deux conditions.
 
 ## Une expérience de terrain
 
-Le protocole décrit dans [l'article original d'avril 2020](
-https://stockastats.blogspot.com/2020/04/votre-conduite-influence-t-elle-les.html)
-consistait à alterner aléatoirement les jours où j'actionnais mon clignotant et
+Le protocole consistait à alterner aléatoirement les jours où j'actionnais mon clignotant et
 ceux où je ne l'actionnais pas, puis à noter si le véhicule derrière moi
 l'utilisait à son tour. Le carrefour avait été choisi parce que le clignotant y
 était souvent omis par les conducteurs.
 
-L'expérience a duré plus d'un an et demi. Le billet indique 100 observations
-dans chacune des deux conditions, après exclusions. Comme les observations
-individuelles ont été perdues, nous ne pouvons plus vérifier leur ordre, les
-dates, ni le détail des exclusions.
+L'expérience a duré plus d'un an et demi. Les observations individuelles ne sont plus disponibles : nous ne pouvons donc
+pas vérifier leur ordre, les dates ni le détail des exclusions.
 
 ![Schéma de principe du carrefour en T : la route principale est au vert dans la première phase ; dans la seconde, la voie latérale est au vert et le véhicule orange tourne à gauche devant le véhicule suiveur bleu.](schema-carrefour.png){.lightbox}
 
-Le schéma résume le fonctionnement décrit dans le billet ; il ne prétend pas
-reconstituer exactement la géométrie du carrefour.
+Le schéma illustre le protocole ; il ne prétend pas reconstituer exactement la
+géométrie du carrefour.
 
 ![Taux d'utilisation du clignotant par le véhicule suiveur selon que le véhicule précédent l'a utilisé ou non. Les barres verticales montrent les intervalles binomiaux exacts à 95 %.](taux-clignotant.png){.lightbox}
 
@@ -45,11 +42,9 @@ de **16 points de pourcentage**. L'intervalle de confiance bilatéral à 95 % de
 cette différence va d'environ **2,4 à 29,6 points**.
 
 Le test bilatéral de comparaison des proportions donne
-**χ²(1) = 5,19 ; p = 0,023**. La p-value **0,011** rapportée dans l'article
-original correspond au test unilatéral dans le sens attendu — une hausse du
-taux lorsque le conducteur précédent signale. Cette version unilatérale n'est
-justifiée que si le sens de l'hypothèse avait été fixé avant d'observer les
-résultats ; le billet ne le précise pas complètement.
+**χ²(1) = 5,19 ; p = 0,023**. Un test unilatéral dans le sens attendu donnerait
+**p = 0,011** ; il n'est pertinent que si le sens de l'hypothèse avait été fixé
+avant d'observer les résultats.
 
 Les données sont compatibles avec un effet positif dans ce contexte, mais ne
 permettent pas d'affirmer que 30 % des conducteurs auraient été « influencés » :
@@ -58,28 +53,26 @@ le tableau ne suit pas les mêmes personnes dans les deux conditions.
 ## Une conclusion à limiter à ce carrefour
 
 Il s'agit d'une expérience personnelle, menée à **un seul carrefour**, à une
-heure et dans un contexte de circulation particuliers. La description initiale
-évoque une alternance aléatoire, mais sans les lignes de données il est
-impossible de contrôler la randomisation, les exclusions ou d'éventuels effets
-du jour et de la circulation. Le calcul statistique suppose aussi que les
+heure et dans un contexte de circulation particuliers. Le protocole prévoit une alternance aléatoire, mais sans les lignes de données
+il est impossible de contrôler la randomisation, les exclusions ou d'éventuels
+effets du jour et de la circulation. Le calcul statistique suppose aussi que les
 observations sont indépendantes.
 
-Cette réanalyse porte uniquement sur les effectifs agrégés publiés ; elle ne
-permet pas de reprendre les analyses de puissance ni de tester d'autres
-explications. Elle ne constitue pas un résultat généralisable à tous les
+Cette analyse porte uniquement sur des effectifs agrégés ; elle ne permet pas
+d'évaluer la puissance statistique ni de tester d'autres explications. Elle ne
+constitue pas un résultat généralisable à tous les
 carrefours. Et surtout, il ne faut pas reproduire le protocole en détournant
 son attention de la conduite ou en négligeant un clignotant nécessaire.
 
 ## Données et méthode
 
-Les comptes proviennent du tableau de l'article original. Le test bilatéral
-compare les deux proportions sans correction de continuité ; les intervalles
+Les comptes analysés sont les effectifs agrégés du tableau ci-dessus. Le test
+bilatéral compare les deux proportions sans correction de continuité ; les intervalles
 des proportions sont binomiaux exacts et l'intervalle de la différence est
 celui du test de proportions. Les calculs peuvent être reproduits avec le
 [code R et les tests](https://github.com/AAudes/StockAStats/tree/main/conduite-clignotant).
 
-Sources : [article de 2020](https://stockastats.blogspot.com/2020/04/votre-conduite-influence-t-elle-les.html) ·
-[tableau agrégé](tableau-2x2.csv) · [taux et intervalles](frequences.csv) ·
+Sources : [tableau agrégé](tableau-2x2.csv) · [taux et intervalles](frequences.csv) ·
 [comparaison des proportions](effet.csv).
 
 ---
@@ -87,24 +80,24 @@ Sources : [article de 2020](https://stockastats.blogspot.com/2020/04/votre-condu
 ## English: can your driving influence other drivers?
 
 In 2020, I recorded whether the driver behind me used a turn signal after I
-did—or did not—use mine at a particular intersection. The original post reports
-100 observations in each condition, but the individual records are no longer
-available. This is therefore a retrospective reanalysis of the published
-2-by-2 table, not a reconstruction of the raw experiment.
+did—or did not—use mine at a particular intersection. The available data are
+aggregated into 100 observations per condition; the individual records are no
+longer available. This is a retrospective analysis of aggregate counts, not a
+reconstruction of the raw experiment.
 
 The following driver signalled in **48%** of cases when I did not signal and
 **64%** when I did, a difference of **16 percentage points**. The two-sided
 test gives **χ²(1) = 5.19; p = 0.023**, with a 95% confidence interval for the
-difference of approximately **2.4 to 29.6 points**. The original post's
-**p = 0.011** matches a one-sided test in the expected direction; that choice
-is appropriate only if the direction was specified before seeing the results.
+difference of approximately **2.4 to 29.6 points**. A one-sided test in the
+expected direction gives **p = 0.011**; it is appropriate only if the
+direction was specified before seeing the results.
 
-The result is specific to one intersection and relies on the original
-protocol's assumptions. Without the raw observations, we cannot audit the
+The result is specific to one intersection and relies on the protocol's
+assumptions. Without the raw observations, we cannot audit the
 randomization, exclusions, dates, or dependence between observations. It does
 not show that the same drivers changed their behaviour, nor that the result
 generalizes to other roads. This is a retrospective analysis, not a
 recommendation to repeat the experiment or compromise road safety.
 
 [R code, tests and aggregated data](https://github.com/AAudes/StockAStats/tree/main/conduite-clignotant) ·
-[Original 2020 article](https://stockastats.blogspot.com/2020/04/votre-conduite-influence-t-elle-les.html).
+[Aggregated counts](tableau-2x2.csv) · [Proportions and intervals](frequences.csv).

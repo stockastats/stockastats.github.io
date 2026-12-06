@@ -5,7 +5,7 @@ description: "De 1958 à aujourd'hui, les décennies de naissance des députés 
 categories: [histoire, visualisation, statistiques]
 ---
 
-Comment les générations se succèdent-elles à l'Assemblée nationale ? Dans [l'article de 2021](https://stockastats.blogspot.com/2021/03/quelles-generations-de-deputes-ont.html), nous explorions cette question à partir des dates de naissance des députés de la Ve République. Cette nouvelle version prolonge la série jusqu'à la **XVIIe législature**, encore en cours au 5 décembre 2026.
+Comment les générations se succèdent-elles à l'Assemblée nationale ? Nous étudions les dates de naissance des députés de la Ve République, de la **Ire à la XVIIe législature**, cette dernière étant encore en cours au 5 décembre 2026.
 
 Plutôt que d'attribuer à chacun une étiquette comme « baby-boomer » ou « génération X », nous regroupons ici les naissances par **décennie**. Les frontières entre générations sociologiques sont discutables ; ces intervalles de dix ans sont simplement un découpage lisible.
 
@@ -47,7 +47,7 @@ Enfin, une décennie de naissance n'est pas une opinion politique. Ces graphique
 
 ## English: generations in the French National Assembly
 
-This update to the [2021 article](https://stockastats.blogspot.com/2021/03/quelles-generations-de-deputes-ont.html) groups members of the French National Assembly by **birth decade** across the 17 legislatures of the Fifth Republic. Decades are a descriptive choice, not a claim that sociological generations have precise boundaries.
+This article groups members of the French National Assembly by **birth decade** across the 17 legislatures of the Fifth Republic. Decades are a descriptive choice, not a claim that sociological generations have precise boundaries.
 
 Each person is counted once per legislature in which they served, including replacements, regardless of the length of service. The 17th legislature is ongoing: as of **5 December 2026**, the data include 657 people who had served since 2024, not 657 simultaneous seats. About 28% were born in the 1960s, 26% in the 1970s, 22% in the 1980s and 12% in the 1990s.
 

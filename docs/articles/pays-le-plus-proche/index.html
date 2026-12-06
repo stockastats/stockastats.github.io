@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#comment-lire-les-cartes" id="toc-comment-lire-les-cartes" class="nav-link active" data-scroll-target="#comment-lire-les-cartes">Comment lire les cartes ?</a></li>
   <li><a href="#france-lespagne-et-la-suisse-en-tête" id="toc-france-lespagne-et-la-suisse-en-tête" class="nav-link" data-scroll-target="#france-lespagne-et-la-suisse-en-tête">France : l’Espagne et la Suisse en tête</a></li>
@@ -156,24 +156,24 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
 <p>Depuis Paris, quel pays étranger est le plus proche à vol d’oiseau ? Et depuis Brest ou Marseille ? La réponse ne dépend pas seulement des frontières terrestres : on peut aussi traverser la mer.</p>
-<p>Dans cette reprise de <a href="https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html">l’article de 2020</a>, nous découpons la France métropolitaine, l’Allemagne, l’Italie et la péninsule Ibérique selon le pays étranger le plus proche. Cette question est différente de celle de <a href="../vue-360/">Vue à 360°</a> : ici, nous cherchons la <strong>plus courte distance</strong>, quelle que soit la direction.</p>
+<p>Nous découpons la France métropolitaine, l’Allemagne, l’Italie et la péninsule Ibérique selon le pays étranger le plus proche. Cette question est différente de celle de <a href="../vue-360/">Vue à 360°</a> : ici, nous cherchons la <strong>plus courte distance</strong>, quelle que soit la direction.</p>
 <section id="comment-lire-les-cartes" class="level2">
 <h2 class="anchored" data-anchor-id="comment-lire-les-cartes">Comment lire les cartes ?</h2>
 <p>Chaque couleur désigne le pays étranger dont le <strong>territoire</strong> est le plus proche, pas celui auquel appartient la zone coloriée. Ainsi, en France, la zone « Suisse » regroupe les endroits français plus proches de la Suisse que de tout autre pays considéré. Sur la carte ibérique, la zone orange du Portugal signifie que son voisin le plus proche est l’Espagne.</p>
@@ -225,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="méthode-et-limites" class="level2">
 <h2 class="anchored" data-anchor-id="méthode-et-limites">Méthode et limites</h2>
 <p>Nous utilisons les contours <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/">Natural Earth « Admin 0 Countries » à l’échelle 1:10 millions</a>. Pour chaque pays étudié, nous plaçons une <strong>grille de 2 km</strong> dans une projection équivalente, puis recherchons pour chaque centre situé sur son territoire le polygone étranger le plus proche, à l’aide du moteur sphérique <code>s2</code>. La part des centres attribués à chaque pays donne une <strong>estimation de part de surface</strong>, pas de population.</p>
-<p>Les résultats dépendent de la grille, des contours généralisés et des pays retenus : les limites entre couleurs restent approximatives, et de très petites îles peuvent ne contenir aucun centre. Les pourcentages ne sont pas directement comparables à ceux de l’article de 2020, qui utilisait d’autres données et une autre grille.</p>
+<p>Les résultats dépendent de la grille, des contours généralisés et des pays retenus : les limites entre couleurs restent approximatives, et de très petites îles peuvent ne contenir aucun centre.</p>
 <p>Pour définir les pays candidats, nous retenons les entités que Natural Earth associe à une souveraineté de même nom. Les micro-États comme Andorre, Monaco, Saint-Marin et le Vatican sont inclus. En revanche, les dépendances distinctes comme <strong>Jersey, Guernesey et Gibraltar</strong> sont exclues, sans être réattribuées à leur État de rattachement. Les résultats près de ces territoires seraient différents si on les incluait. Cette classification et ces contours ne sont pas une référence juridique.</p>
 <p>Les limites départementales sont issues des <a href="https://www.data.gouv.fr/datasets/contours-administratifs/">contours administratifs Etalab 2022</a>, source IGN Admin Express, licence ODbL ; elles servent uniquement à se repérer.</p>
 <p><a href="https://github.com/AAudes/Vue_360/tree/main/pays_proche">Code et données sur GitHub</a> (dépôt privé) · <a href="resultats.csv">Résultats détaillés</a>.</p>
@@ -233,7 +233,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="english-which-foreign-country-is-closest" class="level2">
 <h2 class="anchored" data-anchor-id="english-which-foreign-country-is-closest">English: which foreign country is closest?</h2>
-<p>These maps revisit the <a href="https://stockastats.blogspot.com/2020/07/le-pays-le-plus-proche-de-chez-vous.html">2020 article</a>. For each location in metropolitan France, Germany, Italy and the mapped part of the Iberian Peninsula, the colour identifies the <strong>nearest foreign country</strong>, measured over the Earth’s surface, including across water. It does not indicate which country owns the coloured land, nor a road distance.</p>
+<p>For each location in metropolitan France, Germany, Italy and the mapped part of the Iberian Peninsula, the colour identifies the <strong>nearest foreign country</strong>, measured over the Earth’s surface, including across water. It does not indicate which country owns the coloured land, nor a road distance.</p>
 <p>In France, Spain is closest for approximately <strong>26.2%</strong> of the mapped area, Switzerland for <strong>22.6%</strong>, the United Kingdom for <strong>16.8%</strong> and Belgium for <strong>16.6%</strong>. In Germany, Czechia leads with <strong>24.3%</strong>. In Italy, France leads with <strong>17.8%</strong>, followed by Switzerland (<strong>16.5%</strong>), Vatican City (<strong>15.2%</strong>) and San Marino (<strong>14.2%</strong>).</p>
 <p>Within the mapped Spanish area, Portugal is closest for <strong>48.6%</strong> and France for <strong>29.4%</strong>. Every sampled point in mainland Portugal is closest to Spain. The Spanish area includes the Balearic Islands, Ceuta and Melilla, but excludes the Canary Islands; Madeira and the Azores are also outside the mapped area.</p>
 <p>The calculation uses Natural Earth 1:10 million country polygons and the spherical <code>s2</code> engine at the centres of a <strong>2 km equal-area grid</strong>. Shares estimate land area, not population. Tiny islands may lack a grid centre, and borders are approximate. We retain Natural Earth entities whose administrative name matches their sovereign name; separate dependencies such as Jersey, Guernsey and Gibraltar are excluded, not assigned to their sovereign state. This choice affects nearby results. French departmental boundaries are Etalab 2022 / IGN Admin Express, ODbL, and are shown for orientation only.</p>
@@ -254,7 +254,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -274,11 +274,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -355,7 +355,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -430,7 +430,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -458,7 +458,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -482,7 +482,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -522,7 +522,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -662,18 +662,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

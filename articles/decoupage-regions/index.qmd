@@ -5,7 +5,7 @@ description: "Deux, trois, quatre ou cinq bandes : comment partager la populatio
 categories: [cartographie, population, régions]
 ---
 
-Comment partager une région en plusieurs zones qui accueillent chacune à peu près le même nombre d'habitants ? Après avoir exploré la [concentration de la population régionale](../repartition-populations-regionales/), reprenons [l'expérience de 2019](https://stockastats.blogspot.com/2019/05/decoupage-des-regions.html) : nous allons tester des découpages en bandes, puis quelques formes plus fantaisistes.
+Comment partager une région en plusieurs zones qui accueillent chacune à peu près le même nombre d'habitants ? Nous testons des découpages en bandes, puis quelques formes plus fantaisistes, à partir des populations communales.
 
 Ce sont des **expériences géométriques**, pas des propositions de circonscriptions électorales.
 
@@ -70,12 +70,11 @@ Ces variantes sont illustratives : leurs orientations et leur centre ne sont pas
 
 ## Données et code
 
-Les cartes utilisent les **populations municipales INSEE de 2020**, dans les limites administratives du **1er janvier 2022**, et des contours 2022 généralisés à 100 mètres. Paris, Lyon et Marseille sont représentés par leurs arrondissements municipaux. Les distances sont calculées en Lambert-93 ; les régions ultramarines ne sont pas incluses. Le changement de données et de méthode empêche une comparaison directe avec les cartes de 2019.
+Les cartes utilisent les **populations municipales INSEE de 2020**, dans les limites administratives du **1er janvier 2022**, et des contours 2022 généralisés à 100 mètres. Paris, Lyon et Marseille sont représentés par leurs arrondissements municipaux. Les distances sont calculées en Lambert-93 ; les régions ultramarines ne sont pas incluses.
 
 - [Populations légales INSEE 2020](https://www.insee.fr/fr/statistiques/6683035).
 - [Contours administratifs data.gouv.fr](https://www.data.gouv.fr/datasets/contours-administratifs), issus notamment d'IGN Admin Express, licence [ODbL](https://opendatacommons.org/licenses/odbl/).
 - [Code R, données, résultats et cartes](https://github.com/AAudes/Repartition_Region).
-- [Article original de 2019](https://stockastats.blogspot.com/2019/05/decoupage-des-regions.html).
 
 ---
 

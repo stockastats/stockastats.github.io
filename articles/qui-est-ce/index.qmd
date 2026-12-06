@@ -6,18 +6,16 @@ categories: [jeux, probabilités, stratégie]
 lang: fr
 ---
 
-Comment identifier au plus vite le personnage choisi par l'adversaire ? Dans
-mon [article de 2019](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html),
-j'avais comparé plusieurs stratégies sur le plateau classique de 24
-personnages. Voici une reprise reproductible à partir du tableau de
-caractéristiques publié à l'époque.
+Comment identifier au plus vite le personnage choisi par l'adversaire ? Nous
+comparons quatre stratégies sur le plateau classique de 24 personnages, à
+partir de leurs quinze caractéristiques binaires.
 
 ## Un plateau, quinze attributs
 
 Chaque personnage est décrit par quinze questions binaires : cinq couleurs de
 cheveux, puis le genre, les yeux bleus, la moustache, la barbe, le chapeau, les
 lunettes, la calvitie, le gros nez, les grosses lèvres et les joues roses. Les
-caractéristiques et les noms sont ceux du tableau de l'article original.
+caractéristiques et les noms définissent le jeu de données utilisé ici.
 
 Le calcul ne reprend aucune image du jeu. Il modélise seulement la réduction
 du nombre de personnages encore possibles après chaque réponse.
@@ -102,16 +100,13 @@ dans les autres cas, avec des égalités possibles.
 Ces proportions comparent uniquement le nombre de questions. Elles ne
 représentent pas la probabilité de gagner une vraie partie : celle-ci dépend
 aussi des règles exactes, de la façon de marquer les égalités, des décisions
-de l'adversaire et de l'ordre des tours. Le billet de 2019 avançait jusqu'à
-**90 %** de chances d'atteindre cinq points en premier, mais le calcul de
-match et le traitement des égalités n'y sont pas assez détaillés pour que je
-reprenne ce chiffre comme une probabilité vérifiée.
+de l'adversaire et de l'ordre des tours.
 
 ## Une stratégie théorique, pas une recette universelle
 
-Les résultats reposent sur la version du plateau décrite dans le billet. Les
-éditions et les personnages peuvent différer. Les questions combinées peuvent
-aussi être longues ou maladroites à formuler ; dans une vraie partie, une
+Les résultats reposent sur le plateau classique de 24 personnages décrit par
+les caractéristiques ci-dessus. Les éditions peuvent différer. Les questions
+combinées peuvent aussi être longues ou maladroites à formuler ; dans une vraie partie, une
 question simple peut être plus naturelle. Enfin, la méthode 3 choisit un
 partage équilibré à chaque tour, sans rechercher exhaustivement l'arbre global
 de décision le plus court.
@@ -129,9 +124,8 @@ parcourt les 24 personnages.
 
 ## English: how to ask better questions in Guess Who?
 
-This reanalysis uses the **24-character board** and the attribute table from
-my [2019 post](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html).
-It compares four approaches: guessing names one by one, asking a random
+This analysis uses a **24-character board** and its binary attributes. It
+compares four approaches: guessing names one by one, asking a random
 yes/no attribute question, choosing the most balanced single attribute, and
 combining attributes with an inclusive “or.”
 
@@ -146,15 +140,11 @@ In comparisons with independently selected secret characters, the combined
 strategy uses fewer questions in **54.9%** of comparisons with random
 single-attribute questions and **52.3%** with the balanced strategy. This is
 only a comparison of question counts, not a measured probability of winning a
-real match. The original post's claim of up to **90%** for reaching five points
-first depends on match-scoring assumptions that were not documented well
-enough to verify.
+real match, which also depends on scoring rules and an opponent's choices.
 
-The model uses the historical board described in the original post, and its
-greedy strategy is not proven globally optimal. The article also includes a
+The greedy strategy is not proven globally optimal. The article also includes a
 table of the 15 single-attribute splits and a decision tree showing the first
 three combined questions. No game images are reused.
 [R code, transcribed data and results](https://github.com/AAudes/StockAStats/tree/main/qui-est-ce) ·
 [Character table](personnages.csv) · [Single-question splits](questions-simples.csv) ·
-[Three-question tree](arbre-premieres-questions.csv) ·
-[Original 2019 post](https://stockastats.blogspot.com/2019/12/comment-battre-votre-neveu-qui-est-ce.html).
+[Three-question tree](arbre-premieres-questions.csv).

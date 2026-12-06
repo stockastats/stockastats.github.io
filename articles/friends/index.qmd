@@ -5,7 +5,7 @@ description: "Cooccurrences, duos et trios des six personnages principaux, avec 
 categories: [séries, réseaux, données]
 ---
 
-Ross et Phoebe sont-ils vraiment les deux personnages qui partagent le moins de scènes dans *Friends* ? Dans [l'article de 2020](https://stockastats.blogspot.com/2020/05/friends.html), nous avions compté les scènes où les personnages prennent la parole. Reprenons l'analyse avec un corpus mieux documenté, des graphiques `ggplot2` et une mesure qui tient compte du nombre de scènes de chaque personnage.
+Ross et Phoebe sont-ils vraiment les deux personnages qui partagent le moins de scènes dans *Friends* ? Nous analysons les scènes où les personnages prennent la parole à partir d'un corpus détaillé, avec des graphiques `ggplot2` et une mesure qui tient compte du nombre de scènes de chaque personnage.
 
 ## Comment compter une scène partagée ?
 
@@ -50,9 +50,7 @@ Pour les trios, nous comptons les scènes où exactement trois des six principau
 
 Le trio **Joey-Chandler-Ross** est le plus fréquent, avec **72 scènes**. **Rachel-Monica-Phoebe** suit avec **67**, puis **Monica-Joey-Chandler** avec **63**. Le trio **Monica-Joey-Ross** n'apparaît que **5 fois** dans cette configuration.
 
-## Pourquoi les chiffres diffèrent-ils de l'article précédent ?
-
-L'article de 2020 comptait **2 857 scènes** et utilisait un jeu de données préparé à partir d'une autre source. Le corpus repris ici, distribué par le package R [`friends`](https://cran.r-project.org/package=friends), compte **3 107 scènes**. Les périmètres et les découpages n'étant pas identiques, les valeurs ne se comparent pas directement. Par exemple, la paire Phoebe-Ross passe de 602 scènes dans l'ancien article à 671 dans ce corpus.
+## Corpus, sources et limites
 
 Le corpus est décrit par [Emory NLP / Character Mining](https://github.com/emorynlp/character-mining) et le package R par [Emil Hvitfeldt](https://github.com/EmilHvitfeldt/friends). Les scripts de la série sont protégés par le droit d'auteur : le dépôt de cette analyse ne contient ni répliques ni transcription. Le programme utilise uniquement les métadonnées saison-épisode-scène et le nom du locuteur, puis publie des comptes agrégés.
 
@@ -64,7 +62,7 @@ Les scènes communes indiquent que deux personnages parlent dans une même unit�
 
 ## English: who shares scenes in Friends?
 
-This update counts scenes in which the six main characters have spoken lines, using a corpus of **67,373 utterances across 3,107 scenes**. A scene counts once per character, regardless of how many lines they have. This measures co-occurrence in the script, not time on screen or friendship.
+This analysis counts scenes in which the six main characters have spoken lines, using a corpus of **67,373 utterances across 3,107 scenes**. A scene counts once per character, regardless of how many lines they have. This measures co-occurrence in the script, not time on screen or friendship.
 
 Monica and Chandler share the most scenes (**974**), followed by Joey and Chandler (**920**) and Rachel and Ross (**861**). Phoebe and Ross share **671**, among the lowest raw counts. But raw counts depend on how often each character speaks.
 
@@ -72,4 +70,4 @@ Using the Jaccard index—the number of shared scenes divided by the number of s
 
 In scenes where exactly two of the six main characters speak, Rachel and Ross lead with **181**, then Monica and Chandler (**164**) and Joey and Chandler (**131**). The most frequent trio is Joey, Chandler and Ross (**72 scenes**); Monica, Joey and Ross appear together in this configuration only **5 times**.
 
-The original 2020 post used a different dataset with 2,857 scenes, so the counts are not directly comparable. This repository includes only aggregated counts and figures, not dialogue or transcripts. [R code, tests and aggregated data](https://github.com/AAudes/StockAStats/tree/main/friends) · [2019/2020 article](https://stockastats.blogspot.com/2020/05/friends.html).
+This repository includes only aggregated counts and figures, not dialogue or transcripts. [R code, tests and aggregated data](https://github.com/AAudes/StockAStats/tree/main/friends).

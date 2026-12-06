@@ -7,7 +7,7 @@ categories: [cartographie, visualisation, couleurs]
 
 Que se passerait-il si l'on résumait chaque drapeau par **une seule couleur** ? Le résultat ne serait plus vraiment un drapeau : les bandes, les étoiles et les emblèmes auraient disparu. Mais on obtiendrait une autre façon de regarder la carte du monde.
 
-Cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/04/average-color-of-national-flags.html) recalcule les couleurs à partir d'une collection de drapeaux figée en mars 2026, puis compare ce que la moyenne montre… et ce qu'elle efface.
+Nous calculons la couleur moyenne de chaque drapeau à partir d'une collection figée en mars 2026, puis examinons ce que cette moyenne montre… et ce qu'elle efface.
 
 ## Une carte aux couleurs moyennes
 
@@ -35,9 +35,9 @@ La France et les Pays-Bas ont des couleurs moyennes proches, alors que leurs ban
 
 La moyenne **perd la disposition et les contrastes** : deux dessins différents peuvent avoir la même moyenne. Elle ne permet pas non plus de retrouver les proportions de chaque couleur. Dans nos images, par exemple, les trois couleurs françaises couvrent chacune environ un tiers de la surface ; la couleur moyenne ne suffit pas à le deviner.
 
-## Une correction depuis l'article de 2020
+## Des choix de drapeaux à expliciter
 
-L'article d'origine citait la Libye comme exemple de drapeau entièrement vert. Ce drapeau a été utilisé **de 1977 à 2011** ; le drapeau repris en 2011 comporte des bandes rouge, noire et verte ainsi qu'un croissant et une étoile blancs. Notre carte utilise cette représentation plus récente ([Britannica](https://www.britannica.com/topic/flag-of-Libya)).
+Le drapeau libyen utilisé ici comporte des bandes rouge, noire et verte ainsi qu'un croissant et une étoile blancs ; il a été adopté en **2011**, après la période du drapeau entièrement vert (**1977–2011**) ([Britannica](https://www.britannica.com/topic/flag-of-Libya)).
 
 Un drapeau et son contexte peuvent changer : la collection utilisée ici n'est pas une garantie que chaque représentation soit la seule en usage. Pour l'Afghanistan, elle retient le drapeau tricolore de l'ancienne République, alors que les autorités de fait utilisent un drapeau blanc ([contexte](https://nukta.com/why-afghanistans-flag-keeps-changing)). Ces choix influencent directement la couleur obtenue.
 
@@ -55,13 +55,13 @@ Le code conserve les résultats chiffrés et les contours ; les images de drapea
 
 ## English: what if each flag had only one colour?
 
-This update to the [2020 article](https://stockastats.blogspot.com/2020/04/average-color-of-national-flags.html) colours each mapped area using the average pixels of its associated flag image. The map shows **238 geographic entities**, including dependent territories and disputed areas, not 238 independent states. Three unmatched areas are grey; Antarctica is omitted.
+This article colours each mapped area using the average pixels of its associated flag image. The map shows **238 geographic entities**, including dependent territories and disputed areas, not 238 independent states. Three unmatched areas are grey; Antarctica is omitted.
 
 Each SVG is rendered at 600 pixels wide without changing its proportions. We average the **encoded sRGB channels**, weighting by opacity; transparent pixels do not contribute, including those outside Nepal's non-rectangular flag. This is neither a perceptual colour average nor a physical paint mixture.
 
 The comparison above shows the four most frequent exact pixel colours and groups all remaining shades in grey. Its segments are ordered by frequency, not by their position on a flag. A single average loses the design, contrast and individual colour proportions: France and the Netherlands, for example, produce broadly similar mauve tones despite different layouts and shades.
 
-The 2020 article described Libya's flag as entirely green. That flag was used from **1977 to 2011**; the later flag used here has red, black and green bands with a white crescent and star ([Britannica](https://www.britannica.com/topic/flag-of-Libya)). Flag choices may be contested or change: the source uses the former Afghan Republic's tricolour, while the de facto authorities use a white flag ([context](https://nukta.com/why-afghanistans-flag-keeps-changing)).
+The Libyan flag used here has red, black and green bands with a white crescent and star; it was adopted in **2011**, after the all-green flag period (**1977–2011**) ([Britannica](https://www.britannica.com/topic/flag-of-Libya)). Flag choices may be contested or change: the source uses the former Afghan Republic's tricolour, while the de facto authorities use a white flag ([context](https://nukta.com/why-afghanistans-flag-keeps-changing)).
 
 Flag images: [country-flags](https://github.com/hampusborgos/country-flags/tree/c09927e63705529bbf59ca6684cd9b23225dddad/svg), revision `c09927e` from 10 March 2026. Boundaries: [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/) 1:50m, version 5.1.1, public domain. The boundaries and flag assignments are not legal statements; colour values depend on the chosen images and rendering.
 

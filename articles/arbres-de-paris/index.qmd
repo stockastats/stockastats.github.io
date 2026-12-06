@@ -5,7 +5,7 @@ description: "Carte, densité par arrondissement et principaux genres des arbres
 categories: [cartographie, environnement, visualisation]
 ---
 
-Une avenue bordée de platanes, un square, une cour d'école : où se trouvent les arbres recensés par la Ville de Paris ? Dans cette reprise de [l'article de 2020](https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html), nous actualisons la carte et ajoutons une comparaison des arrondissements et des genres botaniques.
+Une avenue bordée de platanes, un square, une cour d'école : où se trouvent les arbres recensés par la Ville de Paris ? Nous cartographions leur répartition, comparons les densités par arrondissement et identifions les genres botaniques les plus fréquents.
 
 ## Une carte dessinée par les arbres
 
@@ -76,9 +76,7 @@ Les hauteurs nulles ou absentes sont exclues de ce calcul. Les mesures n'ont pas
 
 Nous projetons les coordonnées en **Lambert-93**, puis attribuons les arbres aux arrondissements selon leur position géographique. Les **26 175 arbres hors Paris** sont exclus, ainsi que les **11 431 arbres** situés dans les périmètres des deux bois à l'intérieur de Paris. La surface utilisée est celle des polygones administratifs après retrait de ces mêmes périmètres.
 
-Sources : [Arbres](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) et [Espaces verts et assimilés](https://opendata.paris.fr/explore/dataset/espaces_verts/), Ville de Paris / Paris Data, [ODbL](https://opendatacommons.org/licenses/odbl/). Les exports ont été téléchargés le 5 décembre 2026 ; le portail indiquait une mise à jour du fichier des arbres le 4 décembre.
-
-L'article de 2020 indiquait environ **164 000 arbres**, mais les résultats ne sont pas directement comparables : les données, les périmètres et la méthode peuvent différer. Une variation du nombre enregistré ne mesure pas à elle seule des plantations ou des abattages.
+Sources : [Arbres](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) et [Espaces verts et assimilés](https://opendata.paris.fr/explore/dataset/espaces_verts/), Ville de Paris / Paris Data, [ODbL](https://opendatacommons.org/licenses/odbl/). Les exports ont été téléchargés le 5 décembre 2026.
 
 [Code et données figées sur GitHub](https://github.com/AAudes/StockAStats/tree/main/arbres-paris) · [Densités par arrondissement](arrondissements.csv) · [Genres](genres.csv) · [Catégories de lieu](domaines.csv) · [Indicateurs](indicateurs.csv).
 
@@ -86,7 +84,7 @@ L'article de 2020 indiquait environ **164 000 arbres**, mais les résultats ne s
 
 ## English: where are Paris's recorded trees?
 
-This update to the [2020 article](https://stockastats.blogspot.com/2020/04/cartes-de-paris-des-arbres-et-des.html) maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.
+This article maps trees recorded by the City of Paris, compares their density by arrondissement, and looks at their botanical genera. The city dataset covers only part of municipally managed trees; woodland stands, groves and private trees are among the exclusions, and updates are not real-time.
 
 On the map, colours distinguish eight common genera; other or unknown genera are shown in grey. Points may overlap.
 
@@ -98,6 +96,6 @@ For the two woods, we remove both their mapped areas and the recorded points ins
 
 The most common genus is **Platanus** (plane trees), with **37,697**, or **20.6%** of the selected records; it is followed by **Aesculus**, **Tilia** and **Acer**. A genus can include several species. Among the **173,196** strictly positive recorded heights, the median is **9 metres**; zero or missing heights are excluded, and the measurements were not independently checked.
 
-Sources: City of Paris / Paris Data, [Trees](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) and [Green spaces](https://opendata.paris.fr/explore/dataset/espaces_verts/), [ODbL](https://opendatacommons.org/licenses/odbl/). Areas and spatial selections use Lambert-93. Differences from the 2020 article cannot be interpreted as net planting or removal because coverage and methods may differ.
+Sources: City of Paris / Paris Data, [Trees](https://opendata.paris.fr/explore/dataset/les-arbres/), [Arrondissements](https://opendata.paris.fr/explore/dataset/arrondissements/) and [Green spaces](https://opendata.paris.fr/explore/dataset/espaces_verts/), [ODbL](https://opendatacommons.org/licenses/odbl/). Areas and spatial selections use Lambert-93.
 
 [Code and frozen data](https://github.com/AAudes/StockAStats/tree/main/arbres-paris) · [Arrondissement results](arrondissements.csv) · [Genera](genres.csv) · [Land categories](domaines.csv) · [Summary](indicateurs.csv).

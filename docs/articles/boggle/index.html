@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -101,13 +101,13 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Accueil</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../articles/index.html">
+    <a class="nav-link" href="../../articles/index.html"> 
 <span class="menu-text">Articles</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#comment-construire-une-grille" id="toc-comment-construire-une-grille" class="nav-link active" data-scroll-target="#comment-construire-une-grille">Comment construire une grille ?</a></li>
   <li><a href="#quel-dictionnaire" id="toc-quel-dictionnaire" class="nav-link" data-scroll-target="#quel-dictionnaire">Quel dictionnaire ?</a></li>
@@ -157,23 +157,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 5, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
-<p>Une grille de Boggle est parfois une mine de mots et parfois un désert de consonnes. Dans <a href="https://stockastats.blogspot.com/2020/09/boggle.html">l’article de 2020</a>, nous avions simulé un million de grilles pour explorer ces différences. Reprenons l’expérience avec un solveur retrouvé… ou plutôt reconstruit, et un lexique librement réutilisable.</p>
+<p>Une grille de Boggle est parfois une mine de mots et parfois un désert de consonnes. Nous simulons un million de grilles pour étudier les scores théoriques, avec un solveur R et un lexique librement réutilisable.</p>
 <p><strong>Le score présenté ici est théorique</strong> : l’ordinateur trouve tous les mots de son lexique, sans limite de temps et sans adversaire. Dans une vraie partie, on dispose généralement de trois minutes et les mots trouvés par plusieurs joueurs sont éliminés.</p>
 <section id="comment-construire-une-grille" class="level2">
 <h2 class="anchored" data-anchor-id="comment-construire-une-grille">Comment construire une grille ?</h2>
@@ -184,7 +184,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="quel-dictionnaire" class="level2">
 <h2 class="anchored" data-anchor-id="quel-dictionnaire">Quel dictionnaire ?</h2>
 <p>Nous utilisons <strong>Lexique 3.83</strong>, base lexicale du français de Boris New, Christophe Pallier et contributeurs. Nous ne conservons que les graphies constituées de lettres, puis retirons les accents et dédoublonnons les écritures. Il reste <strong>115 331 graphies</strong> de 3 à 17 lettres.</p>
-<p>Ce lexique contient notamment des formes fléchies ; ce n’est <strong>pas l’Officiel du Scrabble</strong> et il ne garantit pas qu’un mot serait accepté dans une partie donnée. L’article de 2020 utilisait l’ODS 5 ; le lexique et peut-être les dés ou la règle de la case Q diffèrent. Les résultats des deux articles ne sont donc <strong>pas directement comparables</strong>.</p>
+<p>Ce lexique contient notamment des formes fléchies ; ce n’est <strong>pas l’Officiel du Scrabble</strong> et il ne garantit pas qu’un mot serait accepté dans une partie donnée.</p>
 </section>
 <section id="combien-de-points-peut-rapporter-une-grille" class="level2">
 <h2 class="anchored" data-anchor-id="combien-de-points-peut-rapporter-une-grille">Combien de points peut rapporter une grille ?</h2>
@@ -240,7 +240,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="english-how-many-points-can-a-boggle-board-yield" class="level2">
 <h2 class="anchored" data-anchor-id="english-how-many-points-can-a-boggle-board-yield">English: how many points can a Boggle board yield?</h2>
 <p>We simulated <strong>one million 4×4 boards</strong> using the international dice described on <a href="https://fr.wikipedia.org/wiki/Boggle">Wikipedia</a>. A word follows adjacent cells without reusing a cell; the <strong>QU</strong> face occupies one cell but counts as two letters. Each distinct word is scored once.</p>
-<p>Our word list contains <strong>115,331 normalized spellings</strong> from <strong>Lexique 3.83</strong>. It is not the official Scrabble dictionary used in the <a href="https://stockastats.blogspot.com/2020/09/boggle.html">2020 article</a>, and the dice or Q rule may also differ, so the results are not directly comparable. These are <strong>theoretical scores</strong>: the solver finds every listed word, with no time limit or competing players.</p>
+<p>Our word list contains <strong>115,331 normalized spellings</strong> from <strong>Lexique 3.83</strong>. It is not the official Scrabble dictionary. These are <strong>theoretical scores</strong>: the solver finds every listed word, with no time limit or competing players.</p>
 <p>The median score is <strong>111 points</strong>; the 10th and 90th percentiles are <strong>41 and 260</strong>. In <strong>57.9%</strong> of boards, the longest recognized word has seven or eight letters. There are <strong>107 boards</strong> with no recognized word. The best board in this sample scores <strong>1,489</strong>, with <strong>511 distinct words</strong>; it is not a proven global maximum.</p>
 <p>The most common number of E tiles is two: <strong>29.7%</strong> in the simulation, compared with <strong>29.6%</strong> calculated exactly from the dice. Median scores rise from <strong>62</strong> with no E to <strong>134</strong> with three E, then fall to <strong>116</strong> with five E. This is a descriptive comparison, not a causal experiment.</p>
 <p>Lexical source: <a href="https://www.lexique.org/databases/Lexique383/Lexique383.zip">Lexique 3.83</a>, Boris New, Christophe Pallier and contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Spellings were filtered, normalized and deduplicated; derived data and figures are shared under the same license. Dice: <a href="https://fr.wikipedia.org/wiki/Boggle">Wikipedia contributors</a>, CC BY-SA 4.0. <a href="https://github.com/AAudes/StockAStats/tree/main/boggle">Code and frozen data</a> · <a href="indicateurs.csv">Summary</a> · <a href="frequences.csv">Word frequencies</a>.</p>
@@ -260,7 +260,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -280,11 +280,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -361,7 +361,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -436,7 +436,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -464,7 +464,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -488,7 +488,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -528,7 +528,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -668,18 +668,18 @@ ul.task-list li input[type="checkbox"] {
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 
