@@ -1,0 +1,113 @@
+---
+title: "Réchauffement climatique : du globe aux stations françaises"
+date: "2026-12-06"
+description: "Une mise à jour des températures mondiales et françaises avec NASA GISTEMP et les séries homogénéisées de Météo-France."
+categories: [climat, données, visualisation]
+lang: fr
+---
+
+La température varie d'une année à l'autre, mais la question est celle de la
+tendance sur plusieurs décennies. Nous reprenons l'[article de 2019](
+https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html) avec
+des données actualisées, et séparons désormais clairement le résultat mondial
+de l'indicateur construit à partir des stations françaises.
+
+## Une tendance mondiale mesurée par la NASA
+
+![Anomalies annuelles de température mondiale et de la série française, avec une moyenne mobile centrée sur onze ans. Les deux séries sont exprimées par rapport à 1991-2020.](evolution-temperatures.png){.lightbox}
+
+La courbe mondiale utilise GISTEMP v4, l'indice terre-océan de la NASA. Le
+tableau mensuel est mis à jour régulièrement ; nous ne conservons que les
+années pour lesquelles les douze mois sont disponibles. La série va de 1880 à
+la dernière année complète du fichier.
+
+Une anomalie est un écart à une moyenne de référence, pas une température
+absolue. Pour rendre les graphiques comparables, nous recentrons la série de la
+NASA sur la moyenne 1991-2020. La courbe rouge est une moyenne mobile de onze
+ans : elle atténue les fluctuations annuelles sans les faire disparaître des
+données. Dans les fichiers consultés, la moyenne mondiale des anomalies
+atteint **+0,40 °C sur 2016-2025**, par rapport à 1991-2020.
+
+## Ce que montrent les stations françaises
+
+![Bandes climatiques des anomalies annuelles pour le globe et le réseau de stations de France métropolitaine ; bleu indique une année sous la moyenne 1991-2020, rouge une année au-dessus.](bandes-climatiques.png){.lightbox}
+
+Pour la France métropolitaine, nous utilisons les séries mensuelles
+homogénéisées de températures minimales et maximales de Météo-France. Nous
+apparions les deux mesures par station, calculons leur moyenne annuelle, puis
+comparons chaque station à sa propre normale 1991-2020. Une année doit
+comporter au moins dix mois appariés. Les anomalies sont ensuite regroupées
+par mailles de 1° et pondérées approximativement par leur superficie ; les
+années où moins de 75 % des mailles sont renseignées ne sont pas tracées.
+
+Cette courbe est un **indice exploratoire du réseau de stations**, pas
+l'indicateur national officiel : la couverture géographique, le choix des
+mailles et la pondération influencent le résultat. Les fichiers LSH disponibles
+dans cette analyse ne fournissent des valeurs retenues que jusqu'en 2022. Pour
+notre indice, la moyenne passe de **−1,27 °C en 1965-1974** à **+0,58 °C en
+2013-2022**, soit +1,85 °C entre ces deux périodes, par rapport à 1991-2020.
+Ce calcul exploratoire n'est pas directement comparable à la série nationale
+officielle. Dans sa [synthèse du 3 décembre 2026](
+https://meteofrance.com/changement-climatique/comment-le-climat-de-la-france-a-t-il-evolue-depuis-1900),
+Météo-France estime le réchauffement observé en France depuis 1900 à environ
+**2,2 °C**, dont 1,9 °C attribuables au changement climatique.
+
+## Lire les résultats avec prudence
+
+Les données mondiales de la NASA combinent températures de l'air au-dessus des
+terres et températures de surface des océans. La série française, elle, est
+construite à partir d'un réseau de stations terrestres. Les références
+temporelles sont harmonisées pour faciliter la lecture, mais les méthodes et
+les zones couvertes restent différentes.
+
+Enfin, une courbe de température décrit une évolution : à elle seule, elle ne
+permet pas d'en attribuer les causes. L'attribution au changement climatique
+repose sur d'autres analyses, notamment la comparaison des observations aux
+facteurs naturels et aux émissions humaines.
+
+## Méthode et sources
+
+Les températures mensuelles minimales et maximales sont appariées par station.
+Nous gardons les lignes marquées `Q_HOM = 1`, écartons les années ayant moins de
+dix mois appariés, calculons une normale 1991-2020 pour chaque station, puis
+agrégeons les anomalies par mailles de 1°. Une maille reçoit un poids
+proportionnel au cosinus de sa latitude. Le graphique mondial reprend les
+moyennes mensuelles GISTEMP ; les deux séries sont recentrées sur 1991-2020.
+Dans les fichiers de station, `Q_HOM = 1` marque la période homogénéisée ;
+les prolongements non homogénéisés marqués `Q_HOM = 0` sont exclus.
+
+Sources : [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/) ;
+[Météo-France, Longues Séries Homogénéisées](https://www.data.gouv.fr/datasets/donnees-changement-climatique-lsh-longues-series-homogeneisees),
+publiées sous [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). La version consultée du jeu de données a été mise à jour le 9 juillet 2026.
+
+[Code R, tests et résultats agrégés](https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique) · [Données mondiales](monde-annuel.csv) · [Indice des stations françaises](france-annuel.csv) · [Article original de 2019](https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html).
+
+---
+
+## English: global warming and French weather stations
+
+This update to the [2019 article](https://stockastats.blogspot.com/2019/07/rechauffement-climatique.html)
+compares NASA's global land-ocean temperature anomalies with an exploratory
+index built from Météo-France's homogenized station series. Both are centred on
+the 1991-2020 average; the red curve is an 11-year centred moving average.
+The global anomaly averages +0.40 °C for 2016-2025, relative to 1991-2020.
+
+For metropolitan France, we pair monthly minimum and maximum temperatures,
+keep observations marked `Q_HOM = 1`, require at least ten paired months per
+year, and calculate each station's anomaly against its own 1991-2020 normal.
+We average station anomalies within 1-degree cells, apply an approximate
+area-weight based on latitude, and omit years with less than 75% cell coverage.
+This is an exploratory station-network index, not France's official national
+temperature indicator. The retained LSH data in this analysis run through
+2022. Its mean anomaly increases from −1.27 °C in 1965-1974 to +0.58 °C in
+2013-2022 (+1.85 °C between those periods), relative to 1991-2020. In its
+[December 3, 2026 summary](https://meteofrance.com/changement-climatique/comment-le-climat-de-la-france-a-t-il-evolue-depuis-1900),
+Météo-France estimates that France has warmed by about 2.2 °C since 1900,
+including 1.9 °C attributable to climate change; this uses a separate national
+series and methodology.
+
+NASA GISTEMP v4 provides the global land-ocean series from 1880 onward; only
+complete calendar years are included. Temperature observations describe the
+trend; attributing its causes requires separate analysis.
+
+[R code, tests and aggregated results](https://github.com/AAudes/StockAStats/tree/main/rechauffement-climatique) · [Global data](monde-annuel.csv) · [French station index](france-annuel.csv).
