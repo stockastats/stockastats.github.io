@@ -1,0 +1,87 @@
+---
+title: "La France est-elle vraiment le pays le plus hexagonal ?"
+description: "Comparer les silhouettes des pays à des formes géométriques."
+date: "2026-12-12"
+categories: [cartographie, géographie, statistiques]
+draft: true
+---
+
+On appelle souvent la France « l'Hexagone ». Mais si l'on superpose un véritable **hexagone régulier** à sa carte, à quel point les deux formes coïncident-elles ? Et existe-t-il des pays plus hexagonaux ?
+
+Nous avons essayé la même expérience avec des triangles équilatéraux, des carrés, des pentagones, des hexagones et d'autres formes régulières, ainsi qu'avec des cercles. Pour les rectangles, nous autorisons aussi des proportions variables.
+
+::: {.callout-warning}
+Ce travail est en cours : les classements ci-dessous sont exploratoires. Les contours, la sélection des pays et la recherche du meilleur ajustement doivent encore être contrôlés avant publication.
+:::
+
+## Quelle silhouette mesurer ?
+
+Un pays peut avoir des îles ou des territoires lointains. Pour appliquer la même règle partout, nous conservons son **plus grand morceau continu**. Pour la France, il s'agit donc de la France continentale : la Corse et les territoires d'outre-mer ne sont pas inclus. Pour un archipel, on ne conserve que la plus grande île ou le plus grand morceau identifié par la source. Les côtes comptent autant que les frontières terrestres.
+
+Les limites proviennent principalement de [Natural Earth](https://www.naturalearthdata.com/). Pour les pays dont l'aire totale dans cette couche est inférieure à 10 000 km², nous utilisons des contours détaillés [geoBoundaries](https://www.geoboundaries.org/). Cette précaution compte : le contour mondial simplifié peut représenter un tout petit pays par quelques sommets et lui donner artificiellement une forme très régulière.
+
+## Comment mesurer la ressemblance ?
+
+Pour chaque pays et chaque forme, nous cherchons une position, une orientation et une taille qui les superposent au mieux. Le **score de ressemblance** est l'aire commune divisée par l'aire couverte par au moins l'un des deux. Il vaut 100 % lorsque la forme et le territoire coïncident exactement ; il diminue aussi bien si la forme déborde que si elle laisse une partie du territoire dehors.
+
+Les calculs sont effectués dans une projection équivalente centrée sur chaque territoire. Les ajustements sont recherchés numériquement à partir de plusieurs points de départ : un résultat élevé n'est pas la preuve mathématique qu'aucun meilleur ajustement n'existe.
+
+## La France est-elle hexagonale ?
+
+Pour la France continentale, l'hexagone régulier atteint environ **78,4 %**. Plusieurs pays font mieux dans cette expérience :
+
+![France continentale superposée à un carré, un cercle, un hexagone régulier et un rectangle.](france-formes.png){.lightbox}
+
+Avec notre mesure, un carré atteint environ **79,5 %**, et un rectangle aux proportions ajustables **81,6 %**. Ce dernier dispose toutefois d'un paramètre supplémentaire : il peut choisir son rapport longueur-largeur, contrairement au carré.
+
+![Les trois pays les mieux ajustés par un hexagone régulier dans la présélection : Sierra Leone, Zimbabwe et Côte d'Ivoire.](top3-hexagone.png){.lightbox}
+
+La Sierra Leone, le Zimbabwe et la Côte d'Ivoire atteignent respectivement environ **87,7 %**, **85,4 %** et **83,6 %**. Les trois contours bleus ne remplissent pas parfaitement leur hexagone rouge, mais la superposition est meilleure que pour la France continentale.
+
+## Et pour les autres formes ?
+
+### Triangle équilatéral
+
+![Trois silhouettes ajustées par un triangle équilatéral : Nicaragua, Espagne et Bolivie.](top3-triangle.png){.lightbox}
+
+### Carré
+
+![Trois silhouettes ajustées par un carré : Égypte, Soudan et Côte d'Ivoire.](top3-carre.png){.lightbox}
+
+### Rectangle
+
+![Trois silhouettes ajustées par un rectangle : Guinée équatoriale, Égypte et Lesotho.](top3-rectangle.png){.lightbox}
+
+La Guinée équatoriale arrive en tête avec **91,2 %**, devant l'Égypte (**90,3 %**) et le Lesotho (**88,5 %**). Pour la Guinée équatoriale, seule la partie continentale est retenue : les îles, dont Bioko, sont exclues. Les rapports entre les côtés sont respectivement de 1,49, 1,07 et 1,48.
+
+### Pentagone régulier
+
+![Trois silhouettes ajustées par un pentagone régulier : Sierra Leone, Suriname et Zimbabwe.](top3-pentagone.png){.lightbox}
+
+### Heptagone régulier
+
+![Trois silhouettes ajustées par un heptagone régulier : Sierra Leone, Zimbabwe et Pologne.](top3-heptagone.png){.lightbox}
+
+### Octogone régulier
+
+![Trois silhouettes ajustées par un octogone régulier : Sierra Leone, Zimbabwe et Pologne.](top3-octogone.png){.lightbox}
+
+### Cercle
+
+![Trois silhouettes ajustées par un cercle : Sierra Leone, Zimbabwe et Pologne.](top3-cercle.png){.lightbox}
+
+Pour le calcul, le cercle est approché par un polygone régulier à 128 côtés.
+
+## Ce que ces classements ne disent pas
+
+La sélection mondiale initiale utilise des contours Natural Earth à 1:50 millions. Les graphiques détaillés reprennent les **30 premiers pays de ce tri**, tous les petits pays définis ci-dessus et la France. Le classement final est limité à cette présélection : un autre pays pourrait remonter avec des contours plus fins.
+
+Pour le rectangle, deux candidats hors du top 3 n'ont pas atteint le critère de convergence numérique ; leurs scores restent donc particulièrement incertains.
+
+La projection change légèrement les formes, surtout pour les grands territoires. Le découpage des géométries, notamment à l'antiméridien, peut séparer un territoire pourtant continu. Retenir une seule île change évidemment la question pour les archipels.
+
+Enfin, la liste des pays suit ici un filtre pratique des champs de Natural Earth, non une définition juridique universelle ; notamment, la Palestine n'est pas retenue par ce filtre. Les contours et les noms ne constituent pas une prise de position sur les frontières.
+
+## Sources
+
+Natural Earth, données du domaine public ; geoBoundaries et ses sources individuelles, dont OpenStreetMap, © contributeurs OpenStreetMap. Les sources et licences précises de chaque contour utilisé dans les graphiques sont conservées avec les résultats. Les données détaillées proviennent de jeux de dates et de méthodes différentes.

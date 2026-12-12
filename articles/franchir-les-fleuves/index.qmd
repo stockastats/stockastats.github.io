@@ -1,0 +1,90 @@
+---
+title: "Où les fleuves nous obligent-ils à faire un détour ?"
+description: "Comment repérer les secteurs éloignés des ponts sur la Loire, la Seine et le Rhône ?"
+date: "2026-12-12"
+categories: [cartographie, géographie, transports]
+draft: true
+---
+
+Une rivière n'est pas forcément difficile à traverser parce qu'elle est large. Pour un automobiliste, l'essentiel est souvent ailleurs : **où se trouve le prochain passage ?**
+
+Pour chercher les secteurs où les ponts sont espacés, nous commençons par trois fleuves : la Loire, la Seine et le Rhône. L'objectif est de repérer des zones à examiner, puis d'étudier les trajets qu'impose le réseau routier. Les bacs sont exclus de ce scénario, même lorsqu'ils transportent des voitures.
+
+::: {.callout-warning}
+Cette analyse est en cours. Les premières listes permettent de proposer des secteurs, mais elles ne sont pas assez complètes ou homogènes pour établir un classement définitif.
+:::
+
+## Première étape : placer les ouvrages sur une carte
+
+Nous partons des listes de ponts de Wikipédia : [Loire](https://fr.wikipedia.org/wiki/Liste_des_ponts_sur_la_Loire), [Seine](https://fr.wikipedia.org/wiki/Liste_des_ponts_sur_la_Seine) et [Rhône](https://fr.wikipedia.org/wiki/Liste_des_ponts_sur_le_Rh%C3%B4ne). Elles comprennent aussi des passerelles, des ponts ferroviaires, des ouvrages anciens ou des passages ne franchissant qu'un bras du fleuve.
+
+Au 12 décembre 2026, nous avons pu extraire des coordonnées pour **167 ouvrages sur la Loire** et **353 sur la Seine**. Sur les cartes suivantes, un point rouge signifie simplement que la liste mentionne une voie numérotée A, N ou D ; un point bleu signifie que ce critère n'est pas rempli. **La couleur ne prouve pas qu'un pont est accessible en voiture.**
+
+![Carte de la Loire et des ouvrages géolocalisés dans la liste consultée ; les points distinguent les voies numérotées des autres mentions.](carte-inventaire.png){.lightbox}
+
+![Carte de la Seine et des ouvrages géolocalisés dans la liste consultée ; les points distinguent les voies numérotées des autres mentions.](carte-seine.png){.lightbox}
+
+Pour le Rhône, la même extraction ne récupère des coordonnées que pour **22 des 260 lignes d'ouvrages** de la liste, et une seule comporte une voie A, N ou D dans le champ utilisé. La liste couvre aussi la partie suisse du fleuve. Elle ne permet donc pas de comparer ses espacements à ceux des deux autres fleuves. Plus loin, nous essayons une autre source autour du Rhône français.
+
+## Chercher les secteurs à contrôler
+
+Pour un premier tri, nous conservons les ouvrages géolocalisés dont la voie mentionnée commence par A, N ou D : **111 pour la Loire** et **154 pour la Seine**. Dans l'ordre de chaque liste, nous mesurons la distance directe entre deux ouvrages retenus successifs. Les coordonnées sont projetées en Lambert-93 pour calculer ces distances.
+
+![Graphique des plus grandes distances directes entre ouvrages retenus sur la Loire ; il s'agit de candidats non vérifiés.](ecarts-exploratoires.png){.lightbox}
+
+Ce graphique ne mesure pas la distance le long du fleuve. Il ne prouve pas non plus qu'il n'y a pas de pont intermédiaire : une route non numérotée, un ouvrage absent de la liste ou une géolocalisation manquante peuvent modifier le résultat. Enfin, la présence de bras et d'îles complique l'ordre des ouvrages. Ce sont donc des **pistes de vérification**, pas des records.
+
+Par exemple, la liste retient les ponts de Saint-Nazaire et de Cheviré à **43,4 km à vol d'oiseau** l'un de l'autre. Plus en amont, les couples Sully-sur-Loire–Gien et Chouzé-sur-Loire–Langeais ressortent à environ **21,6 km** et **20,6 km**. Pour la Seine, le premier tri signale notamment Brotonne–Gustave-Flaubert à environ **24,5 km**. Ces secteurs doivent encore être contrôlés sur le réseau routier.
+
+## Deuxième étape : croiser routes et fleuves
+
+Pour contrôler un secteur indépendamment des listes, nous utilisons la [BD TOPO® de l'IGN](https://geoservices.ign.fr/bdtopo). Nous superposons les tronçons hydrographiques associés au code du fleuve et les tronçons routiers en service, codés comme étant en surélévation. Un croisement géométrique donne alors un **passage candidat**. Nous conservons aussi l'information IGN sur l'accès des véhicules légers.
+
+![Carte du secteur de Sully-sur-Loire à Gien : les points indiquent les croisements détectés entre routes en surélévation et tronçons de la Loire.](carte-ign-sully-gien.png){.lightbox}
+
+Autour de Sully et de Gien, ce contrôle trouve **cinq tronçons routiers** croisant la Loire, dont quatre portent la mention « accès libre » aux véhicules légers. Ils ne correspondent pas forcément à cinq ponts distincts : un même ouvrage peut être découpé en plusieurs tronçons. Aucun croisement supplémentaire n'apparaît entre les deux villes avec ces critères, sans que cela prouve à lui seul l'absence de tout passage.
+
+La même méthode permet un premier repérage sur une portion du **Rhône aval**, autour du Teil et de Pont-Saint-Esprit :
+
+![Carte d'une portion du Rhône aval : les points indiquent les croisements détectés entre routes en surélévation et tronçons du Rhône.](carte-ign-rhone-aval.png){.lightbox}
+
+Dans ce rectangle, elle détecte **15 tronçons** croisant les lignes d'eau retenues, dont 14 indiqués en accès libre aux véhicules légers. Là encore, un point n'est pas nécessairement un franchissement complet du fleuve : le Rhône comporte notamment des bras et des canaux.
+
+Nous élargissons ensuite le repérage de la région genevoise à la Méditerranée. Pour éviter de télécharger toutes les routes d'un grand rectangle, nous construisons une grille de 30 km et interrogeons seulement les **16 mailles** qui touchent les lignes d'eau retenues. Les tronçons routiers présents dans plusieurs réponses sont dédupliqués avant le croisement.
+
+![Carte du Rhône, de la région genevoise à la Méditerranée : les points indiquent les croisements géométriques détectés et leur catégorie d'accès.](carte-ign-rhone-france.png){.lightbox}
+
+Cette collecte trouve **151 tronçons routiers croisant les lignes d'eau**, dont **104** indiqués en accès libre aux véhicules légers. Ce ne sont pas 104 ponts : plusieurs tronçons ou points peuvent appartenir à un même ouvrage, et certains passages ne franchissent qu'un bras. La zone étudiée est définie par une emprise géographique, non par la frontière nationale ; elle ne couvre pas tout le Rhône suisse.
+
+Pour un contrôle ponctuel, les croisements associés au **pont du Teil** et au **pont de la Guillotière** à Lyon sont retrouvés respectivement à environ 47 m et 21 m des repères utilisés. Cela confirme ces deux exemples, sans garantir que tous les autres passages sont détectés.
+
+Ce contrôle reste incomplet : un tronçon d'eau portant un autre code, une route non codée en surélévation ou des géométries qui ne se croisent pas exactement peuvent échapper à la sélection. Les barrages et les restrictions d'accès demandent aussi une vérification. Il sert à examiner des candidats, pas à certifier une liste exhaustive.
+
+## Deux trajets pour traverser l'estuaire de la Loire
+
+Un espace entre deux ponts ne suffit pas à calculer un détour : il faut choisir un départ et une arrivée. Prenons les points correspondant aux centres de **Couëron** et du **Pellerin**, de part et d'autre de la Loire.
+
+Nous demandons à OSRM deux itinéraires en voiture, l'un en imposant le passage par Cheviré, l'autre par Saint-Nazaire. Le programme contrôle les étapes et rejette un itinéraire qui emprunte un bac.
+
+![Fond de carte de l'estuaire de la Loire, avec deux itinéraires entre Couëron et Le Pellerin passant respectivement par Cheviré et Saint-Nazaire.](carte-estuaire.png){.lightbox}
+
+| Pont imposé | Distance estimée | Durée estimée |
+|---|---:|---:|
+| Cheviré | 26,4 km | 28 min |
+| Saint-Nazaire | 95,1 km | 95 min |
+
+Ce sont deux scénarios pour **ces points précis**, pas deux recommandations équivalentes. Le calcul optimise le trajet sous la contrainte du pont imposé ; il ne démontre pas à lui seul le trajet le plus court parmi toutes les possibilités sans bac. Les durées ne tiennent pas compte du trafic en temps réel.
+
+Le bac entre Couëron et Le Pellerin est bien réel et accepte les voitures, mais il est volontairement exclu ici. Le scénario « sans bac » peut donc être très différent d'un trajet réel pendant ses heures de service.
+
+## Ce qu'il reste à vérifier
+
+La suite consiste à compléter l'inventaire des franchissements accessibles en voiture sur les trois fleuves, puis à vérifier les grands écarts sur une carte routière. Il faudra distinguer ponts complets, franchissements d'un seul bras, barrages accessibles ou non, routes privées et ouvrages fermés.
+
+Pour comparer les fleuves, il faudra ensuite utiliser **la même définition** et les mêmes contrôles sur chacun d'eux. Un long intervalle entre ponts n'est pas automatiquement synonyme de long trajet pour tous les habitants : les points choisis et le réseau routier comptent aussi.
+
+## Sources et méthode
+
+Listes des ponts : Wikipédia, consultées le 12 décembre 2026 ; fonds de carte et contrôles géographiques : Plan IGN et BD TOPO® / Géoplateforme, © IGN ; itinéraires : OpenStreetMap et OSRM, consultés le 12 décembre 2026. Les données de routage peuvent évoluer et la version du réseau n'était pas indiquée par le service.
+
+Les listes et les calculs présentés ici sont exploratoires. Les points des villes sont issus de Nominatim/OpenStreetMap et ont été raccordés au réseau routier à moins de 20 m.
