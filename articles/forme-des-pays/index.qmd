@@ -38,37 +38,47 @@ Avec notre mesure, un carré atteint environ **79,5 %**, et un rectangle aux pro
 
 La Sierra Leone, le Zimbabwe et la Côte d'Ivoire atteignent respectivement environ **87,7 %**, **85,4 %** et **83,6 %**. Les trois contours bleus ne remplissent pas parfaitement leur hexagone rouge, mais la superposition est meilleure que pour la France continentale.
 
-## Et pour les autres formes ?
+## Quelle forme distingue vraiment un pays ?
+
+Les classements bruts favorisent les mêmes pays compacts : un pays qui ressemble à un cercle ressemble souvent aussi à un hexagone ou à un octogone. Pour varier la question, comparons deux formes **sur le même pays**.
+
+Nous retenons ici les exemples dont le score pour la forme étudiée atteint au moins **70 %**, puis nous les classons selon son avance sur une forme de référence. L'écart est exprimé en **points de pourcentage** : 80 % contre 70 %, c'est une avance de 10 points. Pour les polygones réguliers, la référence est le cercle ; pour le rectangle et le cercle, c'est le carré.
+
+Ces exemples ne sont pas les meilleurs ajustements absolus : ils illustrent les écarts les plus marqués **parmi les candidats examinés**. Ils dépendent du choix de la référence et du seuil de 70 %. Les formes proches, notamment l'octogone et le cercle, donnent de petits écarts à interpréter avec prudence.
 
 ### Triangle équilatéral
 
-![Trois silhouettes ajustées par un triangle équilatéral : Nicaragua, Espagne et Bolivie.](top3-triangle.png){.lightbox}
+![Mali, Namibie et Papouasie-Nouvelle-Guinée : triangle équilatéral comparé au cercle.](contraste-triangle.png){.lightbox}
 
 ### Carré
 
-![Trois silhouettes ajustées par un carré : Égypte, Soudan et Côte d'Ivoire.](top3-carre.png){.lightbox}
+![Égypte, Angola et Colombie : carré comparé au cercle.](contraste-carre.png){.lightbox}
 
 ### Rectangle
 
-![Trois silhouettes ajustées par un rectangle : Guinée équatoriale, Égypte et Lesotho.](top3-rectangle.png){.lightbox}
+![Suède, Togo et Portugal : rectangle comparé au carré.](contraste-rectangle.png){.lightbox}
 
-La Guinée équatoriale arrive en tête avec **91,2 %**, devant l'Égypte (**90,3 %**) et le Lesotho (**88,5 %**). Pour la Guinée équatoriale, seule la partie continentale est retenue : les îles, dont Bioko, sont exclues. Les rapports entre les côtés sont respectivement de 1,49, 1,07 et 1,48.
+Le rectangle ajustable saisit notamment les silhouettes allongées de la Suède, du Togo et du Portugal. Il dispose d'un paramètre de plus que le carré : l'avantage du rectangle est donc attendu, même si son ampleur varie d'un pays à l'autre.
 
 ### Pentagone régulier
 
-![Trois silhouettes ajustées par un pentagone régulier : Sierra Leone, Suriname et Zimbabwe.](top3-pentagone.png){.lightbox}
+![Suriname, Kenya et France : pentagone régulier comparé au cercle.](contraste-pentagone.png){.lightbox}
+
+### Hexagone régulier
+
+![Angola, Burundi et Azerbaïdjan : hexagone régulier comparé au cercle.](contraste-hexagone.png){.lightbox}
 
 ### Heptagone régulier
 
-![Trois silhouettes ajustées par un heptagone régulier : Sierra Leone, Zimbabwe et Pologne.](top3-heptagone.png){.lightbox}
+![Antigua-et-Barbuda, Angola et Azerbaïdjan : heptagone régulier comparé au cercle.](contraste-heptagone.png){.lightbox}
 
 ### Octogone régulier
 
-![Trois silhouettes ajustées par un octogone régulier : Sierra Leone, Zimbabwe et Pologne.](top3-octogone.png){.lightbox}
+![France, Kenya et Suisse : octogone régulier comparé au cercle.](contraste-octogone.png){.lightbox}
 
 ### Cercle
 
-![Trois silhouettes ajustées par un cercle : Sierra Leone, Zimbabwe et Pologne.](top3-cercle.png){.lightbox}
+![Sierra Leone, Macédoine du Nord et Nauru : cercle comparé au carré.](contraste-cercle.png){.lightbox}
 
 Pour le calcul, le cercle est approché par un polygone régulier à 128 côtés.
 
@@ -76,7 +86,7 @@ Pour le calcul, le cercle est approché par un polygone régulier à 128 côtés
 
 La sélection mondiale initiale utilise des contours Natural Earth à 1:50 millions. Les graphiques détaillés reprennent les **30 premiers pays de ce tri**, tous les petits pays définis ci-dessus et la France. Le classement final est limité à cette présélection : un autre pays pourrait remonter avec des contours plus fins.
 
-Pour le rectangle, deux candidats hors du top 3 n'ont pas atteint le critère de convergence numérique ; leurs scores restent donc particulièrement incertains.
+Pour chaque comparaison, nous retenons les pays déjà recalculés en détail pour les deux formes, auxquels nous ajoutons les dix meilleurs écarts observés au tri mondial à 1:50 millions, lorsque la forme étudiée y atteint déjà 70 %. Ces candidats sont recalculés sur le même contour détaillé pour les deux formes. Certains ajustements n'ayant pas convergé sont exclus ; par exemple, le Népal est exclu de la comparaison rectangle-carré. Ces sélections peuvent laisser échapper d'autres pays intéressants.
 
 La projection change légèrement les formes, surtout pour les grands territoires. Le découpage des géométries, notamment à l'antiméridien, peut séparer un territoire pourtant continu. Retenir une seule île change évidemment la question pour les archipels.
 
