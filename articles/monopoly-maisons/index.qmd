@@ -1,0 +1,64 @@
+---
+title: "Monopoly : faut-il s'arrêter à trois maisons ?"
+description: "Comparer maisons et hôtels dans des parties simulées, avec et sans échanges."
+date: "2026-12-19"
+categories: [jeux, simulation, probabilités]
+draft: true
+---
+
+On entend parfois qu'au Monopoly, mieux vaut s'arrêter à **trois maisons** plutôt que construire des hôtels. Est-ce une question de rendement, ou une manière de priver les adversaires de bâtiments ?
+
+::: {.callout-warning}
+Ce travail est un **brouillon exploratoire**. Le simulateur n'est pas encore entièrement validé ; il simplifie notamment les négociations et certaines règles. Les chiffres ci-dessous ne sont pas des taux de victoire mesurés dans de vraies parties.
+:::
+
+## Trois maisons, quatre maisons, puis un hôtel
+
+Une série complète de rues permet de construire, en répartissant les bâtiments aussi régulièrement que possible. Passer à trois maisons peut augmenter fortement les loyers par rapport à deux. Mais s'arrêter à quatre plutôt qu'à trois immobilise davantage de maisons ; passer à l'hôtel les rend à la banque.
+
+![Pour trois rues, trois maisons par rue en immobilisent neuf ; quatre en immobilisent douze ; trois hôtels ne mobilisent plus de maisons.](maisons.png){.lightbox}
+
+La boîte classique contient **32 maisons**. Sur un groupe de trois rues, trois maisons chacune en mobilisent neuf ; quatre chacune en mobilisent douze. Une fois les trois rues équipées d'un hôtel, ces douze maisons sont revenues à la banque. Les trois hôtels mobilisent alors trois pions hôtel.
+
+Ce mécanisme peut gêner les adversaires si la réserve est vide et s'ils veulent construire. Ce n'est pas une preuve qu'il faut toujours garder ses maisons : un hôtel peut rapporter davantage, et les constructions coûtent de l'argent. De plus, s'arrêter à **trois** et s'arrêter à **quatre** sont deux stratégies différentes.
+
+## Une première expérience
+
+Nous simulons quatre joueurs. Le joueur étudié est autorisé à construire jusqu'à **trois maisons**, **quatre maisons** ou **un hôtel** sur chaque rue. Les trois adversaires s'arrêtent à trois maisons. Tous suivent par ailleurs les mêmes règles simplifiées d'achat, d'enchères, de réserve d'argent et de construction.
+
+Chaque stratégie est testée dans deux scénarios :
+
+- **Sans échanges** de propriétés.
+- **Avec échanges limités** : deux joueurs échangent un terrain chacun, sans argent, uniquement si les deux complètent ainsi immédiatement une couleur. C'est une règle automatique restrictive, pas une simulation complète des négociations humaines.
+
+Nous comparons aussi le stock normal de **32 maisons** à un stock fictif de **1 000 maisons**, pour voir ce qui se passe quand ce plafond ne bloque plus les constructions. Ce second scénario n'est évidemment pas une règle officielle.
+
+Nous avons simulé **400 parties par combinaison**, soit 4 800 au total. Le siège du joueur étudié varie de manière équilibrée. Pour éviter qu'une partie ne dure indéfiniment, nous arrêtons le calcul après **1 000 tours de table**.
+
+## Beaucoup de parties restent ouvertes
+
+![Issues des parties simulées : victoire, défaite ou partie non terminée après 1 000 tours de table, avec et sans échanges.](issues.png){.lightbox}
+
+Dans cette première simulation avec 32 maisons, environ **70 à 73 %** des parties sans échanges ne sont pas terminées à la limite, contre **21 à 22 %** avec la règle d'échange retenue. Sans échanges, les propriétés d'une même couleur peuvent rester longtemps réparties entre plusieurs joueurs.
+
+Une partie inachevée n'est pas comptée comme une victoire ou une défaite finale, même si le joueur étudié a parfois déjà été éliminé. La proportion importante de parties ouvertes empêche de déduire un classement fiable des taux de victoire finaux.
+
+## Et les stratégies de construction ?
+
+![Victoires observées avant la limite pour trois maisons, quatre maisons et hôtels, avec ou sans échanges et selon le stock de maisons.](victoires.png){.lightbox}
+
+Avec échanges et 32 maisons, le joueur étudié gagne avant la limite dans **18,5 %**, **17,0 %** et **23,0 %** des parties selon les trois plafonds. Les barres indiquent l'incertitude d'échantillonnage sur ces proportions ; elles ne corrigent ni les parties ouvertes ni les simplifications du simulateur. En particulier, ces chiffres ne suffisent pas à établir que les hôtels constituent la meilleure stratégie.
+
+La pénurie apparaît dans ce modèle : avec échanges et 32 maisons, au moins une construction est bloquée faute de maisons dans **52 %** des parties lorsque le joueur étudié s'arrête à trois maisons. Avec le stock fictif de 1 000, aucun tel blocage n'a été observé. Cela montre que le mécanisme existe dans l'expérience, mais **pas encore** qu'il rend une stratégie gagnante.
+
+## Ce que le modèle simplifie
+
+Les joueurs achètent et construisent en essayant de conserver une réserve de 200 ; ils décident des bâtiments au début de leur tour. En réalité, les décisions et les négociations peuvent être beaucoup plus variées. Les ventes de bâtiments sont simplifiées, les enchères de bâtiments ne sont pas simulées et la règle d'échange ne couvre qu'un cas particulier.
+
+Les effets des cartes proviennent provisoirement d'une **édition américaine documentée**, transposés aux cases correspondantes du plateau français : ils ne reproduisent pas une édition française précise. Les faillites, hypothèques et règles de prison sont également des éléments à vérifier davantage avant de tirer des conclusions.
+
+La suite devra tester d'autres stratégies et adversaires, examiner les parties longues, puis valider les règles du moteur. Pour l'instant, la conclusion honnête est plus modeste : **trois maisons peuvent être un bon palier, mais cette simulation ne permet pas de trancher entre trois, quatre et l'hôtel.**
+
+## Sources et code
+
+[Règles Hasbro en français](https://www.hasbro.com/common/instruct/Monopoly%28French%29.pdf) · [Analyse de la construction](https://monopolyclub.com/strategy/house-building-strategy) · [Effets des cartes de référence](https://monopolyclub.com/rules/classic/chance-community-chest-cards) · [Code et hypothèses](https://github.com/AAudes/StockAStats/tree/main/monopoly) · [Tableau des résultats](resultats.csv).

@@ -1,0 +1,57 @@
+---
+title: "Faut-il changer de file au supermarché ?"
+description: "Deux caisses, plusieurs stratégies et 10 000 situations simulées."
+date: "2026-12-19"
+categories: [probabilités, simulation, visualisation]
+draft: true
+---
+
+La file d'à côté avance. La vôtre semble immobile. Faut-il rester ou changer de caisse ? Et suffit-il de compter les clients pour faire le bon choix ?
+
+Pour explorer la question, nous simulons deux files de supermarché. **Les situations et les temps de passage sont inventés** : les résultats décrivent notre modèle, pas les habitudes d'un magasin réel.
+
+## Une file plus courte peut être plus lente
+
+Dans cette animation, les deux lignes représentent les mêmes caisses et les mêmes clients. En haut, vous restez ; en bas, vous changez après une minute pour la file avec le moins de clients. Chaque rectangle est un client, et le nombre indique ses articles.
+
+![Animation comparant deux décisions sur les mêmes files : rester ou changer au bout de 60 secondes.](files.gif)
+
+À cet instant, il reste deux clients devant vous dans la file A, contre un seul dans la file B. Pourtant, dans cet exemple fabriqué, ce dernier prend beaucoup plus de temps. Rester permet de finir à **150 secondes** ; changer fait finir à **220 secondes**, soit **70 secondes de plus**. Votre propre passage en caisse est inclus dans ces deux durées.
+
+Les nombres d'articles expliquent une partie de l'histoire, mais ne déterminent pas tout : paiement, recherche d'un prix ou autre imprévu peuvent changer la durée d'un passage.
+
+## Trois stratégies, les mêmes situations
+
+Nous imaginons que vous choisissez d'abord une file, puis que vous regardez l'autre au bout d'une minute. Si votre passage a déjà commencé, vous restez. Sinon, vous avez droit à **une seule décision** :
+
+1. **Rester**, quoi qu'il arrive.
+2. **Compter les clients** : changer si l'autre file en comporte strictement moins.
+3. **Estimer les paniers** : comparer les temps attendus en tenant compte du nombre d'articles, du temps déjà passé à la caisse et de dix secondes pour changer de file.
+
+Nous ajoutons un **oracle**, qui connaît à l'avance les durées réelles de tous les passages et choisit la meilleure des deux options. Ce n'est pas une stratégie réaliste, mais un point de comparaison : même lui n'a le droit de changer qu'une seule fois, à la minute.
+
+Chaque stratégie rencontre exactement les mêmes 10 000 situations. Le temps mesuré va de l'entrée en file à la **fin de votre propre passage**.
+
+![Temps moyens simulés pour rester, compter les clients, estimer les paniers et consulter un oracle.](strategies.png){.lightbox}
+
+Dans cette expérience, rester prend en moyenne **5,75 minutes**, contre **5,04 minutes** en suivant la file la moins peuplée et **4,90 minutes** en estimant les paniers. L'oracle atteint **4,75 minutes**. Ces différences sont propres aux paramètres choisis.
+
+## Gagner en moyenne ne signifie pas gagner à chaque fois
+
+La stratégie « moins de clients » change effectivement de file dans **33,9 %** des situations. Sur l'ensemble des situations, elle fait gagner du temps dans **27,8 %**, en fait perdre dans **6,1 %**, et ne change rien dans les **66,1 %** restants. Dans ce dernier groupe, elle est simplement restée dans la file initiale.
+
+Le graphique suivant montre uniquement les cas où chaque stratégie décide de changer. À gauche de zéro, le changement a fait perdre du temps ; à droite, il en a fait gagner.
+
+![Distributions du temps gagné ou perdu par les deux stratégies, uniquement lorsqu'elles changent de file.](gains.png){.lightbox}
+
+Dans ce modèle, regarder les paniers améliore le résultat moyen, mais ne supprime pas les mauvaises surprises : les durées réelles restent aléatoires. Et ce modèle lui donne un avantage : il suppose qu'on connaît le nombre d'articles et une bonne estimation de leur temps de passage.
+
+## Que contient le modèle ?
+
+Les deux caisses commencent chacune avec **3 à 8 clients**, choisis au hasard indépendamment. Les paniers contiennent des nombres d'articles variables. Pour chaque client, le temps de passage est aléatoire : sa moyenne est de **15 secondes plus 3 secondes par article**. Il peut donc y avoir des passages plus rapides ou plus lents que cette moyenne.
+
+Des clients peuvent arriver dans l'autre file avant la décision. Nous n'en ajoutons pas après la première minute, y compris pendant le déplacement. Nous supposons aussi que personne d'autre ne change de file, qu'aucune caisse ne s'ouvre ou ne ferme et que les caisses travaillent indépendamment. Les données détaillées et les distributions choisies sont précisées dans le code.
+
+Changer ces hypothèses peut changer les résultats : **ce n'est pas un conseil universel pour choisir sa caisse**. L'intérêt de la simulation est de distinguer une stratégie avantageuse en moyenne d'une garantie pour chaque situation.
+
+[Code R, hypothèses et tests](https://github.com/AAudes/StockAStats/tree/main/files-caisse) · [Résultats simulés](resume.csv).
