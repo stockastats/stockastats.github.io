@@ -1,0 +1,79 @@
+---
+title: "Yahtzee : quelle est la meilleure stratégie sur toute une partie ?"
+description: "Un calcul de stratégie optimale, du premier lancer à la dernière case."
+date: "2026-12-19"
+lang: fr
+categories: [jeux, probabilités, simulation]
+draft: true
+---
+
+Avec deux paires et un dé isolé, faut-il garder les deux paires pour tenter un full ? Ou n'en conserver qu'une pour viser un brelan ? Au Yahtzee, la réponse dépend notamment des cases encore disponibles.
+
+Nous avons cherché la stratégie qui maximise le **score moyen sur une partie entière**. Pas seulement les chances de réussir une figure au tour en cours : chaque décision tient aussi compte de ses conséquences sur la suite de la grille.
+
+::: {.callout-warning}
+Ce travail est un **brouillon**. Le calcul optimise le score d'un joueur seul ; il ne cherche pas à maximiser la probabilité de battre un adversaire. Les résultats dépendent aussi de la variante de règles retenue.
+:::
+
+## Une grille, treize décisions
+
+Nous utilisons les 13 cases du Yahtzee classique : six cases pour les faces, puis brelan, carré, full, petites et grandes suites, Yahtzee et chance. À chaque tour, on lance cinq dés, avec jusqu'à deux relances, puis on remplit une case encore vide.
+
+Un total d'au moins 63 points dans les six premières cases donne un **bonus de 35 points**. Après un premier Yahtzee inscrit à 50 points, d'autres Yahtzees peuvent apporter **100 points chacun**. Nous appliquons également la règle du joker et ses contraintes de placement, y compris si la case Yahtzee a été remplie avec zéro ; dans ce dernier cas, il n'y a pas de bonus de 100 points.
+
+Ces détails comptent : une autre variante du Yam's peut conduire à d'autres résultats.
+
+## Le même lancer, deux décisions
+
+Imaginons que le premier lancer d'un tour donne **2 · 2 · 3 · 3 · 6**, avec encore deux relances.
+
+| Situation | Dés à conserver selon le calcul |
+|---|---|
+| Grille vierge, premier tour | **3 · 3** |
+| Dernier tour, seul le full reste libre | **2 · 2 · 3 · 3** |
+
+Au début de la partie, garder les deux 3 donne une espérance finale d'environ **251,41 points**, contre **250,56** si l'on garde les deux 2, en jouant ensuite de façon optimale. Ces espérances sont calculées *après avoir observé ce lancer* : elles ne sont pas la moyenne avant de lancer les dés.
+
+Dans le second cas, la case Yahtzee a été barrée et les autres cases sont déjà remplies. Garder les deux paires laisse deux essais pour transformer le dernier dé en 2 ou en 3 : la probabilité de réussir le full est alors de **5/9**, soit environ **56 %**. Le calcul confirme que c'est le meilleur choix pour ce dernier tour.
+
+La stratégie optimale n'est donc pas une liste de réflexes indépendants de la grille. Elle peut sacrifier une occasion immédiate pour préserver des possibilités plus intéressantes.
+
+## Comment trouver une stratégie optimale ?
+
+Le calcul part de la fin de partie et remonte les tours : pour chaque situation, il compare les choix possibles, en additionnant les points immédiats et la valeur moyenne de ce qui reste à jouer. On parle de **programmation dynamique**.
+
+Pour résumer une situation au début d'un tour, il suffit ici de connaître les cases déjà remplies, le total supérieur plafonné à 63 et l'éligibilité au bonus Yahtzee. Pour chaque lancer, le programme examine les ensembles de dés que l'on peut garder et les issues possibles des relances.
+
+Avec ces règles, l'espérance optimale calculée au départ est d'environ **254,59 points**. C'est une moyenne théorique sur l'ensemble des parties possibles, pas un score garanti : le hasard reste bien présent.
+
+## Et dans des parties simulées ?
+
+Nous avons simulé **2 000 parties** en suivant la stratégie optimale et **2 000 autres** avec une heuristique simple. Cette dernière suit des règles programmées : elle poursuit notamment les brelans et privilégie souvent les points immédiats. Elle sert de point de comparaison artificiel ; ce n'est **pas** un échantillon de joueurs humains.
+
+![Distribution des scores de 2 000 parties pour chacune des deux stratégies.](scores.png){.lightbox}
+
+| Indicateur | Stratégie optimale | Heuristique simple |
+|---|---:|---:|
+| Score moyen simulé | 257,9 | 210,5 |
+| Médiane | 250 | 200 |
+| Parties avec bonus supérieur | 71,2 % | 11,5 % |
+
+La moyenne simulée optimale dépasse la valeur théorique de **3,35 points**, soit environ **2,5 erreurs standard** de simulation : un écart inhabituel mais possible. La valeur de référence reste le calcul théorique, pas la moyenne de ce seul échantillon. Les deux séries utilisent des tirages indépendants et les chiffres varient d'une simulation à l'autre.
+
+![Score moyen apporté par chaque case et par les bonus pour les deux stratégies.](contributions.png){.lightbox}
+
+Le bonus supérieur contribue ici pour **24,9 points par partie** avec la stratégie optimale, contre **4,0** avec cette heuristique. L'écart entre les stratégies n'est toutefois pas dû uniquement au bonus : leurs choix modifient aussi les autres cases.
+
+Autre contraste : la case Yahtzee rapporte en moyenne **17,6 points** à la stratégie optimale, contre **21,0** à l'heuristique. Chercher plus souvent le Yahtzee peut remplir cette case plus souvent, sans pour autant maximiser le score total. Les bonus Yahtzee ultérieurs sont comptés séparément sur le graphique.
+
+## À retenir
+
+Il n'existe pas ici de conseil du type « toujours garder les deux paires ». Le bon choix dépend des cases disponibles et de la situation vis-à-vis des bonus. Optimiser le score moyen exige parfois de renoncer à une figure spectaculaire au profit d'une grille plus rentable dans son ensemble.
+
+Cette stratégie ne dit pas nécessairement comment jouer contre un adversaire : lorsqu'on connaît son score, accepter davantage de risque peut être pertinent pour tenter de le dépasser.
+
+## Sources et code
+
+- [Règles Hasbro du Yahtzee](https://www.hasbro.com/common/instruct/yahtzee.pdf).
+- Tom Verhoeff, [How to Maximize Your Score in Solitaire Yahtzee](https://www.researchgate.net/profile/Tom-Verhoeff/publication/255658521_How_to_Maximize_Your_Score_in_Solitaire_Yahtzee/links/5fe06743299bf140882f9ef6/How-to-Maximize-Your-Score-in-Solitaire-Yahtzee.pdf).
+- Le calcul utilise les modules de [jeeshofone/yahtzee](https://github.com/jeeshofone/yahtzee), par Will Laws, sous licence MIT (commit `5a2bf9a4ff6816ebe986de1e2eb897f2c85e0ccd`). Le code d'analyse et la licence accompagnent le projet local ; ils ne sont pas encore publiés.
